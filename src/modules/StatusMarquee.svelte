@@ -99,7 +99,7 @@
         icon: IconBrain,
         colorClass: "text-green",
         label: "currently learning:",
-        status: "guitar"
+        status: "español 🇲🇽"
       },
       {
         icon: IconGame,
