@@ -97,13 +97,13 @@ export const projects: Project[] = [
     imgFull: 'images/theystill-live.webp',
   },
   {
-    name: 'Ledger',
+    name: 'Houvra',
     description: 'Cross-platform shared timesheets for teams: weekly sheets with a running timer, live progress toward target hours and pay, threaded comments with GitHub issue and PR links, and full-markdown notes. Fastify/TypeScript API on PostgreSQL and Redis with BullMQ workers and WebSocket realtime, one SvelteKit codebase shipping as a web PWA and native Tauri desktop app for Linux, Windows, and macOS.',
     year: 2026,
-    link: 'https://timesheet-prod.up.railway.app',
+    link: 'https://houvra.com',
     technologies: [TECH.Svelte, TECH.Typescript, TECH.Node, TECH.PostgreSQL, TECH.Docker],
-    imgThumb: 'images/optimized/ledger.webp',
-    imgFull: 'images/ledger.webp',
+    imgThumb: 'images/optimized/houvra.webp',
+    imgFull: 'images/houvra.webp',
   },
   {
     name: 'Spark Dating App',
