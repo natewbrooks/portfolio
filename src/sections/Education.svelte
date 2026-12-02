@@ -18,7 +18,7 @@
     <ul class="list-none ml-2 md:ml-4 flex-col">
       {#each education as edu, i}
         {@const c = COLOR[(Object.keys(COLOR)[i % Object.keys(COLOR).length]) as keyof typeof COLOR]}
-        <li class={`border-l-2 ${c.border} px-4 py-2`}>
+        <li class={` px-4 py-2`}>
           <div class="flex flex-col w-full">
             <div class="flex gap-2 flex-wrap items-center">
               <span class={`${c.text} font-bold`}>{edu.school} • <span class={`${c.text} opacity-60`}>{edu.startDate} — {edu.endDate}</span></span>

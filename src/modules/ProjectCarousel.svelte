@@ -1,10 +1,8 @@
 <script lang="ts">
   import { onMount, tick } from "svelte";
-  import { register } from "swiper/element/bundle";
   import IconLeftArrow from "~icons/picon/left";
   import IconRightArrow from "~icons/picon/right";
 
-  register();
 
   let { projects, highlighted, setHighlighted, yearStyles } = $props();
 
@@ -35,6 +33,7 @@
 
   let swiperEl: HTMLElement;
   let swiperInstance: any;
+  let ready = $state(false);
 
   const swiperParams = {
     mousewheel: {
@@ -50,12 +49,8 @@
       disableOnInteraction: true
     },
     speed: 400,
-    breakpoints: {
-      0: { slidesPerView: 1, spaceBetween: 4 },
-      420: { slidesPerView: 2, spaceBetween: 4 },
-      640: { slidesPerView: 3, spaceBetween: 4 },
-      1024: { slidesPerView: 3, spaceBetween: 4 }
-    }
+    slidesPerView: 2,
+    spaceBetween: 8
   };
 
   let isModalOpen = $state(false);
@@ -102,10 +97,11 @@
     if (!modalSwiperEl) return;
 
     Object.assign(modalSwiperEl, modalParams);
-    modalSwiperEl.initialize();
+    (modalSwiperEl as any).initialize();
     modalSwiperInstance = (modalSwiperEl as any).swiper;
 
     modalSwiperInstance.slideTo(modalStartIndex, 0);
+
     document.body.style.overflow = "hidden";
   }
 
@@ -123,12 +119,23 @@
   }
 
   onMount(() => {
-    Object.assign(swiperEl, swiperParams);
-    (swiperEl as any).initialize();
-    swiperInstance = (swiperEl as any).swiper;
-
+    let disposed = false;
+    void import('$lib/carousel').then(({ register, Autoplay, Mousewheel }) => {
+      if (disposed) return;
+      register();
+      Object.assign(swiperEl, swiperParams, { modules: [Autoplay, Mousewheel] });
+      (swiperEl as any).initialize();
+      swiperInstance = (swiperEl as any).swiper;
+      ready = true;
+    });
     window.addEventListener("keydown", onKeydown);
-    return () => window.removeEventListener("keydown", onKeydown);
+    return () => {
+      disposed = true;
+      window.removeEventListener("keydown", onKeydown);
+      swiperInstance?.destroy();
+      modalSwiperInstance?.destroy();
+      document.body.style.overflow = "";
+    };
   });
 
   function nextSlide() {
@@ -151,12 +158,13 @@
   export { scrollToProject };
 </script>
 
-<div class="relative">
+<div class="project-carousel relative w-full">
   <swiper-container bind:this={swiperEl} init="false">
     {#each projects as project, i}
       <swiper-slide>
         <button
           type="button"
+          disabled={!ready}
           class="w-full"
           onmouseenter={() => handleCarouselItemInteraction(project)}
           onmouseleave={() => setHighlighted("")}
@@ -171,9 +179,9 @@
               highlighted.toLowerCase() === project.name.toLowerCase() && `border-2 ${yearStyles(project.year).border}`,
               "border-2 bg-light aspect-video w-full text-center text-light rounded-sm hover:cursor-grab active:cursor-grabbing active:scale-95"
             ]}
-            loading={i < 2 ? "eager" : "lazy"}
+            loading="lazy"
             decoding="async"
-            fetchpriority={i < 2 ? "high" : "auto"}
+            fetchpriority="low"
             alt={project.name}
           />
         </button>
@@ -239,3 +247,12 @@
     </div>
   </div>
 {/if}
+
+<style>
+  /* Match Swiper's layout while its noncritical JavaScript downloads. */
+  swiper-container:not(:defined) { display: flex; overflow: hidden; }
+  swiper-slide { display: block; min-width: 0; }
+  swiper-container:not(:defined) swiper-slide { flex: 0 0 100%; }
+  .project-carousel swiper-container:not(:defined) { gap: 8px; }
+  .project-carousel swiper-container:not(:defined) swiper-slide { flex-basis: calc((100% - 8px) / 2); }
+</style>

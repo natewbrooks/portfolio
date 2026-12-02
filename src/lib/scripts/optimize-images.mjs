@@ -44,3 +44,8 @@ await Promise.all(
     );
   })
 );
+// The header renders at 125px; retain 2x resolution without downloading the full portrait.
+await sharp(path.join(INPUT_DIR, "nate.jpg"))
+  .resize({ width: 250, withoutEnlargement: true })
+  .webp({ quality: QUALITY })
+  .toFile(path.join(OUT_DIR, "nate-avatar.webp"));

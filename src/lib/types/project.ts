@@ -22,7 +22,8 @@ import IconTypescript from '~icons/lineicons/typescript'
 import IconPostgresql from '~icons/akar-icons/postgresql-fill'
 import IconSwift from '~icons/lineicons/swift'
 
-import type { ComponentType } from 'svelte'
+import type { Component } from 'svelte'
+import type { SVGAttributes } from 'svelte/elements'
 
 /** Known technology keys */
 export enum TECH {
@@ -51,7 +52,7 @@ export enum TECH {
 }
 
 /** Map TECH → icon component */
-export const TechIcons: Record<TECH, ComponentType> = {
+export const TechIcons: Record<TECH, Component<SVGAttributes<SVGSVGElement>>> = {
   [TECH.Github]: IconGithub,
   [TECH.Svelte]: IconSvelte,
   [TECH.Tailwind]: IconTailwind,
@@ -122,15 +123,6 @@ export const projects: Project[] = [
     technologies: [TECH.Swift, TECH.Python, TECH.FastAPI],
     imgThumb: 'images/optimized/grubguessr.webp',
     imgFull: 'images/grubguessr.webp',
-  },
-  {
-    name: 'Rate My Slippi',
-    description: '[WIP] A dedicated social media platform for the video game Super Smash Bros. Melee inspired by Rate My Professors and YikYak where players can review others\' accounts and upvote/downvote profiles and reviews.',
-    year: 2025,
-    link: 'https://github.com/natewbrooks/rate-my-slippi',
-    technologies: [TECH.Docker, TECH.Svelte, TECH.Typescript, TECH.Tailwind, TECH.PostgreSQL, TECH.Python, TECH.FastAPI],
-    imgThumb: 'images/optimized/rate-my-slippi.webp',
-    imgFull: 'images/rate-my-slippi.webp',
   },
   {
     name: 'Lexical Analyzer + Syntax Parser',

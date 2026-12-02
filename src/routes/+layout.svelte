@@ -1,7 +1,7 @@
 <script lang="ts">
 	import '../app.css';
 	import favicon from '$lib/assets/favicon/favicon.ico';
-	import { setContext, onMount } from 'svelte';
+	import { setContext, onMount, tick } from 'svelte';
 	import { beforeNavigate, pushState } from '$app/navigation';
 	import { page } from '$app/stores';
 	import { browser } from '$app/environment';
@@ -15,6 +15,36 @@
 	import type { LayoutProps } from './$types';
 
 	let { data, children }: LayoutProps = $props();
+	const spotify = $state({});
+	const github = $state({});
+	let activityReady = $state(false);
+	setContext("activity-ready", () => activityReady);
+
+	onMount(() => {
+		const controller = new AbortController();
+		const timeout = setTimeout(() => controller.abort(), 8000);
+		const read = async (path: string, target: object, key: string) => {
+			try {
+				const response = await fetch(path, { signal: controller.signal });
+				if (response.ok) Object.assign(target, { [key]: await response.json() });
+			} catch {
+				// Optional activity must not interrupt the portfolio.
+			}
+		};
+		void Promise.all([
+			read('/api/spotify/now-playing', spotify, 'listening'),
+			read('/api/spotify/top-week', spotify, 'topWeek'),
+			read('/api/spotify/podcast', spotify, 'podcast'),
+			read('/api/github/monthly-commits', github, 'commitsThisMonth'),
+			read('/api/github/current-streak', github, 'currentStreak')
+		]).then(async () => {
+			await tick();
+			await document.fonts.ready;
+			activityReady = true;
+		}).finally(() => clearTimeout(timeout));
+		return () => { clearTimeout(timeout); controller.abort(); };
+	});
+
 	let scrollY: number = $state(0);
 	let windowWidth: number = $state(0);
 	let scrolled: boolean = $state(false);
@@ -154,8 +184,8 @@
 		}
 	})
 
-	if (data?.spotify) setContext('spotify-data', data.spotify);
-	if (data?.github) setContext('github-data', data.github);
+	setContext('spotify-data', spotify);
+	setContext('github-data', github);
 </script>
 
 <svelte:head>
@@ -165,11 +195,9 @@
 	<link
 		rel="preload"
 		as="image"
-		href="/images/nate.jpg"
-		type="image/jpeg"
+		href="/images/optimized/nate-avatar.webp"
+		type="image/webp"
 	/>
-	<link rel="preconnect" href="https://fonts.googleapis.com">
-	<link rel="preconnect" href="https://fonts.gstatic.com">
 </svelte:head>
 
 <svelte:window bind:innerWidth={windowWidth} bind:scrollY={scrollY} />
@@ -206,12 +234,11 @@
 			class:content-hidden={!contentVisible}
 			style:visibility={contentVisible ? 'visible' : 'hidden'}
 		>
-			<div style:display={currentView === 'home' ? 'block' : 'none'}>
-				<HomeView spotify={data.spotify} github={data.github} />
-			</div>
-			<div style:display={currentView === 'cv' ? 'block' : 'none'}>
+			{#if currentView === 'home'}
+				<HomeView {spotify} {github} />
+			{:else if currentView === 'cv'}
 				<CvView />
-			</div>
+			{/if}
 			<div style:display={currentView === 'mail' ? 'block' : 'none'}>
 				<MailView />
 			</div>

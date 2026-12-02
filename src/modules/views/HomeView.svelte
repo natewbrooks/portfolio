@@ -13,7 +13,6 @@
   };
 
   type GitHubData = {
-    lastCommitRepo?: any;
     commitsThisMonth?: number;
     currentStreak?: number;
   };
@@ -27,15 +26,11 @@
 
 <br/>
 <div class="px-4 lg:px-0">
-    <div class="py-2 md:px-0">
+    <div class="flex flex-col gap-7 py-2 md:px-0">
         <About/>
-        <br/>
         <Work />
-        <br/>
         <Projects />
-        <br/>
         <Education/>
-        <br/>
         <Certifications />
     </div>
 </div>
