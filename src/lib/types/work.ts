@@ -6,6 +6,7 @@ export type Role = {
 
 export type WorkItem = {
   company: string;
+  url?: string;
   colorClass: string; // Tailwind text-{color} class
   logo: string;
   roles: Role[]; // newest first
@@ -21,13 +22,13 @@ const gopandaInternRole: Role = {
     start: "Nov 2025",
     end: isPromoted ? "May 2026" : "Present"
   },
-  description: "Recruited by my Web Programming professor to support production contract development on a small engineering team. Contribute to full-stack web applications using React, NodeJS, Redis, RESTful APIs, and relational databases."
+  description: "Recruited by my Web Programming professor to join a small engineering team building production web applications. Worked across React interfaces, Node.js services, Redis, REST APIs, and relational databases."
 };
 
 const gopandaSweRole: Role = {
   title: "Software Engineer I",
   date: { start: "Jun 2026", end: "Present" },
-  description: ""
+  description: "Implement features and fix bugs across a production e-commerce and auction platform, including real-time bidding, payment integrations, administrative tools, and customer-facing interfaces. Review pull requests, perform QA, support deployments, and help onboard interns."
 };
 
 const gopandaRoles: Role[] = isPromoted
@@ -37,12 +38,14 @@ const gopandaRoles: Role[] = isPromoted
 export const workExperience: WorkItem[] = [
   {
     company: "GoPanda",
+    url: "http://www.gopanda.dev",
     colorClass: "purple",
     logo: "/images/logos/fortinet.png",
     roles: gopandaRoles
   },
   {
     company: "Fortinet Federal",
+    url: "https://www.fortinetfederal.com/",
     colorClass: "pink",
     logo: "/images/logos/fortinet.png",
     roles: [
@@ -56,6 +59,7 @@ export const workExperience: WorkItem[] = [
   },
   {
     company: "Kite Technology Group",
+    url: "http://www.kitetechgroup.com",
     colorClass: "orange",
     logo: "/images/logos/kite.png",
     roles: [

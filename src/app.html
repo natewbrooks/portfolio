@@ -4,13 +4,19 @@
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		%sveltekit.head%
-		<script defer src="https://cloud.umami.is/script.js" data-website-id="09037868-cee1-4789-b58e-163f29f00c4a"></script>
 		<script type="text/javascript">
+		window.addEventListener('load', function () {
+			const umami = document.createElement('script');
+			umami.src = 'https://cloud.umami.is/script.js';
+			umami.async = true;
+			umami.dataset.websiteId = '09037868-cee1-4789-b58e-163f29f00c4a';
+			document.head.appendChild(umami);
 		(function(c,l,a,r,i,t,y){
 			c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
 			t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
 			y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
 		})(window, document, "clarity", "script", "vdg3kc6q0p");
+		}, { once: true });
 	</script>
 	</head>
 	<body data-sveltekit-preload-data="hover" class="w-full h-full">

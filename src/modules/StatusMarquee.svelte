@@ -1,13 +1,11 @@
 <script lang="ts">
   import { getContext } from "svelte";
-  // import { Marquee } from "@selemondev/svelte-marquee";
   import Marquee from "../utils/Marquee.svelte"
   import type { StatusItem } from "$lib/types/status";
 
   import IconSpotify from "~icons/mdi/spotify";
   import IconPodcast from "~icons/mdi/microphone-variant";
   import IconTrophy from "~icons/material-symbols/emoji-events";
-  import IconRepo from "~icons/mdi/source-repository";
   import IconCommit from "~icons/mdi/source-commit";
   import IconFire from "~icons/mdi/fire";
   import IconBrain from "~icons/mdi/brain";
@@ -25,16 +23,32 @@
   };
 
   type GitHubSummary = {
-    lastCommitRepo?: any;
     commitsThisMonth?: number;
     currentStreak?: number;
   };
+
+  const activityReady = getContext<() => boolean>("activity-ready");
 
   const spotify = getContext<SpotifySummary>("spotify-data");
   const github = getContext<GitHubSummary>("github-data");
 
   const statusItems = $derived.by<StatusItem[]>(() => {
     const items: StatusItem[] = [];
+
+    items.push(
+      {
+        icon: IconBrain,
+        colorClass: "text-green",
+        label: "currently learning:",
+        status: "español 🇲🇽"
+      },
+      {
+        icon: IconGame,
+        colorClass: "text-purple",
+        label: "favorite game:",
+        status: "super smash bros. melee"
+      }
+    );
 
     if (spotify?.listening?.name) {
       const artists = Array.isArray(spotify.listening.artists) ? spotify.listening.artists : [];
@@ -67,15 +81,6 @@
       });
     }
 
-    if (github?.lastCommitRepo?.name) {
-      items.push({
-        icon: IconRepo,
-        colorClass: "text-pink",
-        label: "last public commit repo:",
-        status: github.lastCommitRepo.name
-      });
-    }
-
     if (github?.commitsThisMonth) {
       items.push({
         icon: IconCommit,
@@ -94,30 +99,16 @@
       });
     }
 
-    items.push(
-      {
-        icon: IconBrain,
-        colorClass: "text-green",
-        label: "currently learning:",
-        status: "español 🇲🇽"
-      },
-      {
-        icon: IconGame,
-        colorClass: "text-purple",
-        label: "favorite game:",
-        status: "super smash bros. melee"
-      }
-    );
+
 
     return items;
   });
   
-  // Create a stable key based on item count to prevent re-renders mid-animation
-  let stableKey = $derived(statusItems.length);
+
 </script>
 
-<div class="overflow-hidden w-full relative border-t-1 border-dark pt-2">
-  {#key stableKey}
+<div class="status-strip overflow-hidden w-full relative border-t-1 border-dark pt-2">
+  {#if activityReady?.() ?? true}
   <Marquee class="[--duration:40s] [--gap:2rem]">
     {#each statusItems as { icon, colorClass, label, status, subLabel }}
       {@const Icon = icon}
@@ -133,7 +124,13 @@
       </div>
     {/each}
   </Marquee>
-  {/key}
+  {:else}
+    <div class="flex h-[1lh] w-full items-center gap-8" role="status" aria-label="Loading activity">
+      <span class="h-2 min-w-0 flex-1 rounded bg-white/15"></span>
+      <span class="h-2 min-w-0 flex-[1.4] rounded bg-white/10"></span>
+      <span class="h-2 min-w-0 flex-1 rounded bg-white/15"></span>
+    </div>
+  {/if}
   <div class="pointer-events-none absolute inset-y-0 left-0 w-1/4 bg-gradient-to-r from-darkest"></div>
   <div class="pointer-events-none absolute inset-y-0 right-0 w-1/4 bg-gradient-to-l from-darkest"></div>
 </div>

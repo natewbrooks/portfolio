@@ -82,11 +82,13 @@
 </script>
 
 <header class="crt w-full pt-4 md:pt-12 space-y-2 border-b-1 border-dark pb-2 bg-darkest z-30">
-  <div class="flex items-center w-full space-x-2 px-4 lg:px-0 flex-row justify-between">
-    <div class="flex flex-col justify-center text-start">
+  <div class="flex items-start w-full space-x-2 px-4 lg:px-0 flex-row justify-between">
+    <div class="flex min-w-0 flex-col text-start">
+      <div>
       <span class="font-bold text-[20px] text-orange">nate w. brooks</span>
       <h1 class="text-pink font-bold">software engineer</h1>
-      <h1 class="text-purple font-bold">@ gopanda</h1>
+      <h1 class="text-purple font-bold">@ <a href="http://www.gopanda.dev" target="_blank" rel="noopener noreferrer">gopanda</a></h1>
+      </div>
       
       <div class="group flex text-[18px] gap-2 pt-1">
         {#each socialLinks as { icon: Icon, href, label, colorClass }}
@@ -103,56 +105,38 @@
           </a>
         {/each}
       </div>
-    </div>
-
-    <div class="group flex justify-end">
-      <div class="sm:text-[20px] flex flex-col w-fit justify-end items-center text-xl">
+      <nav aria-label="Main navigation" class="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1">
         {#each navTabs as { icon: Icon, name, colorClass, getIsActive, onClick, getAriaLabel }}
           <button
             onclick={onClick}
+            aria-label={getAriaLabel()}
+            aria-current={getIsActive() ? 'page' : undefined}
             data-umami-event="nav-click"
             data-umami-event-tab={name}
-            class={[
-              "relative px-2 py-1 sm:py-0.5 transition-all duration-300 ease-out cursor-pointer",
-              colorClass,
-              getIsActive() && ""
-            ]}
+            class={`flex items-center gap-1 py-1 text-sm transition-colors ${colorClass}`}
           >
-            <span 
-              class={[
-                "absolute left-0 top-1/2 -translate-y-1/2 w-0.5 h-0 bg-current transition-all duration-300",
-                getIsActive() && "h-full"
-              ]}
-            ></span>
-            <Icon />
+            <Icon class="h-4 w-4" />
+            <span class:underline={getIsActive()} class="underline-offset-4">{name}</span>
           </button>
-          <!-- Glow effect -->
-          <!-- <button 
-            onclick={onClick}
-            class={[
-              "px-2 py-1 sm:py-0.5 transition-all duration-300 ease-out cursor-pointer",
-              colorClass,
-              getIsActive() 
-                ? "drop-shadow-[0_0_8px_currentColor] scale-110" 
-                : "opacity-50 hover:opacity-100"
-            ]}
-          >
-            <Icon />
-          </button> -->
         {/each}
-      </div>
+      </nav>
+    </div>
+
+    <div class="group flex shrink-0 justify-end">
+
 
       <button
         onclick={handleProfileClick}
         data-umami-event="profile-pic-click"
-        class="relative h-full rounded-tr-[50%] rounded-tl-[60%] rounded-bl-none rounded-br-[60%] overflow-hidden z-10 cursor-pointer"
+        class="relative h-full z-10 cursor-pointer"
       >
         <img
-          src="images/optimized/nate.webp"
-          class="block w-[105px] h-[95px] object-cover object-[50%_5%]"
+          src="images/optimized/nate-avatar.webp"
+          class="block w-[125px] h-[140px] object-cover object-top select-none"
+          draggable="false"
           alt="profile pic"
-          width="105"
-          height="95"
+          width="125"
+          height="140"
           loading="eager"
           decoding="async"
           fetchpriority="high"
@@ -161,5 +145,7 @@
     </div>
   </div>
 
-  <StatusMarquee />
+  <div class="pt-2">
+    <StatusMarquee />
+  </div>
 </header>
