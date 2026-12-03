@@ -20,7 +20,7 @@
       {@const c = COLOR[(Object.keys(COLOR)[i % Object.keys(COLOR).length]) as keyof typeof COLOR]}
         <li class={` pl-4 gap-2 flex items-center`}>
           <time class={` ${c.text} font-bold`}>
-            {cert.date} • <span class="text-white font-normal">{cert.name}</span>
+            <span class="align-middle">{cert.date}</span> <span class="text-white font-normal align-middle">{cert.name}</span>
           </time>
            
             
