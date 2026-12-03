@@ -88,10 +88,10 @@ try {
       const slide = carousel.querySelector('.swiper-slide-active');
       const image = slide.querySelector('img');
       const available = carousel.getBoundingClientRect().width;
-      return Math.abs(slide.getBoundingClientRect().width * 2 + 8 - available) < 2
+      return Math.abs(slide.getBoundingClientRect().width * ${width < 768 ? 1 : 2} + ${width < 768 ? 0 : 8} - available) < 2
         && Math.abs(image.getBoundingClientRect().width - slide.getBoundingClientRect().width) < 1
         && Math.abs(available - document.querySelector('#projects').getBoundingClientRect().width) < 1;
-    })()`), `Two full-width thumbnails must fit without cropping at ${width}px`);
+    })()`), `Responsive thumbnails must fit without cropping at ${width}px`);
   }
 
   await evaluate(`document.querySelector('[aria-label="Next slide"]').click()`);

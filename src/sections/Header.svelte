@@ -1,10 +1,13 @@
 <script lang="ts">
   import { getContext } from "svelte";
   import IconGithub from "~icons/mdi/github";
-  import IconMail from "~icons/uil/envelope";
+  import IconMail from "~icons/mdi/email-outline";
+  import IconMailFilled from "~icons/mdi/email";
   import IconCV from "~icons/tabler/file-cv";
+  import IconCVFilled from "~icons/tabler/file-cv-filled";
   import IconLinkedin from "~icons/mdi/linkedin";
-  import IconHome from "~icons/mdi/home";
+  import IconHome from "~icons/mdi/home-outline";
+  import IconHomeFilled from "~icons/mdi/home";
   import StatusMarquee from "../modules/StatusMarquee.svelte";
 
   const getIsOnCvPage = getContext<() => boolean>("isOnCvPage");
@@ -48,6 +51,7 @@
   const navTabs = [
     {
       icon: IconHome,
+      activeIcon: IconHomeFilled,
       name: "home",
       colorClass: "text-orange border-orange",
       getIsActive: () => homeTabActive,
@@ -56,6 +60,7 @@
     },
     {
       icon: IconCV,
+      activeIcon: IconCVFilled,
       name: "resume",
       colorClass: "text-pink border-pink",
       getIsActive: () => cvTabActive,
@@ -64,6 +69,7 @@
     },
     {
       icon: IconMail,
+      activeIcon: IconMailFilled,
       name: "email",
       colorClass: "text-purple border-purple",
       getIsActive: () => mailTabActive,
@@ -83,7 +89,7 @@
 
 <header class="crt w-full pt-4 md:pt-12 space-y-2 border-b-1 border-dark pb-2 bg-darkest z-30">
   <div class="flex items-start w-full space-x-2 px-4 lg:px-0 flex-row justify-between">
-    <div class="flex min-w-0 flex-col text-start">
+    <div class="flex min-w-0 flex-col self-stretch md:self-auto text-start">
       <div>
       <span class="font-bold text-[20px] text-orange">nate w. brooks</span>
       <h1 class="text-pink font-bold">software engineer</h1>
@@ -105,18 +111,22 @@
           </a>
         {/each}
       </div>
-      <nav aria-label="Main navigation" class="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1">
-        {#each navTabs as { icon: Icon, name, colorClass, getIsActive, onClick, getAriaLabel }}
+      <nav aria-label="Main navigation" class="mt-auto flex flex-wrap items-center gap-x-4 gap-y-1 pt-3 md:mt-3 md:pt-0">
+        {#each navTabs as { icon: Icon, activeIcon: ActiveIcon, name, colorClass, getIsActive, onClick, getAriaLabel }}
           <button
             onclick={onClick}
             aria-label={getAriaLabel()}
             aria-current={getIsActive() ? 'page' : undefined}
             data-umami-event="nav-click"
             data-umami-event-tab={name}
-            class={`flex items-center gap-1 py-1 text-sm transition-colors ${colorClass}`}
+            class={`flex items-center gap-1 md:py-1 text-sm transition-colors ${colorClass}`}
           >
-            <Icon class="h-4 w-4" />
-            <span class:underline={getIsActive()} class="underline-offset-4">{name}</span>
+            {#if getIsActive()}
+              <ActiveIcon class={name === "resume" ? "h-6 w-6 md:h-4 md:w-4" : "h-[26px] w-[26px] md:h-4 md:w-4"} />
+            {:else}
+              <Icon class={name === "resume" ? "h-6 w-6 md:h-4 md:w-4" : "h-[26px] w-[26px] md:h-4 md:w-4"} />
+            {/if}
+            <span class:underline={getIsActive()} class="hidden underline-offset-4 md:inline">{name}</span>
           </button>
         {/each}
       </nav>

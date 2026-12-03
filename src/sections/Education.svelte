@@ -21,14 +21,14 @@
         <li class={` px-4 py-2`}>
           <div class="flex flex-col w-full">
             <div class="flex gap-2 flex-wrap items-center">
-              <span class={`${c.text} font-bold`}>{edu.school} • <span class={`${c.text} opacity-60`}>{edu.startDate} — {edu.endDate}</span></span>
+              <span class={`${c.text} font-bold`}>{edu.school}<span class={`${c.text} opacity-60 block md:inline md:ml-2`}><span class="hidden md:inline mr-2">|</span>{edu.startDate} — {edu.endDate}</span></span>
             </div>
             <p>
               <span class="text-white">{edu.major}</span>
               <span class="text-white/60">GPA {edu.gpa}</span>
             </p>
             
-            <span class="text-white/50">{edu.highlights.join(" · ")}</span>
+            <span class="text-white/50">{edu.highlights.join("; ")}</span>
           </div>
         </li>
       {/each}

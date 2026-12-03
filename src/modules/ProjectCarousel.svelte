@@ -49,7 +49,8 @@
       disableOnInteraction: true
     },
     speed: 400,
-    slidesPerView: 2,
+    slidesPerView: 1,
+    breakpoints: { 768: { slidesPerView: 2 } },
     spaceBetween: 8
   };
 
@@ -254,5 +255,7 @@
   swiper-slide { display: block; min-width: 0; }
   swiper-container:not(:defined) swiper-slide { flex: 0 0 100%; }
   .project-carousel swiper-container:not(:defined) { gap: 8px; }
-  .project-carousel swiper-container:not(:defined) swiper-slide { flex-basis: calc((100% - 8px) / 2); }
+  @media (min-width: 768px) {
+    .project-carousel swiper-container:not(:defined) swiper-slide { flex-basis: calc((100% - 8px) / 2); }
+  }
 </style>
