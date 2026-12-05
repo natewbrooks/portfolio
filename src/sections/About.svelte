@@ -54,7 +54,7 @@
 	<p class="mt-[1.5em]">
 		I started programming at age 10, building Minecraft plugins. That curiosity grew into recreating
 		games, developing websites, and exploring new technology through
-		<a href="#projects" class="text-pink link-dots">independent projects</a>. I’m currently
+		<a href="#projects" class="text-pink link-dots">personal projects</a>. I’m currently
 		learning ways to leverage AI to automate repetitive work and take the tedium out of my
 		day-to-day tasks. I'm drawn to meaningful problems and complex technical challenges, and want to
 		make a lasting impact through the software I build and the people I work alongside.
