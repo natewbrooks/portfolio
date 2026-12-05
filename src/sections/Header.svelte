@@ -112,12 +112,12 @@
   <div class="flex items-start w-full space-x-2 px-4 lg:px-0 flex-row justify-between">
     <div class="flex min-w-0 flex-col self-stretch md:self-auto text-start">
       <div>
-      <span class="font-bold text-[20px] text-orange">nate w. brooks</span>
+      <span class="font-bold whitespace-nowrap text-[18px] min-[375px]:text-[21px] md:text-[20px] text-orange">nate w. brooks</span>
       <h1 class="text-pink font-bold">software engineer</h1>
       <h1 class="text-purple font-bold">@ <a href="http://www.gopanda.dev" target="_blank" rel="noopener noreferrer">gopanda</a></h1>
       </div>
       
-      <div class="group mt-auto flex gap-4 pt-2 text-[28px] md:mt-0 md:gap-2 md:pt-1 md:text-[18px]">
+      <div class="group mt-auto flex gap-4 pt-2 text-[32px] min-[375px]:gap-5 min-[375px]:text-[36px] md:mt-0 md:gap-2 md:pt-1 md:text-[18px]">
         {#each socialLinks as { icon: Icon, href, label, colorClass }}
           <a 
             {href} 
@@ -166,11 +166,11 @@
       >
         <img
           src={avatar}
-          class="block w-[110px] h-[124px] md:w-[125px] md:h-[140px] object-cover object-top select-none rounded-sm"
+          class="block w-[120px] h-[135px] min-[375px]:w-[150px] min-[375px]:h-[168px] md:w-[125px] md:h-[140px] object-cover object-top select-none rounded-sm"
           draggable="false"
           alt="profile pic"
-          width="125"
-          height="140"
+          width="160"
+          height="180"
           loading="eager"
         />
       </button>

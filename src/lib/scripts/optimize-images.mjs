@@ -62,9 +62,9 @@ await Promise.all(
     );
   })
 );
-// The header renders at 125px; retain 2x resolution without downloading the full portrait.
+// The header photo renders up to 160px wide (mobile); keep 2x resolution without downloading the full portrait.
 await sharp(path.join(INPUT_DIR, "nate.jpg"))
-  .resize({ width: 250, withoutEnlargement: true })
+  .resize({ width: 320, withoutEnlargement: true })
   .webp({ quality: QUALITY })
   .toFile(path.join(OUT_DIR, "nate-avatar.webp"));
 // The same avatar, inlined into the page (Header imports it with ?inline) so it
