@@ -45,6 +45,15 @@ for (const path of ['/', '/cv', '/mail']) {
 			`· LCP ${lcp} · CLS ${cls}`,
 			misses.length ? `  (below floor: ${misses.map(([id]) => id).join(', ')})` : ''
 		);
+		// Name the failing audits behind any category that missed its floor.
+		for (const [id] of misses)
+			for (const ref of report.categories[id].auditRefs) {
+				const audit = report.audits[ref.id];
+				if (ref.weight > 0 && audit.score !== null && audit.score < 1)
+					console.log(`        ${audit.id}: ${audit.title}${audit.displayValue ? ` (${audit.displayValue})` : ''}`);
+				for (const item of (audit.score !== null && audit.score < 1 && audit.details?.items) || [])
+					if (item.url || item.source) console.log(`          ${item.url || item.source}`);
+			}
 	}
 }
 
