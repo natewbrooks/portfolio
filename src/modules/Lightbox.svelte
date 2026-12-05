@@ -63,11 +63,12 @@
 		<div class="grid min-h-0 overflow-hidden [&>*]:[grid-area:1/1]">
 			{#key index}
 				<div class="flex min-h-0 flex-col" in:slide={{ from: dir }} out:slide={{ from: -dir }}>
-					<div class="img-skeleton aspect-[16/10] max-h-[60vh] w-full shrink-0 overflow-hidden bg-dark">
+					<div class="img-skeleton relative aspect-[16/10] max-h-[60vh] w-full shrink-0 overflow-hidden bg-dark">
+						<img src={'/' + (project.imgFull || project.imgThumb)} alt="" aria-hidden="true" draggable="false" class="fill-backdrop" />
 						<img
 							src={'/' + (project.imgFull || project.imgThumb)}
 							alt={project.name}
-							class="fade-img h-full w-full object-cover object-top"
+							class="fade-img relative h-full w-full object-contain"
 							draggable="false"
 							use:imgLoaded
 						/>

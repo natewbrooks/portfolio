@@ -2,6 +2,7 @@
 	import '../app.css';
 	import favicon from '$lib/assets/favicon/favicon.ico';
 	import faviconSvg from '$lib/assets/favicon/favicon.svg';
+	import droidLatin from '$lib/assets/fonts/DroidSansMono-latin.woff2';
 	import appleTouchIcon from '$lib/assets/favicon/apple-touch-icon.png';
 	import { paletteCss, palettes, applyPalette } from '$lib/themes';
 	import { ui, readVariantsFromUrl } from '$lib/ui.svelte';
@@ -208,6 +209,8 @@
 	<link rel="icon" href={favicon} sizes="32x32" />
 	<link rel="icon" href={faviconSvg} type="image/svg+xml" />
 	<link rel="apple-touch-icon" href={appleTouchIcon} />
+	<!-- Fetch the font with the page rather than after the CSS is parsed. -->
+	<link rel="preload" as="font" type="font/woff2" href={droidLatin} crossorigin="anonymous" />
 	{@html `<style>${paletteCss()}</style>`}
 	<link
 		rel="preload"

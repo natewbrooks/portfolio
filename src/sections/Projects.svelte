@@ -71,13 +71,15 @@
 			data-umami-event="project-preview-open"
 			data-umami-event-project={p.name}
 		>
+			<!-- Fit and fill: the whole screenshot, over a blurred copy that fills the frame. -->
+			<img src={'/' + p.imgThumb} alt="" aria-hidden="true" draggable="false" class="fill-backdrop" />
 			<img
 				src={'/' + p.imgThumb}
 				alt=""
 				decoding="async"
 				draggable="false"
 				use:imgLoaded
-				class="fade-img h-full w-full object-cover object-top group-hover:scale-[1.04]"
+				class="fade-img relative h-full w-full object-contain group-hover:scale-[1.04]"
 			/>
 			<span
 				class="absolute right-1.5 bottom-1.5 rounded bg-black/60 p-1 text-white opacity-0 transition-opacity group-hover:opacity-100"

@@ -5,7 +5,7 @@
   import IconMailFilled from "~icons/mdi/email";
   import IconCV from "~icons/tabler/file-cv";
   import IconCVFilled from "~icons/tabler/file-cv-filled";
-  import IconLinkedin from "~icons/mdi/linkedin";
+  import IconLinkedin from "../modules/IconLinkedinCircle.svelte";
   import IconHome from "~icons/mdi/home-outline";
   import IconHomeFilled from "~icons/mdi/home";
   import StatusMarquee from "../modules/StatusMarquee.svelte";

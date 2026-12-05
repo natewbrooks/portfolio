@@ -108,8 +108,12 @@
 		></div>
 	</div>
 
-	{#if total > 1}
-		<div class="mt-1 flex items-center justify-end gap-1 text-xs text-white/40 tabular-nums">
+	<!-- Always in the layout, so the section never grows once the count is known. -->
+	<div
+		class="mt-1 flex items-center justify-end gap-1 text-xs text-white/40 tabular-nums transition-opacity duration-300"
+		class:invisible={total <= 1}
+		class:opacity-0={total <= 1}
+	>
 			<button
 				type="button"
 				class="grid h-8 w-8 place-items-center rounded-full transition-colors hover:text-white disabled:opacity-25"
@@ -130,6 +134,5 @@
 				disabled={atEnd}
 				aria-label="Scroll right"><IconRight class="h-4 w-4" /></button
 			>
-		</div>
-	{/if}
+	</div>
 </div>

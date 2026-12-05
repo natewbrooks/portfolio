@@ -21,6 +21,27 @@
   unicode-range: U+0000-024F, U+2000-206F, U+20A0-20CF;
 }
 
+/* Stand-ins with Droid Sans Mono's exact metrics (0.6em advance, 0.928 ascent,
+   0.236 descent), so text keeps its line breaks and heights when the web font
+   swaps in late: no layout shift. Overrides are divided by size-adjust. */
+@font-face {
+  font-family: "Droid Fallback";
+  src: local("Droid Sans Mono"), local("DroidSansMono"), local("Menlo"), local("Menlo-Regular"),
+    local("DejaVu Sans Mono"), local("Liberation Mono"), local("Courier New");
+  size-adjust: 99.7%;
+  ascent-override: 93.1%;
+  descent-override: 23.65%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Droid Fallback Consolas";
+  src: local("Consolas");
+  size-adjust: 109.15%;
+  ascent-override: 85.04%;
+  descent-override: 21.6%;
+  line-gap-override: 0%;
+}
+
 @theme {
     /* Colors */
     --color-black: #2a2c2d;
@@ -43,7 +64,7 @@
 
     /* Font */
     /* --font-sans: monospace; */
-    --font-sans: "Droid Sans Mono", monospace;
+    --font-sans: "Droid Sans Mono", "Droid Fallback Consolas", "Droid Fallback", monospace;
     /* --font-sans: "Nanum Gothic Coding", monospace; */
 
     --breakpoint-xs: 380px;
@@ -115,24 +136,8 @@ button {
   height: 100lvh;
   z-index: 45;
   pointer-events: none;
+  /* The vignette is a dithered canvas inside (see CrtOverlay); only scanlines here. */
   background:
-    /* Densely sampled smoothstep falloff: no visible rings or edge. */
-    radial-gradient(
-      ellipse 80% 80% at center,
-      rgba(0, 0, 0, calc(var(--vig) * 0.000)) 35.0%,
-      rgba(0, 0, 0, calc(var(--vig) * 0.020)) 41.9%,
-      rgba(0, 0, 0, calc(var(--vig) * 0.074)) 48.8%,
-      rgba(0, 0, 0, calc(var(--vig) * 0.156)) 55.8%,
-      rgba(0, 0, 0, calc(var(--vig) * 0.259)) 62.7%,
-      rgba(0, 0, 0, calc(var(--vig) * 0.376)) 69.6%,
-      rgba(0, 0, 0, calc(var(--vig) * 0.500)) 76.5%,
-      rgba(0, 0, 0, calc(var(--vig) * 0.624)) 83.4%,
-      rgba(0, 0, 0, calc(var(--vig) * 0.741)) 90.3%,
-      rgba(0, 0, 0, calc(var(--vig) * 0.844)) 97.2%,
-      rgba(0, 0, 0, calc(var(--vig) * 0.926)) 104.2%,
-      rgba(0, 0, 0, calc(var(--vig) * 0.980)) 111.1%,
-      rgba(0, 0, 0, calc(var(--vig) * 1.000)) 118.0%
-    ),
     repeating-linear-gradient(
       to bottom,
       transparent 0,
@@ -141,16 +146,13 @@ button {
       rgba(0, 0, 0, var(--scan)) 3px
     );
 }
-/* Fine grain dithers the vignette: a dark gradient spans only a few 8-bit
-   shades, which otherwise show as distinct rings. */
-.crt-fx::after {
-  content: '';
+.crt-vignette {
   position: absolute;
   inset: 0;
-  background: url('/crt-grain.png');
-  opacity: var(--grain, 1);
+  width: 100%;
+  height: 100%;
 }
-html[data-palette="paper"] .crt-fx { --scan: 0.04; --vig: 0.12; --grain: 0.45; }
+html[data-palette="paper"] .crt-fx { --scan: 0.04; --vig: 0.12; }
 
 html.crt body {
   text-shadow: 0 0 3px color-mix(in srgb, currentColor 28%, transparent);
@@ -205,4 +207,18 @@ html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) {
   .img-skeleton { animation: none; }
   .fade-img { transition: none; transform: none; }
+}
+
+/* Blurred, enlarged copy behind a contained image: shows the whole picture
+   while still filling its frame. */
+.fill-backdrop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: blur(18px) brightness(0.55) saturate(1.2);
+  transform: scale(1.15);
+  pointer-events: none;
+  user-select: none;
 }
