@@ -32,7 +32,7 @@
 
 {#snippet bio()}
 	<p>
-		Hello! I'm a software engineer with a background in full-stack development, cybersecurity, cloud infrastructure, and
+		I'm a software engineer with a background in full-stack development, cybersecurity, cloud infrastructure, and
 		systems architecture. At <a href="#work" class="text-green link-dots">GoPanda</a>, I
 		implement features for a production e-commerce and auction platform, review pull requests, and
 		perform QA. My work includes real-time bidding, payment integrations, administrative tools, and
