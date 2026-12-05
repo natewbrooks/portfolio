@@ -269,8 +269,8 @@ html { scroll-behavior: smooth; }
 .link-dots {
   text-decoration: none;
   padding-bottom: 4px;
-  background-image: radial-gradient(circle, currentColor 1px, transparent 1.4px);
-  background-size: 6px 3px;
+  background-image: radial-gradient(circle, currentColor 0.75px, transparent 1.1px);
+  background-size: 5px 2.5px;
   background-repeat: repeat-x;
   background-position: 0 100%;
 }

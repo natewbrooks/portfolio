@@ -17,6 +17,4 @@ export type StatusItem = {
   status: string;
   /** Optional sub-label or highlight (like "x12") */
   subLabel?: string;
-  /** Optional small mark shown after the status (an emblem, a flag) */
-  trailing?: import('svelte').Component<{ class?: string }>;
 };
