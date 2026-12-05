@@ -27,6 +27,10 @@ for (const path of ['/', '/cv', '/mail']) {
 				'--output=json',
 				`--output-path=${out}`,
 				'--chrome-flags=--headless=new --no-sandbox',
+				// Measure the site's own code: third-party analytics (Clarity sets
+				// third-party cookies) would otherwise decide best-practices.
+				'--blocked-url-patterns=*clarity.ms*',
+				'--blocked-url-patterns=*cloud.umami.is*',
 				...(form === 'desktop' ? ['--preset=desktop'] : [])
 			],
 			{ stdio: 'inherit', env: process.env }
