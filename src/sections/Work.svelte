@@ -3,7 +3,24 @@
 	import HScroller from '../modules/HScroller.svelte';
 	import { companies, fmt, span, type Company } from '$lib/workTimeline';
 
+	import IconChevron from '~icons/mdi/chevron-down';
+	import type { Action } from 'svelte/action';
+
 	const CARD = 'w-[78%] sm:w-[46%] md:w-[250px]';
+
+	// Descriptions are clamped to four lines; a card whose text is cut off gets a
+	// "read more" toggle. The toggle's row is always there (invisible until
+	// needed), so finding out which cards are clamped never moves the layout.
+	let open = $state<Record<number, boolean>>({});
+	let clamped = $state<Record<number, boolean>>({});
+	const watchClamp: Action<HTMLElement, number> = (el, i) => {
+		const check = () => {
+			if (!open[i]) clamped[i] = el.scrollHeight > el.clientHeight + 1;
+		};
+		const ro = new ResizeObserver(check);
+		ro.observe(el);
+		return { destroy: () => ro.disconnect() };
+	};
 </script>
 
 <!-- Shared timeline foot: the axis segment, a stop, and dates hanging below it -->
@@ -36,7 +53,19 @@
 					<div class="flex flex-1 flex-col gap-1 pr-4 pb-4">
 						{@render companyName(c)}
 						<span class="text-white">{r.title}</span>
-						<p class="line-clamp-4 text-white/65" title={r.description}>{r.description}</p>
+						<p id="role-{i}" class="text-white/65 {open[i] ? '' : 'line-clamp-4'}" use:watchClamp={i}>{r.description}</p>
+						<button
+							type="button"
+							class="flex w-fit items-center gap-1 text-xs text-white/65 hover:text-white"
+							class:invisible={!clamped[i] && !open[i]}
+							aria-expanded={!!open[i]}
+							aria-controls="role-{i}"
+							tabindex={clamped[i] || open[i] ? 0 : -1}
+							onclick={() => (open[i] = !open[i])}
+						>
+							<IconChevron class="h-4 w-4 transition-transform {open[i] ? 'rotate-180' : ''}" />
+							{open[i] ? 'show less' : 'read more'}
+						</button>
 					</div>
 					{@render axis(c, r.start, r.end, r.current)}
 				</li>

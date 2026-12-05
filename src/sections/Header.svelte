@@ -158,7 +158,7 @@
 
     <!-- The cut-out portrait stands on the line above the activity strip: the
          negative margin cancels the gap between them. -->
-    <div class="group -mb-6 flex shrink-0 self-end justify-end">
+    <div class="group -mb-6 md:-mb-4 flex shrink-0 self-end justify-end">
       <button
         onclick={handleProfileClick}
         data-umami-event="profile-pic-click"
@@ -177,7 +177,7 @@
     </div>
   </div>
 
-  <div class="pt-4">
+  <div class="pt-4 md:pt-2">
     <StatusMarquee />
   </div>
 </header>
