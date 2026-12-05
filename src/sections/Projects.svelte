@@ -134,7 +134,7 @@
 	<TechSprite />
 	<SectionHeader title="projects" color="text-pink" count={projects.length}>
 		<div
-			class="no-scrollbar -mx-4 flex gap-1 overflow-x-auto px-4 sm:mx-0 sm:px-0"
+			class="no-scrollbar -ml-4 flex min-w-0 flex-1 gap-1 overflow-x-auto pl-4 sm:ml-0 sm:pl-0"
 			role="group"
 			aria-label="Filter by year"
 		>
@@ -159,7 +159,9 @@
 					? 'text-pink'
 					: 'text-white/65 hover:text-white'}"
 			>
-				<IconTune class="h-3.5 w-3.5" />{ui.techFilter ? ui.techFilter.toLowerCase() : 'tech'}
+				<IconTune class="h-3.5 w-3.5 shrink-0" /><span class="max-w-28 truncate"
+					>{ui.techFilter ? ui.techFilter.toLowerCase() : 'tech'}</span
+				>
 			</button>
 			{#if menuOpen}
 				<div
