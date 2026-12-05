@@ -1,26 +1,7 @@
 <script lang="ts">
-	import { onMount, onDestroy, tick } from 'svelte';
+	import { tick } from 'svelte';
 	import { ui } from '$lib/ui.svelte';
 	import IconChevron from '~icons/mdi/chevron-down';
-
-	const BIRTHDAY = new Date('2004-07-01T00:00:00');
-	const MS_PER_YEAR = 365.25 * 24 * 60 * 60 * 1000;
-
-	function calcExactAge(): string {
-		return ((Date.now() - BIRTHDAY.getTime()) / MS_PER_YEAR).toFixed(10);
-	}
-
-	let exactAge = $state(calcExactAge());
-	let intervalId: ReturnType<typeof setInterval> | null = null;
-
-	onMount(() => {
-		intervalId = setInterval(() => {
-			exactAge = calcExactAge();
-		}, 30);
-	});
-	onDestroy(() => {
-		if (intervalId) clearInterval(intervalId);
-	});
 
 	// Collapsed: a few solid lines, then the next lines stay visible but fade
 	// (and, in blur mode, soften) out. Expanding animates height and lifts the fade.
@@ -51,8 +32,7 @@
 
 {#snippet bio()}
 	<p>
-		Hello! I'm <span class="text-orange tabular-nums">{exactAge}</span> years old, a software
-		engineer with a background in full-stack development, cybersecurity, cloud infrastructure, and
+		Hello! I'm a software engineer with a background in full-stack development, cybersecurity, cloud infrastructure, and
 		systems architecture. At <a href="#work" class="text-green link-dots">GoPanda</a>, I
 		implement features for a production e-commerce and auction platform, review pull requests, and
 		perform QA. My work includes real-time bidding, payment integrations, administrative tools, and
