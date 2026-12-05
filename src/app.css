@@ -192,6 +192,17 @@ html.crt-hole .crt-fx {
 
 /* Palette swap: the new page is clipped by a circle growing from the top-right
    corner (ThemeToggle), so switch off the default cross-fade. */
+/* No size animation and no scaling of the snapshots: on phones the address bar
+   can change the viewport between the old and new captures, and the default
+   group animation then shrinks or grows the whole page during the reveal. */
+::view-transition-group(root) { animation: none; }
+::view-transition-old(root),
+::view-transition-new(root) {
+  width: 100%;
+  height: 100%;
+  object-fit: none;
+  object-position: top left;
+}
 ::view-transition-old(root) { animation: none; }
 ::view-transition-new(root) {
   z-index: 1;
