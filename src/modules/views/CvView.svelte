@@ -57,7 +57,7 @@
                 href={pdfUrl}
                 download="NathanielBrooksResume.pdf"
                 data-umami-event="resume-download"
-                class="flex items-center gap-1.5 rounded-md border border-green/40 px-3 py-1.5 text-sm text-green transition-colors hover:bg-green/10"
+                class="flex items-center gap-1.5 rounded-md px-2 py-1.5 text-sm text-green transition-colors hover:bg-green/10"
             >
                 <IconDownload class="h-4 w-4" />
                 <span>download</span>
@@ -66,7 +66,7 @@
                 href={pdfUrl}
                 target="_blank"
                 data-umami-event="resume-open-new-tab"
-                class="flex items-center gap-1.5 rounded-md border border-blue/40 px-3 py-1.5 text-sm text-blue transition-colors hover:bg-blue/10"
+                class="flex items-center gap-1.5 rounded-md px-2 py-1.5 text-sm text-blue transition-colors hover:bg-blue/10"
             >
                 <IconOpenNew class="h-4 w-4" />
                 <span>open</span>
