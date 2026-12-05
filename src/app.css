@@ -263,3 +263,8 @@ html:not([data-palette="paper"]) img.avatar {
   background: radial-gradient(ellipse 80% 70% at 50% 36%, #e2e0e2 0%, #cdc9cc 38%, #b6b3b6 62%, #8a888a 88%, #5f5e63 108%);
   border-radius: 0.125rem;
 }
+
+/* In-page links (#work, #projects…) land with the section title clear of the
+   pinned mobile header, plus a little air. */
+section[id] { scroll-margin-top: 4.75rem; }
+@media (min-width: 768px) { section[id] { scroll-margin-top: 1.5rem; } }

@@ -196,13 +196,13 @@
       aria-label="Back to top"
       onclick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
     >
-      <span class="h-10 w-10 shrink-0 overflow-hidden rounded-full bg-dark"><img src={avatar} alt="" width="40" height="50" class="avatar h-auto w-full origin-[50%_12%] scale-[1.35]" draggable="false" /></span>
+      <img src={avatar} alt="" width="40" height="40" class="avatar h-10 w-10 shrink-0 object-cover object-top" draggable="false" />
       <span class="min-w-0 leading-tight">
         <span class="block truncate font-bold text-orange">nate w. brooks</span>
         <span class="block truncate text-xs font-bold"><span class="text-pink">software engineer</span> <span class="text-purple">@ gopanda</span></span>
       </span>
     </button>
-    <div class="flex shrink-0 gap-3 text-[18px]">
+    <div class="flex shrink-0 gap-3.5 text-[23px]">
       {#each socialLinks as { icon: Icon, href, label, colorClass }}
         <a {href} target="_blank" rel="noopener noreferrer" aria-label={label} class={colorClass} data-umami-event="social-click" data-umami-event-platform={label}><Icon /></a>
       {/each}
