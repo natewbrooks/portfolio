@@ -156,9 +156,11 @@
     <!-- The portrait stands on the line above the activity strip (the negative
          bottom margin cancels the gap). On phones it also ignores the header's
          padding: flush with the top-right corner of the screen. -->
-    <div class="group -mt-4 -mr-4 -mb-6 md:mt-0 md:mr-0 md:-mb-4 flex shrink-0 self-end items-start justify-end md:gap-2">
-      <!-- Desktop: the theme switch sits beside the photo, level with its top. -->
-      <div class="hidden md:block"><ThemeToggle variant="icon" /></div>
+    <div class="group relative -mt-4 -mr-4 -mb-6 md:mt-0 md:mr-0 md:-mb-4 flex shrink-0 self-end items-start justify-end">
+      <!-- Desktop: the theme switch sits level with the photo's top, just outside
+           the page column on its right; where the margin is too narrow for that
+           (under lg), it sits on the photo's left instead. -->
+      <div class="absolute top-0 right-full mr-1 hidden md:block lg:right-auto lg:left-full lg:mr-0 lg:ml-2"><ThemeToggle variant="icon" /></div>
       <button
         onclick={handleProfileClick}
         data-umami-event="profile-pic-click"

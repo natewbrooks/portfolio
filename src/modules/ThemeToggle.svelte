@@ -67,25 +67,27 @@
 			transform 0.28s ease,
 			opacity 0.28s ease;
 	}
-	.sun {
+	/* The icon shows the mode a press switches to: the sun in dark mode, the
+	   moon in light mode. */
+	.moon {
 		transform: rotate(-45deg) scale(0.7);
 		opacity: 0;
 	}
 	.label-light {
 		display: none;
 	}
-	/* Desktop icon-only switch: a gold moon in dark mode, a dark purple sun in light. */
+	/* Desktop icon-only switch: gold in dark mode, dark purple in light. */
 	.theme-icon-btn {
 		color: #f2c14e;
 	}
 	:global(html[data-palette='paper']) .theme-icon-btn {
 		color: var(--color-purple);
 	}
-	:global(html[data-palette='paper']) .moon {
+	:global(html[data-palette='paper']) .sun {
 		transform: rotate(45deg) scale(0.7);
 		opacity: 0;
 	}
-	:global(html[data-palette='paper']) .sun {
+	:global(html[data-palette='paper']) .moon {
 		transform: none;
 		opacity: 1;
 	}
