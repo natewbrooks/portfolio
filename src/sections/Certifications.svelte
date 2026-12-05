@@ -8,7 +8,7 @@
 	<ul class="flex flex-col gap-3">
 		{#each certifications as cert, i}
 			<li class="border-l-2 border-purple pl-4">
-				<span class="text-xs text-white/45 tabular-nums">{cert.date}</span>
+				<span class="text-xs text-white/60 tabular-nums">{cert.date}</span>
 				<p class="text-white">{cert.name}</p>
 			</li>
 		{/each}

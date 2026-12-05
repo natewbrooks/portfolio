@@ -4,7 +4,6 @@ import { DEFAULT_PALETTE } from './themes';
 // real app: append ?lab to the URL for the switcher panel, or set any key
 // directly, e.g. /?bio=fade&crt=off&palette=ember
 export const variantOptions = {
-	work: { split: 'one card per role', tabs: 'role tabs', compact: 'compact role list', stacked: 'stacked roles' },
 	bio: { fade: 'fade out', blur: 'fade + blur', full: 'full text' },
 	crt: { on: 'CRT on', off: 'CRT off' },
 } as const;
@@ -12,7 +11,6 @@ export const variantOptions = {
 export type Variants = { [K in keyof typeof variantOptions]: keyof (typeof variantOptions)[K] };
 
 export const recommended: Variants = {
-	work: 'split',
 	bio: 'blur',
 	crt: 'on',
 };

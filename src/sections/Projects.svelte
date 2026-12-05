@@ -1,11 +1,11 @@
 <script lang="ts">
-	import { onMount } from 'svelte';
 	import { imgLoaded } from '$lib/imgLoaded';
-	import { projects, TechIcons } from '$lib/types/project';
+	import { projects } from '$lib/types/project';
+	import TechIcon from '../modules/TechIcon.svelte';
+	import TechSprite from '../modules/TechSprite.svelte';
 	import { ui } from '$lib/ui.svelte';
 	import SectionHeader from '../modules/SectionHeader.svelte';
 	import HScroller from '../modules/HScroller.svelte';
-	import Lightbox from '../modules/Lightbox.svelte';
 	import IconOpen from '~icons/mdi/arrow-top-right';
 	import IconExpand from '~icons/mdi/arrow-expand';
 	import IconTune from '~icons/mdi/tune-variant';
@@ -14,15 +14,22 @@
 	const yearColor = (y: number) =>
 		({ 2025: 'text-purple', 2024: 'text-pink', 2023: 'text-orange' })[y] ?? 'text-green';
 
-	// Once the page has loaded, fetch the full-size images too so the preview
-	// modal never waits on the network.
-	onMount(() => {
-		const warm = () => {
-			for (const p of projects) if (p.imgFull && p.imgFull !== p.imgThumb) new Image().src = '/' + p.imgFull;
-		};
-		if (document.readyState === 'complete') warm();
-		else addEventListener('load', warm, { once: true });
-	});
+	// Preview-modal images (1280px builds): fetched as soon as someone points at,
+	// touches or focuses the gallery, so the modal opens instantly without the
+	// first page load paying for them.
+	let warmed = false;
+	// The modal's code is split out too, and fetched on the same signal.
+	const loadLightbox = () => import('../modules/Lightbox.svelte');
+	function warmPreviews() {
+		if (warmed) return;
+		warmed = true;
+		void loadLightbox();
+		for (const p of projects) new Image().src = large(p);
+	}
+
+	// Cards use the 480px build of each screenshot, the modal the 1280px one.
+	const small = (src: string) => '/' + src.replace('optimized/', 'optimized/sm/');
+	const large = (p: { imgThumb: string }) => '/' + p.imgThumb.replace('optimized/', 'optimized/lg/');
 
 	const YEARS = ['all', '2026', '2025', '2024', 'earlier'] as const;
 	let year = $state<(typeof YEARS)[number]>('all');
@@ -72,9 +79,12 @@
 			data-umami-event-project={p.name}
 		>
 			<!-- Fit and fill: the whole screenshot, over a blurred copy that fills the frame. -->
-			<img src={'/' + p.imgThumb} alt="" aria-hidden="true" draggable="false" class="fill-backdrop" />
+			<img src={small(p.imgThumb)} alt="" aria-hidden="true" draggable="false" class="fill-backdrop" />
 			<img
-				src={'/' + p.imgThumb}
+				src={small(p.imgThumb)}
+				width="480"
+				height="270"
+				fetchpriority={i < 3 ? 'high' : 'low'}
 				alt=""
 				decoding="async"
 				draggable="false"
@@ -90,10 +100,9 @@
 		<div class="flex flex-1 flex-col gap-1.5 p-3">
 			<div class="flex items-center justify-between gap-2">
 				<span class="text-xs font-bold {yearColor(p.year)}">{p.year}</span>
-				<span class="flex gap-1.5 text-white/40">
+				<span class="flex gap-1.5 text-white/60">
 					{#each p.technologies as t}
-						{@const Icon = TechIcons[t]}
-						<Icon class="h-3.5 w-3.5 {ui.techFilter === t ? 'text-pink' : ''}" aria-label={t} />
+						<TechIcon tech={t} class="h-3.5 w-3.5 {ui.techFilter === t ? 'text-pink' : ''}" />
 					{/each}
 				</span>
 			</div>
@@ -105,17 +114,24 @@
 					class="flex items-start gap-1 leading-snug font-bold text-white underline-offset-4 hover:underline"
 					data-umami-event="project-link-click"
 					data-umami-event-project={p.name}
-					>{p.name}<IconOpen class="mt-0.5 h-3.5 w-3.5 shrink-0 text-white/40" /></a
+					>{p.name}<IconOpen class="mt-0.5 h-3.5 w-3.5 shrink-0 text-white/60" /></a
 				>
 			{:else}
 				<span class="leading-snug font-bold text-white">{p.name}</span>
 			{/if}
-			<p class="line-clamp-3 text-xs leading-relaxed text-white/55">{p.description}</p>
+			<p class="line-clamp-3 text-xs leading-relaxed text-white/65">{p.description}</p>
 		</div>
 	</article>
 {/snippet}
 
-<section id="projects" class="scroll-mt-6">
+<section
+	id="projects"
+	class="scroll-mt-6"
+	onpointerenter={warmPreviews}
+	ontouchstart={warmPreviews}
+	onfocusin={warmPreviews}
+>
+	<TechSprite />
 	<SectionHeader title="projects" color="text-pink" count={projects.length}>
 		<div
 			class="no-scrollbar -mx-4 flex gap-1 overflow-x-auto px-4 sm:mx-0 sm:px-0"
@@ -129,7 +145,7 @@
 					onclick={() => (year = y)}
 					class="shrink-0 rounded px-2 py-0.5 text-xs transition-colors {year === y
 						? 'bg-pink text-darkest'
-						: 'text-white/50 hover:text-white'}">{y}</button
+						: 'text-white/65 hover:text-white'}">{y}</button
 				>
 			{/each}
 		</div>
@@ -141,7 +157,7 @@
 				aria-haspopup="true"
 				class="flex items-center gap-1 rounded px-2 py-0.5 text-xs {ui.techFilter
 					? 'text-pink'
-					: 'text-white/50 hover:text-white'}"
+					: 'text-white/65 hover:text-white'}"
 			>
 				<IconTune class="h-3.5 w-3.5" />{ui.techFilter ? ui.techFilter.toLowerCase() : 'tech'}
 			</button>
@@ -157,7 +173,6 @@
 							: 'bg-pink/15 text-pink'}">all tech</button
 					>
 					{#each techs as [t, n]}
-						{@const Icon = TechIcons[t]}
 						<button
 							type="button"
 							onclick={() => pickTech(t)}
@@ -166,8 +181,8 @@
 								? 'bg-pink/15 text-pink'
 								: 'text-white/70 hover:bg-white/5'}"
 						>
-							<Icon class="h-3.5 w-3.5 shrink-0" /><span class="truncate">{t.toLowerCase()}</span
-							><span class="ml-auto text-white/30">{n}</span>
+							<TechIcon tech={t} class="h-3.5 w-3.5 shrink-0" /><span class="truncate">{t.toLowerCase()}</span
+							><span class="ml-auto text-white/60">{n}</span>
 						</button>
 					{/each}
 				</div>
@@ -176,7 +191,7 @@
 	</SectionHeader>
 
 	{#if visible.length === 0}
-		<p class="py-6 text-center text-xs text-white/40">no projects match that filter</p>
+		<p class="py-6 text-center text-xs text-white/60">no projects match that filter</p>
 	{:else}
 		<HScroller label="Projects" accent="text-pink" bind:this={scroller}>
 			{#each visible as p, i (p.name)}
@@ -191,5 +206,7 @@
 </section>
 
 {#if open >= 0}
-	<Lightbox items={visible} bind:index={open} {yearColor} />
+	{#await loadLightbox() then { default: Lightbox }}
+		<Lightbox items={visible} bind:index={open} {yearColor} />
+	{/await}
 {/if}

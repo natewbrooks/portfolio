@@ -15,9 +15,9 @@
 		`background: conic-gradient(${p.colors.orange} 0 20%, ${p.colors.pink} 0 40%, ${p.colors.purple} 0 60%, ${p.colors.green} 0 80%, ${p.colors.blue} 0); box-shadow: inset 0 0 0 3px ${p.colors.darkest};`;
 </script>
 
-<div class="flex items-center gap-1.5" role="radiogroup" aria-label="Color palette">
+<div class="flex items-center gap-2.5" role="radiogroup" aria-label="Color palette">
 	{#if !compact}
-		<span class="mr-1 text-xs text-white/40">palette</span>
+		<span class="mr-1 text-xs text-white/60">palette</span>
 	{/if}
 	{#each palettes as p}
 		<button

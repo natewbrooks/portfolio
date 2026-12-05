@@ -27,8 +27,6 @@
     currentStreak?: number;
   };
 
-  const activityReady = getContext<() => boolean>("activity-ready");
-
   const spotify = getContext<SpotifySummary>("spotify-data");
   const github = getContext<GitHubSummary>("github-data");
 
@@ -108,7 +106,6 @@
 </script>
 
 <div class="status-strip overflow-hidden w-full relative border-t-1 border-dark pt-2">
-  {#if activityReady?.() ?? true}
   <Marquee class="[--duration:40s] [--gap:2rem]">
     {#each statusItems as { icon, colorClass, label, status, subLabel }}
       {@const Icon = icon}
@@ -124,13 +121,6 @@
       </div>
     {/each}
   </Marquee>
-  {:else}
-    <div class="flex h-[1lh] w-full items-center gap-8" role="status" aria-label="Loading activity">
-      <span class="h-2 min-w-0 flex-1 rounded bg-white/15"></span>
-      <span class="h-2 min-w-0 flex-[1.4] rounded bg-white/10"></span>
-      <span class="h-2 min-w-0 flex-1 rounded bg-white/15"></span>
-    </div>
-  {/if}
   <div class="pointer-events-none absolute inset-y-0 left-0 w-1/4 bg-gradient-to-r from-darkest"></div>
   <div class="pointer-events-none absolute inset-y-0 right-0 w-1/4 bg-gradient-to-l from-darkest"></div>
 </div>

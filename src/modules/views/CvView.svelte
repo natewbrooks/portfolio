@@ -78,5 +78,7 @@
             </button>
         </div>
     </div>
-    <embed bind:this={pdf} src={pdfUrl} class="w-full flex-1 rounded-sm" style="min-height: 80vh;">
+    <!-- No viewer toolbar: it slid the document down 56px after load (a layout
+         shift), and the download / new-tab buttons above already cover it. -->
+    <embed bind:this={pdf} src={`${pdfUrl}#toolbar=0&navpanes=0&view=FitH`} class="w-full flex-1 rounded-sm" style="min-height: 80vh;">
 </div>

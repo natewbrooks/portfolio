@@ -18,12 +18,12 @@
 		<div class="w-64 rounded-lg border border-white/15 bg-dark/95 p-3 shadow-2xl backdrop-blur-md">
 			<div class="mb-2 flex items-center justify-between">
 				<span class="flex items-center gap-1 font-bold text-green"><IconFlask class="h-4 w-4" /> design lab</span>
-				<button type="button" onclick={() => (open = false)} aria-label="Minimize lab" class="text-white/50"><IconClose class="h-4 w-4" /></button>
+				<button type="button" onclick={() => (open = false)} aria-label="Minimize lab" class="text-white/65"><IconClose class="h-4 w-4" /></button>
 			</div>
 			<div class="flex flex-col gap-2.5">
 				{#each keys as k}
 					<label class="flex flex-col gap-1">
-						<span class="text-white/45">{k}</span>
+						<span class="text-white/60">{k}</span>
 						<select
 							class="rounded border border-white/10 bg-darkest px-2 py-1 text-white"
 							value={ui.v[k]}
@@ -36,7 +36,7 @@
 					</label>
 				{/each}
 				<div class="flex flex-col gap-1">
-					<span class="text-white/45">palette · {ui.palette}</span>
+					<span class="text-white/60">palette · {ui.palette}</span>
 					<PalettePicker compact />
 				</div>
 				<div class="mt-1 flex gap-2">

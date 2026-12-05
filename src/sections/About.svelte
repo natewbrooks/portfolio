@@ -53,20 +53,20 @@
 	<p>
 		Hello! I'm <span class="text-orange tabular-nums">{exactAge}</span> years old, a software
 		engineer with a background in full-stack development, cybersecurity, cloud infrastructure, and
-		systems architecture. At <a href="#work" class="text-green hover:underline">GoPanda</a>, I
+		systems architecture. At <a href="#work" class="text-green underline decoration-dotted decoration-1 underline-offset-4 hover:decoration-solid">GoPanda</a>, I
 		implement features for a production e-commerce and auction platform, review pull requests, and
 		perform QA. My work includes real-time bidding, payment integrations, administrative tools, and
 		customer-facing features.
 		<br /><br />
-		I earned my <a href="#school" class="text-blue hover:underline">Computer Science degree</a> at
-		<a href="#school" class="text-blue hover:underline">Towson University</a> with a 3.8 GPA, and
+		I earned my <a href="#school" class="text-blue underline decoration-dotted decoration-1 underline-offset-4 hover:decoration-solid">Computer Science degree</a> at
+		<a href="#school" class="text-blue underline decoration-dotted decoration-1 underline-offset-4 hover:decoration-solid">Towson University</a> with a 3.8 GPA, and
 		gained experience in network automation, cloud infrastructure, and enterprise cybersecurity at
-		<a href="#work" class="text-green hover:underline">Fortinet Federal</a> and
-		<a href="#work" class="text-green hover:underline">Kite Technology Group</a>.
+		<a href="#work" class="text-green underline decoration-dotted decoration-1 underline-offset-4 hover:decoration-solid">Fortinet Federal</a> and
+		<a href="#work" class="text-green underline decoration-dotted decoration-1 underline-offset-4 hover:decoration-solid">Kite Technology Group</a>.
 		<br /><br />
 		I started programming at age 10, building Minecraft plugins. That curiosity grew into recreating
 		games, developing websites, and exploring new technology through
-		<a href="#projects" class="text-pink hover:underline">independent projects</a>. I’m currently
+		<a href="#projects" class="text-pink underline decoration-dotted decoration-1 underline-offset-4 hover:decoration-solid">independent projects</a>. I’m currently
 		learning ways to leverage AI to automate repetitive work and take the tedium out of my
 		day-to-day tasks. I'm drawn to meaningful problems and complex technical challenges, and want to
 		make a lasting impact through the software I build and the people I work alongside.
@@ -95,7 +95,7 @@
 	{#if collapsible}
 		<button
 			type="button"
-			class="mt-1 flex items-center gap-1 text-xs text-white/55 hover:text-white"
+			class="mt-1 flex items-center gap-1 text-xs text-white/65 hover:text-white"
 			aria-expanded={open}
 			aria-controls="bio-text"
 			data-umami-event="about-toggle"
@@ -115,8 +115,8 @@
 	:global(.js) .bio.collapsible {
 		max-height: 11.25em; /* 7.5 lines at line-height 1.5 */
 		overflow: hidden;
-		-webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent 100%);
-		mask-image: linear-gradient(to bottom, #000 62%, transparent 100%);
+		-webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent 100%);
+		mask-image: linear-gradient(to bottom, #000 70%, transparent 100%);
 		-webkit-mask-repeat: no-repeat;
 		mask-repeat: no-repeat;
 		-webkit-mask-size: 100% 100%;
@@ -136,14 +136,14 @@
 		inset: 0;
 		pointer-events: none;
 		user-select: none;
-		filter: blur(1.2px);
-		-webkit-mask-image: linear-gradient(to bottom, transparent 67%, #000 87%);
-		mask-image: linear-gradient(to bottom, transparent 67%, #000 87%);
+		filter: blur(0.6px);
+		-webkit-mask-image: linear-gradient(to bottom, transparent 74%, #000 96%);
+		mask-image: linear-gradient(to bottom, transparent 74%, #000 96%);
 		transition: opacity 0.5s ease;
 	}
 	:global(.js) .bio.soft-mode:not(.open) .sharp {
-		-webkit-mask-image: linear-gradient(to bottom, #000 67%, transparent 87%);
-		mask-image: linear-gradient(to bottom, #000 67%, transparent 87%);
+		-webkit-mask-image: linear-gradient(to bottom, #000 74%, transparent 96%);
+		mask-image: linear-gradient(to bottom, #000 74%, transparent 96%);
 	}
 	.bio.open .soft {
 		opacity: 0;

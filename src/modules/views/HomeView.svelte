@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Footer from '../../sections/Footer.svelte';
   import { setContext } from "svelte";
   import About from '../../sections/About.svelte';
   import Work from '../../sections/Work.svelte';
@@ -34,5 +35,6 @@
             <Education />
             <Certifications />
         </div>
+        <Footer />
     </div>
 </div>

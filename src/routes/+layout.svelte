@@ -6,7 +6,6 @@
 	import appleTouchIcon from '$lib/assets/favicon/apple-touch-icon.png';
 	import { paletteCss, palettes, applyPalette } from '$lib/themes';
 	import { ui, readVariantsFromUrl } from '$lib/ui.svelte';
-	import LabPanel from '../modules/LabPanel.svelte';
 	import CrtOverlay from '../modules/CrtOverlay.svelte';
 	import { setContext, onMount, tick } from 'svelte';
 	import { beforeNavigate, pushState } from '$app/navigation';
@@ -22,33 +21,29 @@
 	import type { LayoutProps } from './$types';
 
 	let { data, children }: LayoutProps = $props();
-	const spotify = $state({});
-	const github = $state({});
-	let activityReady = $state(false);
-	setContext("activity-ready", () => activityReady);
+	// Server-rendered activity; the browser only fetches what the server did not
+	// have yet (e.g. right after a cold start) and appends it to the strip.
+	const spotify = $state<Record<string, unknown>>({ ...data.spotify });
+	const github = $state<Record<string, unknown>>({ ...data.github });
 
 	onMount(() => {
+		const missing =
+			['listening', 'topWeek', 'podcast'].some((k) => spotify[k] == null) ||
+			['commitsThisMonth', 'currentStreak'].some((k) => github[k] == null);
+		if (!missing) return;
 		const controller = new AbortController();
 		const timeout = setTimeout(() => controller.abort(), 8000);
-		const read = async (path: string, target: object, key: string) => {
-			try {
-				const response = await fetch(path, { signal: controller.signal });
-				if (response.ok) Object.assign(target, { [key]: await response.json() });
-			} catch {
+		fetch('/api/activity', { signal: controller.signal })
+			.then((r) => (r.ok ? r.json() : null))
+			.then((fresh) => {
+				if (!fresh) return;
+				for (const [k, v] of Object.entries(fresh.spotify ?? {})) spotify[k] ??= v;
+				for (const [k, v] of Object.entries(fresh.github ?? {})) github[k] ??= v;
+			})
+			.catch(() => {
 				// Optional activity must not interrupt the portfolio.
-			}
-		};
-		void Promise.all([
-			read('/api/spotify/now-playing', spotify, 'listening'),
-			read('/api/spotify/top-week', spotify, 'topWeek'),
-			read('/api/spotify/podcast', spotify, 'podcast'),
-			read('/api/github/monthly-commits', github, 'commitsThisMonth'),
-			read('/api/github/current-streak', github, 'currentStreak')
-		]).then(async () => {
-			await tick();
-			await document.fonts.ready;
-			activityReady = true;
-		}).finally(() => clearTimeout(timeout));
+			})
+			.finally(() => clearTimeout(timeout));
 		return () => { clearTimeout(timeout); controller.abort(); };
 	});
 
@@ -71,6 +66,38 @@
 	}
 	
 	let currentView = $state<'home' | 'cv' | 'mail'>(getViewFromPath($page.url.pathname));
+
+	// Per-view titles and descriptions; the canonical URL follows the current host.
+	const SEO = {
+		home: {
+			title: 'nate w. brooks · software engineer',
+			description:
+				'Nate Brooks is a software engineer at GoPanda with a background in full-stack development, cybersecurity, cloud infrastructure and systems architecture. Projects, experience and resume.'
+		},
+		cv: {
+			title: 'resume · nate w. brooks',
+			description: "Nate Brooks's resume: software engineering experience at GoPanda, Fortinet Federal and Kite Technology Group, and a Computer Science degree from Towson University."
+		},
+		mail: {
+			title: 'contact · nate w. brooks',
+			description: 'Send Nate Brooks a message about software engineering roles, projects or collaboration.'
+		}
+	} as const;
+	const seo = $derived(SEO[currentView]);
+	const canonical = $derived($page.url.origin + ({ home: '/', cv: '/cv', mail: '/mail' } as const)[currentView]);
+	const personLd = (origin: string) => ({
+		'@context': 'https://schema.org',
+		'@type': 'Person',
+		name: 'Nathaniel Brooks',
+		alternateName: 'Nate Brooks',
+		url: origin + '/',
+		image: origin + '/images/optimized/nate-avatar.webp',
+		jobTitle: 'Software Engineer',
+		worksFor: { '@type': 'Organization', name: 'GoPanda', url: 'https://www.gopanda.dev' },
+		alumniOf: { '@type': 'CollegeOrUniversity', name: 'Towson University' },
+		knowsAbout: ['Full-stack development', 'Cybersecurity', 'Cloud infrastructure', 'Systems architecture'],
+		sameAs: ['https://github.com/natewbrooks', 'https://www.linkedin.com/in/natewbrooks/']
+	});
 	
 	// Sync with initial URL on mount
 	onMount(() => {
@@ -204,8 +231,25 @@
 </script>
 
 <svelte:head>
-	<title>nate w. brooks</title>
-	<meta name="description" content="Portfolio site for Nate Brooks – Software Engineer." />
+	<title>{seo.title}</title>
+	<meta name="description" content={seo.description} />
+	<link rel="canonical" href={canonical} />
+	<meta property="og:type" content="profile" />
+	<meta property="og:site_name" content="nate w. brooks" />
+	<meta property="og:title" content={seo.title} />
+	<meta property="og:description" content={seo.description} />
+	<meta property="og:url" content={canonical} />
+	<meta property="og:image" content={`${$page.url.origin}/og.png`} />
+	<meta property="og:image:width" content="1200" />
+	<meta property="og:image:height" content="630" />
+	<meta property="og:image:alt" content="nate w. brooks, software engineer" />
+	<meta property="profile:first_name" content="Nathaniel" />
+	<meta property="profile:last_name" content="Brooks" />
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:title" content={seo.title} />
+	<meta name="twitter:description" content={seo.description} />
+	<meta name="twitter:image" content={`${$page.url.origin}/og.png`} />
+	{@html `<script type="application/ld+json">${JSON.stringify(personLd($page.url.origin))}</script>`}
 	<link rel="icon" href={favicon} sizes="32x32" />
 	<link rel="icon" href={faviconSvg} type="image/svg+xml" />
 	<link rel="apple-touch-icon" href={appleTouchIcon} />
@@ -272,7 +316,10 @@
 {/if}
 
 {#if ui.lab}
-	<LabPanel />
+	<!-- Design lab (?lab): loaded only when asked for. -->
+	{#await import('../modules/LabPanel.svelte') then { default: LabPanel }}
+		<LabPanel />
+	{/await}
 {/if}
 
 <style>

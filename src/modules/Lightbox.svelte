@@ -3,7 +3,8 @@
 	import { fly } from 'svelte/transition';
 	import { quintOut } from 'svelte/easing';
 	import { imgLoaded } from '$lib/imgLoaded';
-	import { TechIcons, type Project } from '$lib/types/project';
+	import type { Project } from '$lib/types/project';
+	import TechIcon from './TechIcon.svelte';
 	import IconClose from '~icons/mdi/close';
 	import IconLeft from '~icons/mdi/chevron-left';
 	import IconRight from '~icons/mdi/chevron-right';
@@ -16,6 +17,12 @@
 	}: { items: Project[]; index: number; yearColor: (y: number) => string } = $props();
 
 	const project = $derived(items[index]);
+	// The 1280px build of each screenshot (see optimize-images).
+	const large = (p: Project) => '/' + p.imgThumb.replace('optimized/', 'optimized/lg/');
+	// Keep the neighbours loaded so sliding never waits on the network.
+	$effect(() => {
+		for (const d of [1, -1]) new Image().src = large(items[(index + d + items.length) % items.length]);
+	});
 	// Direction of the last step, so slides enter from the side you moved toward.
 	let dir = $state(1);
 	const go = (d: number) => {
@@ -64,9 +71,9 @@
 			{#key index}
 				<div class="flex min-h-0 flex-col" in:slide={{ from: dir }} out:slide={{ from: -dir }}>
 					<div class="img-skeleton relative aspect-[16/10] max-h-[60vh] w-full shrink-0 overflow-hidden bg-dark">
-						<img src={'/' + (project.imgFull || project.imgThumb)} alt="" aria-hidden="true" draggable="false" class="fill-backdrop" />
+						<img src={'/' + large(project)} alt="" aria-hidden="true" draggable="false" class="fill-backdrop" />
 						<img
-							src={'/' + (project.imgFull || project.imgThumb)}
+							src={'/' + large(project)}
 							alt={project.name}
 							class="fade-img relative h-full w-full object-contain"
 							draggable="false"
@@ -77,10 +84,9 @@
 						<div class="flex flex-wrap items-center gap-x-3 gap-y-1">
 							<span class="font-bold {yearColor(project.year)}">{project.year}</span>
 							<span class="font-bold text-white">{project.name}</span>
-							<span class="flex gap-1.5 text-white/50">
+							<span class="flex gap-1.5 text-white/65">
 								{#each project.technologies as t}
-									{@const Icon = TechIcons[t]}
-									<Icon class="h-4 w-4" aria-label={t} />
+									<TechIcon tech={t} class="h-4 w-4" />
 								{/each}
 							</span>
 						</div>

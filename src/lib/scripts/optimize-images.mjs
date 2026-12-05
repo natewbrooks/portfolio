@@ -9,6 +9,8 @@ const OUT_DIR = "static/images/optimized";
 const PATTERN = ["**/*.png", "**/*.jpg", "**/*.jpeg", "**/*.webp"];
 
 const MAX_W = 768;
+const SM_W = 480;
+const LG_W = 1280;
 const QUALITY = 80;
 
 await fs.mkdir(OUT_DIR, { recursive: true });
@@ -16,7 +18,7 @@ await fs.mkdir(OUT_DIR, { recursive: true });
 const files = await fg(PATTERN, {
   cwd: INPUT_DIR,
   absolute: true,
-  ignore: ["optimized/**"],
+  ignore: ["optimized/**", "**/*.pdf"],
 });
 
 await Promise.all(
@@ -38,6 +40,22 @@ await Promise.all(
       .webp({ quality: QUALITY });
 
     await pipeline.toFile(outAbs);
+
+    // A large size for the project preview modal (it displays up to ~900px wide).
+    const lgAbs = path.join(process.cwd(), OUT_DIR, "lg", `${baseName}.webp`);
+    await fs.mkdir(path.dirname(lgAbs), { recursive: true });
+    await sharp(abs)
+      .resize({ width: LG_W, withoutEnlargement: true })
+      .webp({ quality: 76 })
+      .toFile(lgAbs);
+
+    // A small size for project cards (they display ~250-300px wide).
+    const smAbs = path.join(process.cwd(), OUT_DIR, "sm", `${baseName}.webp`);
+    await fs.mkdir(path.dirname(smAbs), { recursive: true });
+    await sharp(abs)
+      .resize({ width: SM_W, withoutEnlargement: true })
+      .webp({ quality: 72 })
+      .toFile(smAbs);
 
     console.log(
       `optimized: ${path.relative(process.cwd(), abs)} -> ${path.relative(process.cwd(), outAbs)}${shouldResize ? ` (<=${MAX_W}px)` : ""}`

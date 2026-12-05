@@ -110,7 +110,7 @@
 
 	<!-- Always in the layout, so the section never grows once the count is known. -->
 	<div
-		class="mt-1 flex items-center justify-end gap-1 text-xs text-white/40 tabular-nums transition-opacity duration-300"
+		class="mt-1 flex items-center justify-end gap-1 text-xs text-white/60 tabular-nums transition-opacity duration-300"
 		class:invisible={total <= 1}
 		class:opacity-0={total <= 1}
 	>

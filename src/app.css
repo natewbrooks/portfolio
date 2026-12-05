@@ -8,7 +8,10 @@
   src: url("/src/lib/assets/fonts/DroidSansMono.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
-  font-display: swap;
+  font-display: optional;
+  /* Outside the latin subset only, and not emoji: the font has none, and
+     checking for them made every visit download this file. */
+  unicode-range: U+0250-1FFF, U+2070-209F, U+20D0-FFFF;
 }
 
 /* Keep the full font as a fallback for live activity in other writing systems. */
@@ -17,7 +20,7 @@
   src: url("/src/lib/assets/fonts/DroidSansMono-latin.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
-  font-display: swap;
+  font-display: optional;
   unicode-range: U+0000-024F, U+2000-206F, U+20A0-20CF;
 }
 
@@ -158,6 +161,8 @@ html.crt body {
   text-shadow: 0 0 3px color-mix(in srgb, currentColor 28%, transparent);
 }
 html.crt[data-palette="paper"] body { text-shadow: none; }
+/* Browsers reset text-shadow on form controls; let tabs and buttons glow too. */
+html.crt :is(button, input, textarea, select) { text-shadow: inherit; }
 /* A cut-out in the CRT layer over the resume PDF, tracked by CvView. */
 html.crt-hole .crt-fx {
   clip-path: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0,
