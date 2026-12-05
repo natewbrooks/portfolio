@@ -257,3 +257,9 @@ html[data-palette="paper"] .avatar { filter: sepia(0.22) saturate(0.95) brightne
 .edge-shade-l { background: linear-gradient(to right, rgb(0 0 0 / var(--edge-a, 0.45)), transparent); }
 .edge-shade-r { background: linear-gradient(to left, rgb(0 0 0 / var(--edge-a, 0.45)), transparent); }
 html[data-palette="paper"] { --edge-a: 0.16; }
+/* Dark mode keeps the portrait's studio backdrop, redrawn as a gradient behind
+   the cut-out (no second image); light mode shows the cut-out on the page. */
+html:not([data-palette="paper"]) img.avatar {
+  background: radial-gradient(ellipse 80% 70% at 50% 36%, #e2e0e2 0%, #cdc9cc 38%, #b6b3b6 62%, #8a888a 88%, #5f5e63 108%);
+  border-radius: 0.125rem;
+}
