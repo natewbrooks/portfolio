@@ -12,11 +12,25 @@
 	const id = `moon-${uid}`;
 	const dark = $derived(ui.palette !== 'paper');
 
+	// The new palette is revealed by a hard-edged circle growing out of the
+	// top-right corner (View Transitions). Browsers without them, and people who
+	// ask for less motion, get an instant swap: no colour fade, so nothing on the
+	// page is caught half-way between palettes.
 	function toggle() {
-		const root = document.documentElement;
-		root.classList.add('palette-swap');
-		ui.palette = applyPalette(dark ? 'paper' : 'midnight');
-		setTimeout(() => root.classList.remove('palette-swap'), 400);
+		const next = dark ? 'paper' : 'midnight';
+		const swap = () => (ui.palette = applyPalette(next));
+		const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+		if (!document.startViewTransition || reduce) return swap();
+		const transition = document.startViewTransition(swap);
+		transition.ready.then(() => {
+			const w = window.innerWidth;
+			const h = window.innerHeight;
+			const r = Math.hypot(w, h);
+			document.documentElement.animate(
+				{ clipPath: [`circle(0px at ${w}px 0px)`, `circle(${r}px at ${w}px 0px)`] },
+				{ duration: 650, easing: 'cubic-bezier(0.65, 0, 0.35, 1)', pseudoElement: '::view-transition-new(root)' }
+			);
+		});
 	}
 </script>
 
