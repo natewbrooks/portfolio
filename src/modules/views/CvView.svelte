@@ -1,17 +1,22 @@
 <script lang="ts">
-  import { getContext, onMount } from "svelte";
+  import { onMount } from "svelte";
   import IconDownload from "~icons/mdi/download";
   import IconOpenNew from "~icons/mdi/open-in-new";
-  import IconHome from "~icons/mdi/home";
 
   const pdfUrl = "Nathaniel Brooks Resume.pdf";
   
-  const navigateToHome = getContext<() => void>("navigateToHome");
 
-  // Keep the CRT effect on the page but cut it out over the PDF itself:
-  // publish the embed's viewport rect for the overlay's clip-path hole.
+  // Phones (Android Chrome among them) cannot show a PDF inside a page, so they
+  // get a picture of the one-page resume that opens the real PDF when tapped.
+  // Desktop browsers with a PDF viewer keep the embedded document.
+  // 'auto' is the server render: the picture on phones, nothing yet on desktop.
+  let mode = $state<"auto" | "embed" | "image">("auto");
+
+  // Keep the CRT effect on the page but cut it out over the resume itself:
+  // publish its viewport rect for the overlay's clip-path hole.
   let pdf: HTMLElement;
   onMount(() => {
+    mode = navigator.pdfViewerEnabled !== false && matchMedia("(min-width: 768px)").matches ? "embed" : "image";
     const root = document.documentElement;
     let frame = 0;
     const track = () => {
@@ -47,38 +52,54 @@
 <div class="relative py-4 px-4 h-full flex flex-col space-y-2 min-h-screen">
     <div class="sticky top-0 w-full flex items-center justify-between bg-darkest py-2 z-10">
         <span class="text-orange font-bold">my resume</span>
-        <div class="flex items-center space-x-4">
-            <a 
-                href={pdfUrl} 
+        <div class="flex items-center gap-2">
+            <a
+                href={pdfUrl}
                 download="NathanielBrooksResume.pdf"
                 data-umami-event="resume-download"
-                class="text-green hover:text-green/80 transition-colors flex items-center space-x-1"
-                aria-label="Download resume"
+                class="flex items-center gap-1.5 rounded-md px-2 py-1.5 text-sm text-green transition-colors hover:bg-green/10"
             >
-                <IconDownload class="w-5 h-5" />
-                <span class="hidden sm:inline text-sm">download</span>
+                <IconDownload class="h-4 w-4" />
+                <span>download</span>
             </a>
-            <a 
-                href={pdfUrl} 
+            <a
+                href={pdfUrl}
                 target="_blank"
                 data-umami-event="resume-open-new-tab"
-                class="text-blue hover:text-blue/80 transition-colors flex items-center space-x-1"
-                aria-label="Open resume in new tab"
+                class="flex items-center gap-1.5 rounded-md px-2 py-1.5 text-sm text-blue transition-colors hover:bg-blue/10"
             >
-                <IconOpenNew class="w-5 h-5" />
-                <span class="hidden sm:inline text-sm">open in new tab</span>
+                <IconOpenNew class="h-4 w-4" />
+                <span>open</span>
             </a>
-            <button 
-                onclick={() => navigateToHome?.()}
-                class="text-pink hover:text-pink/80 transition-colors flex items-center space-x-1 cursor-pointer"
-                aria-label="Return to home"
-            >
-                <IconHome class="w-5 h-5" />
-                <span class="hidden sm:inline text-sm">return</span>
-            </button>
         </div>
     </div>
     <!-- No viewer toolbar: it slid the document down 56px after load (a layout
          shift), and the download / new-tab buttons above already cover it. -->
-    <embed bind:this={pdf} src={`${pdfUrl}#toolbar=0&navpanes=0&view=FitH`} class="w-full flex-1 rounded-sm" style="min-height: 80vh;">
+    <div
+      bind:this={pdf}
+      class="flex w-full flex-col {mode === 'embed' ? 'min-h-[80vh] flex-1' : mode === 'auto' ? 'md:min-h-[80vh]' : ''}"
+    >
+      {#if mode === "embed"}
+        <embed src={`${pdfUrl}#toolbar=0&navpanes=0&view=FitH`} type="application/pdf" class="w-full flex-1 rounded-sm" style="min-height: 80vh;">
+      {:else}
+        <a
+          href={pdfUrl}
+          target="_blank"
+          data-umami-event="resume-image-open"
+          class="block w-full {mode === 'auto' ? 'md:hidden' : ''}"
+          aria-label="Open resume PDF"
+        >
+          <img
+            src="/resume-900.webp"
+            srcset="/resume-900.webp 900w, /resume-1400.webp 1400w"
+            sizes="(min-width: 768px) 736px, 100vw"
+            width="900"
+            height="1165"
+            alt="Nathaniel Brooks's resume"
+            class="h-auto w-full rounded-sm bg-white"
+            fetchpriority="high"
+          />
+        </a>
+      {/if}
+    </div>
 </div>
