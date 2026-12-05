@@ -2,14 +2,14 @@
 	import { projects, TechIcons } from '$lib/types/project';
 	import { ui } from '$lib/ui.svelte';
 	import { reveal } from '$lib/reveal';
-	import SectionHeader from '../../modules/SectionHeader.svelte';
-	import HScroller from '../../modules/HScroller.svelte';
-	import Lightbox from '../../modules/Lightbox.svelte';
+	import SectionHeader from '../modules/SectionHeader.svelte';
+	import HScroller from '../modules/HScroller.svelte';
+	import Lightbox from '../modules/Lightbox.svelte';
 	import IconOpen from '~icons/mdi/arrow-top-right';
 	import IconExpand from '~icons/mdi/arrow-expand';
 	import IconClose from '~icons/mdi/close';
-
-	let { layout }: { layout: 'gallery' | 'grid' } = $props();
+	import IconTune from '~icons/mdi/tune-variant';
+	import { TECH } from '$lib/types/project';
 
 	const yearColor = (y: number) =>
 		({ 2025: 'text-purple', 2024: 'text-pink', 2023: 'text-orange' })[y] ?? 'text-green';
@@ -17,7 +17,24 @@
 	const YEARS = ['all', '2026', '2025', '2024', 'earlier'] as const;
 	let year = $state<(typeof YEARS)[number]>('all');
 	let open = $state(-1);
-	let showAll = $state(false);
+	let menuOpen = $state(false);
+
+	// Technologies by how many projects use them, for the optional tech filter.
+	const techs = Object.entries(
+		projects.reduce<Record<string, number>>((acc, p) => {
+			for (const t of p.technologies) acc[t] = (acc[t] ?? 0) + 1;
+			return acc;
+		}, {})
+	).sort((a, b) => b[1] - a[1]) as [TECH, number][];
+
+	const pickTech = (t: string) => {
+		ui.techFilter = ui.techFilter === t ? '' : t;
+		menuOpen = false;
+	};
+
+	$effect(() => {
+		if (ui.v.stack === 'off') ui.techFilter = '';
+	});
 	let scroller: HScroller | undefined = $state();
 
 	const visible = $derived(
@@ -98,17 +115,57 @@
 					>{y}</button
 				>
 			{/each}
-			{#if ui.techFilter}
+			{#if ui.techFilter && ui.v.stack !== 'menu'}
 				<button type="button" onclick={() => (ui.techFilter = '')} class="flex shrink-0 items-center gap-1 rounded border border-pink px-2 py-0.5 text-xs text-pink" aria-label="Clear technology filter">
 					{ui.techFilter.toLowerCase()} <IconClose class="h-3 w-3" />
 				</button>
 			{/if}
 		</div>
+		{#if ui.v.stack === 'menu'}
+			<div class="relative shrink-0">
+				<button
+					type="button"
+					onclick={() => (menuOpen = !menuOpen)}
+					aria-expanded={menuOpen}
+					aria-haspopup="true"
+					class="flex items-center gap-1 rounded px-2 py-0.5 text-xs {ui.techFilter ? 'text-pink' : 'text-white/50 hover:text-white'}"
+				>
+					<IconTune class="h-3.5 w-3.5" />{ui.techFilter ? ui.techFilter.toLowerCase() : 'tech'}
+				</button>
+			{#if menuOpen}
+					<div class="menu absolute top-full right-0 z-20 mt-1 grid w-56 grid-cols-2 gap-0.5 rounded-md border border-white/10 bg-dark p-1.5 shadow-xl">
+						{#each techs as [t, n]}
+							{@const Icon = TechIcons[t]}
+							<button type="button" onclick={() => pickTech(t)} class="flex items-center gap-1.5 rounded px-1.5 py-1 text-left text-xs {ui.techFilter === t ? 'bg-pink/15 text-pink' : 'text-white/70 hover:bg-white/5'}">
+								<Icon class="h-3.5 w-3.5 shrink-0" /><span class="truncate">{t.toLowerCase()}</span><span class="ml-auto text-white/30">{n}</span>
+							</button>
+						{/each}
+					</div>
+				{/if}
+			</div>
+		{/if}
 	</SectionHeader>
+
+	{#if ui.v.stack === 'row'}
+		<div class="no-scrollbar -mx-4 -mt-2 mb-3 flex gap-1.5 overflow-x-auto px-4 md:mx-0 md:px-0" role="group" aria-label="Filter by technology">
+			{#each techs as [t, n]}
+				{@const Icon = TechIcons[t]}
+				<button
+					type="button"
+					aria-pressed={ui.techFilter === t}
+					title="{t} · {n} projects"
+					onclick={() => pickTech(t)}
+					class="flex shrink-0 items-center gap-1 rounded-full border px-2 py-0.5 text-xs transition-colors {ui.techFilter === t ? 'border-pink text-pink' : 'border-white/10 text-white/45 hover:text-white'}"
+				>
+					<Icon class="h-3.5 w-3.5" />{t.toLowerCase()}
+				</button>
+			{/each}
+		</div>
+	{/if}
 
 	{#if visible.length === 0}
 		<p class="py-6 text-center text-xs text-white/40">no projects match that filter</p>
-	{:else if layout === 'gallery'}
+	{:else}
 		<HScroller label="Projects" bind:this={scroller}>
 			{#each visible as p, i (p.name)}
 				<li class="w-[80%] shrink-0 snap-start sm:w-[46%] md:w-[280px]" use:reveal={{ axis: 'x', delay: Math.min(i, 4) * 70 }}>
@@ -116,17 +173,6 @@
 				</li>
 			{/each}
 		</HScroller>
-	{:else}
-		<ul class="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-3">
-			{#each showAll ? visible : visible.slice(0, 6) as p, i (p.name)}
-				<li use:reveal={{ delay: (i % 3) * 70 }}>{@render card(p, i)}</li>
-			{/each}
-		</ul>
-		{#if visible.length > 6}
-			<button type="button" class="mx-auto mt-4 block rounded border border-white/15 px-3 py-1 text-xs text-white/60" onclick={() => (showAll = !showAll)} aria-expanded={showAll}>
-				{showAll ? 'show fewer' : `show all ${visible.length}`}
-			</button>
-		{/if}
 	{/if}
 </section>
 

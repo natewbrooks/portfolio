@@ -54,40 +54,6 @@ export const palettes: Palette[] = [
 		}
 	},
 	{
-		id: 'frost',
-		name: 'frost',
-		scheme: 'dark',
-		colors: {
-			darkest: '#12161e',
-			dark: '#1a202c',
-			black: '#1a202c',
-			light: '#263042',
-			white: '#dce3ef',
-			orange: '#f0cf8c',
-			pink: '#f592b4',
-			purple: '#b6a4f5',
-			green: '#8de6cc',
-			blue: '#7ab8ff'
-		}
-	},
-	{
-		id: 'phosphor',
-		name: 'phosphor',
-		scheme: 'dark',
-		colors: {
-			darkest: '#0a0f0b',
-			dark: '#121a14',
-			black: '#121a14',
-			light: '#1c2a1f',
-			white: '#c9f2d2',
-			orange: '#ffcf66',
-			pink: '#5cf2a0',
-			purple: '#9de8c0',
-			green: '#39ff8c',
-			blue: '#6ce6d8'
-		}
-	},
-	{
 		id: 'paper',
 		name: 'paper',
 		scheme: 'light',

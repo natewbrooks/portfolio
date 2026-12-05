@@ -93,140 +93,95 @@ button {
   scrollbar-gutter: stable;
   --ease-out-quint: cubic-bezier(0.230, 1.000, 0.320, 1.000);
   --ease-in-quint: cubic-bezier(0.755, 0.050, 0.855, 0.060);
-  --screen-background: #121010;
 }
 
-@keyframes crt-flicker {
-  0% { opacity: 0.05; }
-  10% { opacity: 0.10; }
-  20% { opacity: 0.03; }
-  30% { opacity: 0.12; }
-  40% { opacity: 0.06; }
-  50% { opacity: 0.14; }
-  60% { opacity: 0.05; }
-  70% { opacity: 0.11; }
-  80% { opacity: 0.04; }
-  90% { opacity: 0.09; }
-  100% { opacity: 0.06; }
-}
-
-@keyframes crt-turn-on {
-  0% {
-    transform: scale(1, 0.8) translate3d(0, 0, 0);
-    filter: brightness(30);
-    opacity: 1;
-  }
-  3.5% { transform: scale(1, 0.8) translate3d(0, 100%, 0); }
-  3.6% { transform: scale(1, 0.8) translate3d(0, -100%, 0); opacity: 1; }
-  9% {
-    transform: scale(1.3, 0.6) translate3d(0, 100%, 0);
-    filter: brightness(30);
-    opacity: 0;
-  }
-  11% {
-    transform: scale(1, 1) translate3d(0, 0, 0);
-    filter: contrast(0) brightness(0);
-    opacity: 0;
-  }
-  100% {
-    transform: scale(1, 1) translate3d(0, 0, 0);
-    filter: contrast(1) brightness(1.15) saturate(1.25);
-    opacity: 1;
-  }
-}
-
-@keyframes crt-turn-off {
-  0% {
-    transform: scale(1, 1.3) translate3d(0, 0, 0);
-    filter: brightness(1);
-    opacity: 1;
-  }
-  60% {
-    transform: scale(1.3, 0.001) translate3d(0, 0, 0);
-    filter: brightness(10);
-  }
-  100% {
-    transform: scale(0.0001, 0.0001) translate3d(0, 0, 0);
-    filter: brightness(50);
-    opacity: 0;
-  }
-}
-
-.crt-container {
-  position: relative;
-  overflow: hidden;
-  background: var(--screen-background);
-  border: 2px solid #666;
-}
-
-.crt-container::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(transparent 50%, rgba(0, 0, 0, 0.25) 50%),
-    linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.03), rgba(0, 0, 255, 0.06));
-  background-size: 100% 2px, 3px 100%;
-  pointer-events: none;
-  z-index: 2;
-}
-
-.crt-container::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: rgba(18, 16, 16, 0.10);
-  opacity: 0;
-  pointer-events: none;
-  z-index: 3;
-}
-
-.crt-screen {
-  width: 100%;
-  height: 100%;
-  border: none;
-}
-
-.crt-on .crt-container::after {
-  animation: crt-flicker 0.15s infinite;
-}
-
-.crt-off .crt-screen {
-  animation: crt-turn-off 0.55s var(--ease-out-quint) forwards;
-}
-
-.crt-on .crt-screen {
-  animation: crt-turn-on 1.2s linear forwards;
-}
-
-.crt-overlay {
+/* ---------- CRT effect ----------
+   Built only from layers every engine renders cheaply: gradient scanlines, a
+   vignette, one slow GPU-transformed band and text-shadow glow. No SVG filters
+   or page-wide backdrop-filter, which are slow or inconsistent on Firefox and
+   iOS Safari. Intensity comes from html.crt-subtle / html.crt-full. */
+.crt-fx {
+  --scan: 0.16;
+  --vig: 0.4;
   position: fixed;
   inset: 0;
-  z-index: 40;
+  z-index: 45;
   pointer-events: none;
+  overflow: hidden;
 }
+html.crt-full .crt-fx { --scan: 0.26; --vig: 0.6; }
+html[data-palette="paper"] .crt-fx { --scan: 0.05; --vig: 0.12; }
+html.crt-full[data-palette="paper"] .crt-fx { --scan: 0.09; --vig: 0.2; }
 
-.crt-overlay::before {
+.crt-fx::before {
   content: "";
   position: absolute;
   inset: 0;
-  background:
-    linear-gradient(transparent 50%, rgba(0, 0, 0, 0.25) 50%),
-    linear-gradient(
-      90deg,
-      rgba(255, 0, 0, 0.06),
-      rgba(0, 255, 0, 0.03),
-      rgba(0, 0, 255, 0.06)
-    );
-  background-size: 100% 2px, 3px 100%;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 2px,
+    rgba(0, 0, 0, var(--scan)) 2px,
+    rgba(0, 0, 0, var(--scan)) 3px
+  );
 }
-
-.crt-overlay::after {
+.crt-fx::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: rgba(18, 16, 16, 0.08);
-  animation: crt-flicker 0.15s infinite;
+  background: radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, var(--vig)) 100%);
+}
+.crt-roll {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 25vh;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    color-mix(in srgb, var(--color-white) 5%, transparent),
+    transparent
+  );
+  animation: crt-roll 9s linear infinite;
+  will-change: transform;
+}
+html.crt-full .crt-roll { animation-duration: 6s; }
+@keyframes crt-roll {
+  from { transform: translateY(-30vh); }
+  to { transform: translateY(130vh); }
+}
+
+/* Phosphor glow: each glyph blooms in its own color. */
+html.crt-subtle body {
+  text-shadow: 0 0 3px color-mix(in srgb, currentColor 35%, transparent);
+}
+html.crt-full body {
+  text-shadow:
+    0 0 4px color-mix(in srgb, currentColor 50%, transparent),
+    -0.6px 0 rgba(255, 40, 90, 0.28),
+    0.6px 0 rgba(40, 200, 255, 0.28);
+}
+html[data-palette="paper"].crt-subtle body,
+html[data-palette="paper"].crt-full body {
+  text-shadow: -0.4px 0 rgba(255, 40, 90, 0.18), 0.4px 0 rgba(40, 160, 255, 0.18);
+}
+
+/* Full mode powers on once when the page loads. No fill mode, so the
+   transform is gone afterwards and fixed elements are unaffected. */
+html.crt-full main.crt-boot {
+  animation: crt-turn-on 0.9s var(--ease-out-quint);
+}
+@keyframes crt-turn-on {
+  0% { transform: scaleY(0.004) scaleX(0.6); filter: brightness(4); opacity: 1; }
+  35% { transform: scaleY(0.004) scaleX(1); filter: brightness(3); }
+  60% { transform: scaleY(1); filter: brightness(1.6); }
+  100% { transform: none; filter: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .crt-roll { display: none; }
+  html.crt-full main.crt-boot { animation: none; }
 }
 
 /* ---------- Scroll reveal ---------- */

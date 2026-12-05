@@ -7,11 +7,8 @@
 	let open = $state(true);
 	const keys = Object.keys(variantOptions) as (keyof Variants)[];
 
-	function apply(preset: 'current' | 'recommended') {
-		for (const k of keys) {
-			const value = preset === 'recommended' ? recommended[k] : (Object.keys(variantOptions[k])[0] as never);
-			setVariant(k, value as never);
-		}
+	function applyRecommended() {
+		for (const k of keys) setVariant(k, recommended[k] as never);
 	}
 </script>
 
@@ -43,8 +40,7 @@
 					<PalettePicker compact />
 				</div>
 				<div class="mt-1 flex gap-2">
-					<button type="button" class="flex-1 rounded border border-white/15 py-1 text-white/70" onclick={() => apply('current')}>all current</button>
-					<button type="button" class="flex-1 rounded bg-green py-1 font-bold text-darkest" onclick={() => apply('recommended')}>recommended</button>
+					<button type="button" class="flex-1 rounded bg-green py-1 font-bold text-darkest" onclick={applyRecommended}>reset to recommended</button>
 				</div>
 			</div>
 		</div>

@@ -6,6 +6,7 @@
 	import { paletteCss, palettes, applyPalette } from '$lib/themes';
 	import { ui, readVariantsFromUrl } from '$lib/ui.svelte';
 	import LabPanel from '../modules/LabPanel.svelte';
+	import CrtOverlay from '../modules/CrtOverlay.svelte';
 	import { setContext, onMount, tick } from 'svelte';
 	import { beforeNavigate, pushState } from '$app/navigation';
 	import { page } from '$app/stores';
@@ -215,7 +216,7 @@
 
 <svelte:window bind:innerWidth={windowWidth} bind:scrollY={scrollY} />
 
-<main class="mx-auto max-w-3xl font-sans h-full w-full text-sm md:text-md pb-28 md:pb-16">
+<main class="crt-boot mx-auto max-w-3xl font-sans h-full w-full text-sm md:text-md pb-28 md:pb-16">
 	<Header />
     
 	<div class="relative">
@@ -259,6 +260,10 @@
 		</div>
 	</div>
 </main>
+
+{#if ui.v.crt !== 'off'}
+	<CrtOverlay />
+{/if}
 
 {#if ui.lab}
 	<LabPanel />

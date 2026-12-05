@@ -1,6 +1,6 @@
 <script lang="ts">
-	import SectionHeader from '../../modules/SectionHeader.svelte';
-	import HScroller from '../../modules/HScroller.svelte';
+	import SectionHeader from '../modules/SectionHeader.svelte';
+	import HScroller from '../modules/HScroller.svelte';
 	import { reveal } from '$lib/reveal';
 	import { workExperience } from '$lib/types/work';
 	import { roles, fmt } from '$lib/workTimeline';
