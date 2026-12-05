@@ -102,8 +102,8 @@ button {
    (desktop and iOS) all render identically and cheaply: no SVG filters,
    blend modes, backdrop-filter or animation. Enabled by html.crt. */
 .crt-fx {
-  --scan: 0.09;
-  --vig: 0.3;
+  --scan: 0.105;
+  --vig: 0.36;
   position: fixed;
   top: 0;
   left: 0;
@@ -141,7 +141,16 @@ button {
       rgba(0, 0, 0, var(--scan)) 3px
     );
 }
-html[data-palette="paper"] .crt-fx { --scan: 0.035; --vig: 0.1; }
+/* Fine grain dithers the vignette: a dark gradient spans only a few 8-bit
+   shades, which otherwise show as distinct rings. */
+.crt-fx::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('/crt-grain.png');
+  opacity: var(--grain, 1);
+}
+html[data-palette="paper"] .crt-fx { --scan: 0.04; --vig: 0.12; --grain: 0.45; }
 
 html.crt body {
   text-shadow: 0 0 3px color-mix(in srgb, currentColor 28%, transparent);
