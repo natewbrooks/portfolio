@@ -230,3 +230,19 @@ html { scroll-behavior: smooth; }
   pointer-events: none;
   user-select: none;
 }
+
+/* Dotted link underline with round dots, larger and more spaced than the
+   browser's dotted decoration; turns into a solid line on hover. */
+.link-dots {
+  text-decoration: none;
+  padding-bottom: 4px;
+  background-image: radial-gradient(circle, currentColor 1px, transparent 1.4px);
+  background-size: 6px 3px;
+  background-repeat: repeat-x;
+  background-position: 0 100%;
+}
+.link-dots:hover,
+.link-dots:focus-visible {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 100% 1.5px;
+}

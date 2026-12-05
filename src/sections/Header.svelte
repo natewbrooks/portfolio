@@ -117,7 +117,7 @@
       <h1 class="text-purple font-bold">@ <a href="http://www.gopanda.dev" target="_blank" rel="noopener noreferrer">gopanda</a></h1>
       </div>
       
-      <div class="group mt-auto flex gap-4 pt-2 text-[32px] min-[375px]:gap-5 min-[375px]:text-[36px] md:mt-0 md:gap-2 md:pt-1 md:text-[18px]">
+      <div class="group mt-auto flex gap-4 pt-2 text-[28px] min-[375px]:gap-4 min-[375px]:text-[31px] md:mt-0 md:gap-2 md:pt-1 md:text-[18px]">
         {#each socialLinks as { icon: Icon, href, label, colorClass }}
           <a 
             {href} 

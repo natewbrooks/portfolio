@@ -10,6 +10,7 @@
   import IconFire from "~icons/mdi/fire";
   import IconBrain from "~icons/mdi/brain";
   import IconGame from "~icons/solar/gamepad-bold";
+  import IconSmash from "./IconSmash.svelte";
 
   type SpotifySummary = {
     listening?: {
@@ -44,7 +45,8 @@
         icon: IconGame,
         colorClass: "text-purple",
         label: "favorite game:",
-        status: "super smash bros. melee"
+        status: "super smash bros. melee",
+        trailing: IconSmash
       }
     );
 
@@ -107,13 +109,14 @@
 
 <div class="status-strip overflow-hidden w-full relative border-t-1 border-dark pt-2">
   <Marquee class="[--duration:40s] [--gap:2rem]">
-    {#each statusItems as { icon, colorClass, label, status, subLabel }}
+    {#each statusItems as { icon, colorClass, label, status, subLabel, trailing: Trailing }}
       {@const Icon = icon}
       <div class="flex space-x-2 items-center whitespace-nowrap">
         <Icon class={colorClass}/>
         <p class={colorClass}>
           <span class="">{label.toLowerCase()}</span>
           <span class="text-white">{status.toLowerCase()}</span>
+          {#if Trailing}<Trailing class="ml-0.5 inline" />{/if}
           {#if subLabel}
             <span class={colorClass}>{subLabel.toLowerCase()}</span>
           {/if}

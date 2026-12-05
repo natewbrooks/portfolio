@@ -20,7 +20,7 @@
 		if (!track) return;
 		const max = track.scrollWidth - track.clientWidth;
 		const items = [...track.children].filter(
-			(el) => !el.hasAttribute('data-spacer')
+			(el) => !el.hasAttribute('data-spacer') && !el.hasAttribute('data-extra')
 		) as HTMLElement[];
 		total = items.length;
 		// The first card at least half in view is the one being read.

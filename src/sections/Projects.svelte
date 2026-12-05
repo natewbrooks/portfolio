@@ -203,6 +203,22 @@
 					{@render card(p, i)}
 				</li>
 			{/each}
+			{#if visible.length <= 2 && visible.length < projects.length}
+				<!-- A short filtered list would leave the rail mostly empty: offer the rest. -->
+				<li data-extra class="w-[80%] shrink-0 snap-start sm:w-[46%] md:w-[280px]">
+					<button
+						type="button"
+						onclick={() => {
+							year = 'all';
+							ui.techFilter = '';
+						}}
+						class="flex h-full min-h-48 w-full flex-col items-center justify-center gap-1 rounded-md border border-dashed border-white/20 text-sm text-white/65 transition-colors hover:border-pink hover:text-pink"
+					>
+						<span class="font-bold text-pink">+{projects.length - visible.length} more</span>
+						<span class="text-xs">clear filters</span>
+					</button>
+				</li>
+			{/if}
 		</HScroller>
 	{/if}
 </section>
