@@ -246,3 +246,14 @@ html { scroll-behavior: smooth; }
   background-image: linear-gradient(currentColor, currentColor);
   background-size: 100% 1.5px;
 }
+
+/* The photo takes a light tint per theme, so the theme reveal visibly sweeps
+   across it like the rest of the page instead of seeming to float above it. */
+.avatar { filter: brightness(0.9) contrast(1.04); }
+html[data-palette="paper"] .avatar { filter: sepia(0.22) saturate(0.95) brightness(1.03); }
+
+/* Scroll hint at the edges of horizontal rails: always a dark shade, in both
+   themes, so it reads as depth rather than a light glow. */
+.edge-shade-l { background: linear-gradient(to right, rgb(0 0 0 / var(--edge-a, 0.45)), transparent); }
+.edge-shade-r { background: linear-gradient(to left, rgb(0 0 0 / var(--edge-a, 0.45)), transparent); }
+html[data-palette="paper"] { --edge-a: 0.16; }

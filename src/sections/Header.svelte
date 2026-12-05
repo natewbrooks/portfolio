@@ -166,7 +166,7 @@
       >
         <img
           src={avatar}
-          class="block w-[120px] h-[135px] min-[375px]:w-[150px] min-[375px]:h-[168px] md:w-[125px] md:h-[140px] object-cover object-top select-none rounded-sm"
+          class="block w-[120px] h-[135px] min-[375px]:w-[150px] min-[375px]:h-[168px] md:w-[125px] md:h-[140px] avatar object-cover object-top select-none rounded-sm ring-1 ring-white/15"
           draggable="false"
           alt="profile pic"
           width="160"
@@ -196,7 +196,7 @@
       aria-label="Back to top"
       onclick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
     >
-      <img src={avatar} alt="" width="36" height="40" class="h-10 w-9 shrink-0 rounded-sm object-cover object-top" draggable="false" />
+      <img src={avatar} alt="" width="36" height="40" class="avatar h-10 w-9 shrink-0 rounded-sm object-cover object-top" draggable="false" />
       <span class="min-w-0 leading-tight">
         <span class="block truncate font-bold text-orange">nate w. brooks</span>
         <span class="block truncate text-xs font-bold"><span class="text-pink">software engineer</span> <span class="text-purple">@ gopanda</span></span>

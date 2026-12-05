@@ -2,14 +2,10 @@
 	import { applyPalette } from '$lib/themes';
 	import { ui } from '$lib/ui.svelte';
 
-	// Dark / light switch. One icon morphs between moon and sun: the rays spin
-	// and shrink away as the disc grows, and a shadow slides in to carve the
-	// crescent. Transforms only, so every engine animates it the same way.
+	// Dark / light switch: the moon spins out as the sun spins in. Transforms
+	// and opacity only, so every engine animates it the same way.
 	let { variant = 'inline' }: { variant?: 'inline' | 'dock' } = $props();
 
-	// Stable across server and browser, unique per toggle on the page.
-	const uid = $props.id();
-	const id = `moon-${uid}`;
 	const dark = $derived(ui.palette !== 'paper');
 
 	// The new palette is revealed by a hard-edged circle growing out of the
@@ -46,20 +42,17 @@
 		: 'flex items-center gap-1.5 py-1 text-sm text-orange'}
 >
 	<svg viewBox="0 0 24 24" class="theme-icon h-5 w-5" aria-hidden="true">
-		<mask {id}>
-			<rect width="24" height="24" fill="#fff" />
-			<circle class="bite" cx="17" cy="7" r="6.5" fill="#000" />
-		</mask>
-		<circle class="disc" cx="12" cy="12" r="8.5" fill="currentColor" mask="url(#{id})" />
-		<g class="rays" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-			<line x1="12" y1="1.5" x2="12" y2="3.5" />
-			<line x1="12" y1="20.5" x2="12" y2="22.5" />
-			<line x1="1.5" y1="12" x2="3.5" y2="12" />
-			<line x1="20.5" y1="12" x2="22.5" y2="12" />
-			<line x1="4.6" y1="4.6" x2="6" y2="6" />
-			<line x1="18" y1="18" x2="19.4" y2="19.4" />
-			<line x1="4.6" y1="19.4" x2="6" y2="18" />
-			<line x1="18" y1="6" x2="19.4" y2="4.6" />
+		<path class="moon" fill="currentColor" d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7z" />
+		<g class="sun" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+			<circle cx="12" cy="12" r="4.2" stroke="none" />
+			<line x1="12" y1="2" x2="12" y2="4" />
+			<line x1="12" y1="20" x2="12" y2="22" />
+			<line x1="2" y1="12" x2="4" y2="12" />
+			<line x1="20" y1="12" x2="22" y2="12" />
+			<line x1="4.9" y1="4.9" x2="6.3" y2="6.3" />
+			<line x1="17.7" y1="17.7" x2="19.1" y2="19.1" />
+			<line x1="4.9" y1="19.1" x2="6.3" y2="17.7" />
+			<line x1="17.7" y1="6.3" x2="19.1" y2="4.9" />
 		</g>
 	</svg>
 	<!-- Icon and label follow html[data-palette], which is set before first paint,
@@ -68,39 +61,35 @@
 </button>
 
 <style>
-	/* Lifted out of the page snapshot during the circle reveal, so the morph
+	/* Lifted out of the page snapshot during the circle reveal, so the swap
 	   plays in step with it wherever the button sits. */
 	.theme-icon {
 		view-transition-name: theme-icon;
+		overflow: visible;
 	}
-	.theme-icon * {
+	/* The moon spins away as the sun spins in (and back). Each shape stays
+	   whole, scaled about the centre, so nothing is ever cut off mid-way. */
+	.moon,
+	.sun {
 		transform-box: view-box;
 		transform-origin: 12px 12px;
-		transition: transform 0.8s cubic-bezier(0.34, 1.4, 0.64, 1), opacity 0.5s ease;
+		transition:
+			transform 0.8s cubic-bezier(0.65, 0, 0.35, 1),
+			opacity 0.8s cubic-bezier(0.65, 0, 0.35, 1);
 	}
-	/* Dark: a full disc with the shadow over it, so a crescent; rays gone. */
-	.disc {
-		transform: scale(1);
-	}
-	.bite {
-		transform: translate(0, 0);
-	}
-	.rays {
-		transform: rotate(-90deg) scale(0.4);
+	.sun {
+		transform: rotate(-120deg) scale(0.3);
 		opacity: 0;
 	}
 	.label-light {
 		display: none;
 	}
-	/* Light: small sun with rays; the shadow waits off to the top right. */
-	:global(html[data-palette='paper']) .disc {
-		transform: scale(0.6);
+	:global(html[data-palette='paper']) .moon {
+		transform: rotate(120deg) scale(0.3);
+		opacity: 0;
 	}
-	:global(html[data-palette='paper']) .bite {
-		transform: translate(9px, -9px);
-	}
-	:global(html[data-palette='paper']) .rays {
-		transform: rotate(0deg) scale(1);
+	:global(html[data-palette='paper']) .sun {
+		transform: none;
 		opacity: 1;
 	}
 	:global(html[data-palette='paper']) .label-dark {
@@ -110,7 +99,8 @@
 		display: inline;
 	}
 	@media (prefers-reduced-motion: reduce) {
-		.theme-icon * {
+		.moon,
+		.sun {
 			transition: none;
 		}
 	}
