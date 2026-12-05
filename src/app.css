@@ -75,18 +75,18 @@ button {
 }
 
 ::-webkit-scrollbar-thumb {
-    background: rgba(255, 255, 255, 0.5);
+    background: color-mix(in srgb, var(--color-white) 50%, transparent);
     border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-    background: rgba(255, 255, 255, 0.7);
+    background: color-mix(in srgb, var(--color-white) 70%, transparent);
 }
 
 /* Firefox */
 * {
     scrollbar-width: thin;
-    scrollbar-color: rgba(255, 255, 255, 0.5) transparent;
+    scrollbar-color: color-mix(in srgb, var(--color-white) 50%, transparent) transparent;
 }
 
 :root {
@@ -227,4 +227,54 @@ button {
   inset: 0;
   background: rgba(18, 16, 16, 0.08);
   animation: crt-flicker 0.15s infinite;
+}
+
+/* ---------- Scroll reveal ---------- */
+.js .reveal,
+.js .reveal-x {
+  opacity: 0;
+  transition:
+    opacity 0.6s var(--ease-out-quint),
+    transform 0.7s var(--ease-out-quint);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.js .reveal { transform: translateY(14px); }
+.js .reveal-x { transform: translateX(24px); }
+.js .reveal.revealed,
+.js .reveal-x.revealed {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .reveal,
+  .js .reveal-x {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Smooth palette swaps without animating every transition on the page. */
+html.palette-swap,
+html.palette-swap * {
+  transition:
+    background-color 0.35s ease,
+    border-color 0.35s ease,
+    color 0.35s ease,
+    fill 0.35s ease !important;
+}
+
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* Hide the horizontal scrollbar on galleries; position is shown by a progress bar. */
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+html.no-reveal .reveal,
+html.no-reveal .reveal-x {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
 }

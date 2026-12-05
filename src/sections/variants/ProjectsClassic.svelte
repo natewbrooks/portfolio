@@ -1,6 +1,6 @@
 <script lang="ts">
   import { projects, TechIcons} from '$lib/types/project'
-  import ProjectCarousel from '../modules/ProjectCarousel.svelte';
+  import ProjectCarousel from '../../modules/ProjectCarousel.svelte';
 
   let highlighted = $state("");
   let hoverLink = $state(false);

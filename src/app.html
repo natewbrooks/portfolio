@@ -2,7 +2,19 @@
 <html lang="en" class="bg-darkest text-white" >
 	<head>
 		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+		<meta name="theme-color" content="#1f1f1f" />
+		<script>
+			// Runs before paint: restores the saved palette and enables reveal animations.
+			(function () {
+				var root = document.documentElement;
+				root.classList.add('js');
+				try {
+					var saved = localStorage.getItem('nwb-palette');
+					if (saved) root.dataset.palette = saved;
+				} catch (e) {}
+			})();
+		</script>
 		%sveltekit.head%
 		<script type="text/javascript">
 		window.addEventListener('load', function () {

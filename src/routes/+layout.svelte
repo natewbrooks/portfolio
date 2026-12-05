@@ -1,6 +1,11 @@
 <script lang="ts">
 	import '../app.css';
 	import favicon from '$lib/assets/favicon/favicon.ico';
+	import faviconSvg from '$lib/assets/favicon/favicon.svg';
+	import appleTouchIcon from '$lib/assets/favicon/apple-touch-icon.png';
+	import { paletteCss, palettes, applyPalette } from '$lib/themes';
+	import { ui, readVariantsFromUrl } from '$lib/ui.svelte';
+	import LabPanel from '../modules/LabPanel.svelte';
 	import { setContext, onMount, tick } from 'svelte';
 	import { beforeNavigate, pushState } from '$app/navigation';
 	import { page } from '$app/stores';
@@ -67,6 +72,11 @@
 	
 	// Sync with initial URL on mount
 	onMount(() => {
+		const saved = document.documentElement.dataset.palette;
+		if (saved && palettes.some((p) => p.id === saved)) ui.palette = saved;
+		readVariantsFromUrl(new URL(window.location.href));
+		const urlPalette = new URL(window.location.href).searchParams.get('palette');
+		if (urlPalette && palettes.some((p) => p.id === urlPalette)) ui.palette = applyPalette(urlPalette);
 		mounted = true;
 		currentView = getViewFromPath(window.location.pathname);
 		
@@ -191,7 +201,10 @@
 <svelte:head>
 	<title>nate w. brooks</title>
 	<meta name="description" content="Portfolio site for Nate Brooks – Software Engineer." />
-	<link rel="icon" href={favicon} />
+	<link rel="icon" href={favicon} sizes="32x32" />
+	<link rel="icon" href={faviconSvg} type="image/svg+xml" />
+	<link rel="apple-touch-icon" href={appleTouchIcon} />
+	{@html `<style>${paletteCss()}</style>`}
 	<link
 		rel="preload"
 		as="image"
@@ -202,7 +215,7 @@
 
 <svelte:window bind:innerWidth={windowWidth} bind:scrollY={scrollY} />
 
-<main class="mx-auto max-w-3xl font-sans h-full w-full text-sm md:text-md">
+<main class="mx-auto max-w-3xl font-sans h-full w-full text-sm md:text-md pb-28 md:pb-16">
 	<Header />
     
 	<div class="relative">
@@ -246,6 +259,10 @@
 		</div>
 	</div>
 </main>
+
+{#if ui.lab}
+	<LabPanel />
+{/if}
 
 <style>
 	.icon-animate {

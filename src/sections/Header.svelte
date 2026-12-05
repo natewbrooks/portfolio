@@ -9,6 +9,9 @@
   import IconHome from "~icons/mdi/home-outline";
   import IconHomeFilled from "~icons/mdi/home";
   import StatusMarquee from "../modules/StatusMarquee.svelte";
+  import PalettePicker from "../modules/PalettePicker.svelte";
+  import MobileDock from "../modules/MobileDock.svelte";
+  import { ui } from "$lib/ui.svelte";
 
   const getIsOnCvPage = getContext<() => boolean>("isOnCvPage");
   const getIsOnHomePage = getContext<() => boolean>("isOnHomePage");
@@ -96,7 +99,7 @@
       <h1 class="text-purple font-bold">@ <a href="http://www.gopanda.dev" target="_blank" rel="noopener noreferrer">gopanda</a></h1>
       </div>
       
-      <div class="group flex text-[18px] gap-2 pt-1">
+      <div class={`group flex text-[18px] pt-2 md:mt-0 md:gap-2 md:pt-1 ${ui.v.nav === 'tabs' ? 'gap-2' : 'mt-auto gap-3'}`}>
         {#each socialLinks as { icon: Icon, href, label, colorClass }}
           <a 
             {href} 
@@ -111,7 +114,7 @@
           </a>
         {/each}
       </div>
-      <nav aria-label="Main navigation" class="mt-auto flex flex-wrap items-center gap-x-4 gap-y-1 pt-3 md:mt-3 md:pt-0">
+      <nav aria-label="Main navigation" class={ui.v.nav === 'tabs' ? 'mt-auto flex flex-wrap items-center gap-x-4 gap-y-1 pt-3 md:mt-3 md:pt-0' : 'mt-3 hidden flex-wrap items-center gap-x-4 gap-y-1 md:flex'}>
         {#each navTabs as { icon: Icon, activeIcon: ActiveIcon, name, colorClass, getIsActive, onClick, getAriaLabel }}
           <button
             onclick={onClick}
@@ -122,14 +125,17 @@
             class={`flex items-center gap-1 md:py-1 text-sm transition-colors ${colorClass}`}
           >
             {#if getIsActive()}
-              <ActiveIcon class={name === "resume" ? "h-6 w-6 md:h-4 md:w-4" : "h-[26px] w-[26px] md:h-4 md:w-4"} />
+              <ActiveIcon class={ui.v.nav === 'tabs' ? 'h-6 w-6 md:h-4 md:w-4' : 'h-4 w-4'} />
             {:else}
-              <Icon class={name === "resume" ? "h-6 w-6 md:h-4 md:w-4" : "h-[26px] w-[26px] md:h-4 md:w-4"} />
+              <Icon class={ui.v.nav === 'tabs' ? 'h-6 w-6 md:h-4 md:w-4' : 'h-4 w-4'} />
             {/if}
             <span class:underline={getIsActive()} class="hidden underline-offset-4 md:inline">{name}</span>
           </button>
         {/each}
       </nav>
+      <div class="mt-3 hidden md:block">
+        <PalettePicker />
+      </div>
     </div>
 
     <div class="group flex shrink-0 justify-end">
@@ -142,7 +148,7 @@
       >
         <img
           src="images/optimized/nate-avatar.webp"
-          class="block w-[125px] h-[140px] object-cover object-top select-none"
+          class="block w-[110px] h-[124px] md:w-[125px] md:h-[140px] object-cover object-top select-none rounded-sm"
           draggable="false"
           alt="profile pic"
           width="125"
@@ -159,3 +165,7 @@
     <StatusMarquee />
   </div>
 </header>
+
+{#if ui.v.nav === 'dock'}
+  <MobileDock tabs={navTabs} />
+{/if}
