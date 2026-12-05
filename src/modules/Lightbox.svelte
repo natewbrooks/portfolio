@@ -51,7 +51,7 @@
 </script>
 
 <div
-	class="lightbox fixed inset-0 z-[100] flex items-center justify-center bg-black/80 p-3 backdrop-blur-sm md:p-8"
+	class="lightbox fixed inset-0 z-[100] flex items-center justify-center bg-[rgb(0_0_0/0.85)] md:p-8 md:backdrop-blur-sm"
 	role="dialog"
 	aria-modal="true"
 	aria-label={project.name}
@@ -64,23 +64,24 @@
 		if (Math.abs(dx) > 50) go(dx < 0 ? 1 : -1);
 	}}
 >
-	<div class="panel relative flex max-h-full w-full max-w-4xl flex-col overflow-hidden rounded-md border border-white/10 bg-darkest">
-		<!-- Old and new slides share one grid cell, so they cross over without
+	<div class="panel relative flex h-full w-full max-w-4xl flex-col overflow-hidden bg-darkest md:h-auto md:max-h-full md:rounded-md md:border md:border-white/10">
+		<!-- Phones: the panel fills the screen, so the whole description shows
+		     without scrolling. Old and new slides share one grid cell, so they cross over without
 		     the panel jumping. The image frame is a fixed 16:10 box it fills. -->
-		<div class="grid min-h-0 overflow-hidden [&>*]:[grid-area:1/1]">
+		<div class="grid min-h-0 flex-1 overflow-hidden [&>*]:[grid-area:1/1] md:flex-none">
 			{#key index}
-				<div class="flex min-h-0 flex-col" in:slide={{ from: dir }} out:slide={{ from: -dir }}>
+				<div class="flex min-h-0 flex-col pt-[env(safe-area-inset-top)] md:pt-0" in:slide={{ from: dir }} out:slide={{ from: -dir }}>
 					<div class="img-skeleton relative aspect-[16/10] max-h-[60vh] w-full shrink-0 overflow-hidden bg-dark">
-						<img src={'/' + large(project)} alt="" aria-hidden="true" draggable="false" class="fill-backdrop" />
+						<img src={large(project)} alt="" aria-hidden="true" draggable="false" class="fill-backdrop" />
 						<img
-							src={'/' + large(project)}
+							src={large(project)}
 							alt={project.name}
 							class="fade-img relative h-full w-full object-contain"
 							draggable="false"
 							use:imgLoaded
 						/>
 					</div>
-					<div class="flex h-44 flex-col gap-2 overflow-y-auto p-4 md:h-36">
+					<div class="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto p-4 md:min-h-36 md:flex-none">
 						<div class="flex flex-wrap items-center gap-x-3 gap-y-1">
 							<span class="font-bold {yearColor(project.year)}">{project.year}</span>
 							<span class="font-bold text-white">{project.name}</span>
@@ -100,12 +101,12 @@
 				</div>
 			{/key}
 		</div>
-		<div class="absolute top-2 right-2 flex gap-1">
-			<span class="rounded bg-black/60 px-2 py-1 text-xs text-white/70 tabular-nums">{index + 1}/{items.length}</span>
-			<button type="button" class="rounded bg-black/60 p-1 text-white" onclick={close} aria-label="Close"><IconClose class="h-4 w-4" /></button>
+		<div class="absolute top-[calc(env(safe-area-inset-top)+0.5rem)] right-2 flex gap-1 md:top-2">
+			<span class="rounded bg-[rgb(0_0_0/0.6)] px-2 py-1 text-xs text-white/70 tabular-nums">{index + 1}/{items.length}</span>
+			<button type="button" class="rounded bg-[rgb(0_0_0/0.6)] p-1 text-white" onclick={close} aria-label="Close"><IconClose class="h-4 w-4" /></button>
 		</div>
-		<button type="button" class="absolute top-[min(30vh,calc(min(100vw,56rem)*0.3125))] left-2 -translate-y-1/2 rounded-full bg-black/60 p-1.5 text-white" onclick={() => go(-1)} aria-label="Previous project"><IconLeft class="h-5 w-5" /></button>
-		<button type="button" class="absolute top-[min(30vh,calc(min(100vw,56rem)*0.3125))] right-2 -translate-y-1/2 rounded-full bg-black/60 p-1.5 text-white" onclick={() => go(1)} aria-label="Next project"><IconRight class="h-5 w-5" /></button>
+		<button type="button" class="absolute top-[min(30vh,calc(min(100vw,56rem)*0.3125))] left-2 -translate-y-1/2 rounded-full bg-[rgb(0_0_0/0.6)] p-1.5 text-white" onclick={() => go(-1)} aria-label="Previous project"><IconLeft class="h-5 w-5" /></button>
+		<button type="button" class="absolute top-[min(30vh,calc(min(100vw,56rem)*0.3125))] right-2 -translate-y-1/2 rounded-full bg-[rgb(0_0_0/0.6)] p-1.5 text-white" onclick={() => go(1)} aria-label="Next project"><IconRight class="h-5 w-5" /></button>
 	</div>
 </div>
 
