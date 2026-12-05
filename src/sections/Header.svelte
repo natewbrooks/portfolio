@@ -156,21 +156,21 @@
       </div>
     </div>
 
-    <div class="group flex shrink-0 justify-end">
-
-
+    <!-- The cut-out portrait stands on the line above the activity strip: the
+         negative margin cancels the gap between them. -->
+    <div class="group -mb-4 flex shrink-0 self-end justify-end">
       <button
         onclick={handleProfileClick}
         data-umami-event="profile-pic-click"
-        class="relative h-full z-10 cursor-pointer"
+        class="relative z-10 cursor-pointer"
       >
         <img
           src={avatar}
-          class="block w-[120px] h-[135px] min-[375px]:w-[150px] min-[375px]:h-[168px] md:w-[125px] md:h-[140px] avatar object-cover object-top select-none rounded-sm ring-1 ring-white/15"
+          class="avatar block w-[120px] h-[150px] min-[375px]:w-[150px] min-[375px]:h-[188px] md:w-[125px] md:h-[156px] select-none"
           draggable="false"
           alt="profile pic"
-          width="160"
-          height="180"
+          width="150"
+          height="188"
           loading="eager"
         />
       </button>
@@ -196,7 +196,7 @@
       aria-label="Back to top"
       onclick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
     >
-      <img src={avatar} alt="" width="36" height="40" class="avatar h-10 w-9 shrink-0 rounded-sm object-cover object-top" draggable="false" />
+      <span class="h-10 w-10 shrink-0 overflow-hidden rounded-full bg-dark"><img src={avatar} alt="" width="40" height="50" class="avatar h-auto w-full origin-[50%_12%] scale-[1.35]" draggable="false" /></span>
       <span class="min-w-0 leading-tight">
         <span class="block truncate font-bold text-orange">nate w. brooks</span>
         <span class="block truncate text-xs font-bold"><span class="text-pink">software engineer</span> <span class="text-purple">@ gopanda</span></span>
