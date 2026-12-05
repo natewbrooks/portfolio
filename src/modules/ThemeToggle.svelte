@@ -22,13 +22,13 @@
 		const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 		if (!document.startViewTransition || reduce) return swap();
 		const transition = document.startViewTransition(swap);
-		transition.ready.then(() => {
+		transition.ready.catch(() => {}).then(() => {
 			const w = window.innerWidth;
 			const h = window.innerHeight;
 			const r = Math.hypot(w, h);
 			document.documentElement.animate(
 				{ clipPath: [`circle(0px at ${w}px 0px)`, `circle(${r}px at ${w}px 0px)`] },
-				{ duration: 650, easing: 'cubic-bezier(0.65, 0, 0.35, 1)', pseudoElement: '::view-transition-new(root)' }
+				{ duration: 800, easing: 'cubic-bezier(0.65, 0, 0.35, 1)', pseudoElement: '::view-transition-new(root)' }
 			);
 		});
 	}
@@ -68,10 +68,15 @@
 </button>
 
 <style>
+	/* Lifted out of the page snapshot during the circle reveal, so the morph
+	   plays in step with it wherever the button sits. */
+	.theme-icon {
+		view-transition-name: theme-icon;
+	}
 	.theme-icon * {
 		transform-box: view-box;
 		transform-origin: 12px 12px;
-		transition: transform 0.6s cubic-bezier(0.34, 1.4, 0.64, 1), opacity 0.4s ease;
+		transition: transform 0.8s cubic-bezier(0.34, 1.4, 0.64, 1), opacity 0.5s ease;
 	}
 	/* Dark: a full disc with the shadow over it, so a crescent; rays gone. */
 	.disc {

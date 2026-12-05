@@ -177,6 +177,10 @@ html.crt-hole .crt-fx {
   mix-blend-mode: normal;
 }
 ::view-transition-new(root) { z-index: 1; }
+/* The theme icon morphs live above the reveal (ThemeToggle). */
+::view-transition-group(theme-icon) { animation: none; z-index: 2; }
+::view-transition-old(theme-icon) { display: none; }
+::view-transition-new(theme-icon) { animation: none; }
 
 html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
