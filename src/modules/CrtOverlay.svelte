@@ -5,6 +5,8 @@
 	// gradient this dark spans only a few 8-bit shades, and Firefox draws those
 	// as hard-edged rings; computing it here gives every engine the same smooth falloff.
 	let canvas: HTMLCanvasElement;
+	// Until the canvas is drawn, a CSS copy of the vignette shows (app.css).
+	let drawn = $state(false);
 
 	onMount(() => {
 		const root = document.documentElement;
@@ -42,6 +44,7 @@
 				}
 			}
 			ctx.putImageData(img, 0, 0);
+			drawn = true;
 		};
 
 		const schedule = () => {
@@ -63,6 +66,6 @@
 	});
 </script>
 
-<div class="crt-fx" aria-hidden="true">
+<div class="crt-fx" class:drawn aria-hidden="true">
 	<canvas bind:this={canvas} class="crt-vignette"></canvas>
 </div>

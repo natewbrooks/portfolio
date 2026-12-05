@@ -46,7 +46,7 @@
 				aria-current={active ? 'page' : undefined}
 				data-umami-event="nav-click"
 				data-umami-event-tab={name}
-				class={`flex min-w-16 flex-col items-center gap-0.5 rounded-xl px-3 py-1.5 text-xs transition-colors ${colorClass} ${active ? 'bg-white/10' : 'opacity-70'}`}
+				class={`flex min-w-16 flex-col items-center gap-0.5 rounded-xl px-3 py-1.5 text-xs transition-colors ${colorClass} ${active ? 'bg-white/10' : ''}`}
 			>
 				<!-- Filled icons throughout; the active tab is marked by its background. -->
 				<ActiveIcon class="h-5 w-5" />

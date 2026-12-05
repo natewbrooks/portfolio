@@ -150,10 +150,9 @@
             <span class:underline={getIsActive()} class="underline-offset-4">{name}</span>
           </button>
         {/each}
-      </nav>
-      <div class="mt-3 hidden md:block">
+        <span class="h-4 w-px bg-white/15" aria-hidden="true"></span>
         <ThemeToggle />
-      </div>
+      </nav>
     </div>
 
     <!-- The portrait stands on the line above the activity strip (the negative

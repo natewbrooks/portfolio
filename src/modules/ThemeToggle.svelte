@@ -29,7 +29,7 @@
 	data-umami-event="theme-toggle"
 	data-umami-event-to={dark ? 'light' : 'dark'}
 	class={variant === 'dock'
-		? 'flex min-w-14 flex-col items-center gap-0.5 rounded-xl px-2 py-1.5 text-xs text-blue opacity-80'
+		? 'flex min-w-14 flex-col items-center gap-0.5 rounded-xl px-2 py-1.5 text-xs text-blue'
 		: 'flex items-center gap-1.5 py-1 text-sm text-blue'}
 >
 	<svg viewBox="0 0 24 24" class="theme-icon h-5 w-5" aria-hidden="true">

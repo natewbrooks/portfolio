@@ -139,7 +139,28 @@ button {
   height: 100lvh;
   z-index: 45;
   pointer-events: none;
-  /* The vignette is a dithered canvas inside (see CrtOverlay); only scanlines here. */
+  /* Scanlines, plus a CSS copy of the vignette so it is there on the first
+     paint. Once scripts run, the dithered canvas (CrtOverlay) takes over and
+     this copy is dropped: the canvas has no banding in Firefox. Stops follow
+     the canvas curve (smoothstep from 35% to 118% of the radius). */
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 2px,
+      rgba(0, 0, 0, var(--scan)) 2px,
+      rgba(0, 0, 0, var(--scan)) 3px
+    ),
+    radial-gradient(
+      ellipse 80% 80% at 50% 50%,
+      transparent 35%,
+      rgb(0 0 0 / calc(var(--vig) * 0.156)) 55.75%,
+      rgb(0 0 0 / calc(var(--vig) * 0.5)) 76.5%,
+      rgb(0 0 0 / calc(var(--vig) * 0.844)) 97.25%,
+      rgb(0 0 0 / var(--vig)) 118%
+    );
+}
+.crt-fx.drawn {
   background:
     repeating-linear-gradient(
       to bottom,
@@ -250,8 +271,7 @@ html { scroll-behavior: smooth; }
 
 /* The photo takes a light tint per theme, so the theme reveal visibly sweeps
    across it like the rest of the page instead of seeming to float above it. */
-/* The photo is shown mirrored. */
-.avatar { filter: brightness(0.9) contrast(1.04); transform: scaleX(-1); }
+.avatar { filter: brightness(0.9) contrast(1.04); }
 html[data-palette="paper"] .avatar { filter: sepia(0.22) saturate(0.95) brightness(1.03); }
 
 /* Dark mode keeps the portrait's studio backdrop, redrawn as a gradient behind

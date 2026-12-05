@@ -90,7 +90,8 @@
 				src={small(p.imgThumb)}
 				width="480"
 				height="270"
-				fetchpriority={i < 3 ? 'high' : 'low'}
+				loading={i < 2 ? 'eager' : 'lazy'}
+				fetchpriority={i < 2 ? 'high' : 'low'}
 				alt=""
 				decoding="async"
 				draggable="false"
