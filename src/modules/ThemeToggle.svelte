@@ -8,15 +8,25 @@
 
 	const dark = $derived(ui.palette !== 'paper');
 
-	// The whole page cross-fades to the new palette (View Transitions), so no
-	// element is ever caught half-way between colours. Browsers without them,
-	// and people who ask for less motion, get an instant swap.
+	// The new palette is revealed by a hard-edged circle growing out of the
+	// top-right corner (View Transitions). Browsers without them, and people who
+	// ask for less motion, get an instant swap.
 	function toggle() {
 		const next = dark ? 'paper' : 'midnight';
 		const swap = () => (ui.palette = applyPalette(next));
 		const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 		if (!document.startViewTransition || reduce) return swap();
-		document.startViewTransition(swap);
+		const transition = document.startViewTransition(swap);
+		transition.ready
+			.then(() => {
+				const w = window.innerWidth;
+				const r = Math.hypot(w, window.innerHeight);
+				document.documentElement.animate(
+					{ clipPath: [`circle(0px at ${w}px 0px)`, `circle(${r}px at ${w}px 0px)`] },
+					{ duration: 700, easing: 'cubic-bezier(0.65, 0, 0.35, 1)', pseudoElement: '::view-transition-new(root)' }
+				);
+			})
+			.catch(() => {});
 	}
 </script>
 
@@ -32,9 +42,9 @@
 		: 'flex items-center gap-1.5 py-1 text-sm text-orange'}
 >
 	<svg viewBox="0 0 24 24" class="theme-icon h-5 w-5" aria-hidden="true">
-		<path class="moon" fill="currentColor" d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7z" />
-		<g class="sun" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-			<circle cx="12" cy="12" r="4.2" stroke="none" />
+		<path class="moon" fill="currentColor" d="M21 14.3A9.2 9.2 0 1 1 9.7 3a8.6 8.6 0 0 0 11.3 11.3z" />
+		<g class="sun" fill="currentColor" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
+			<circle cx="12" cy="12" r="5" stroke="none" />
 			<line x1="12" y1="2" x2="12" y2="4" />
 			<line x1="12" y1="20" x2="12" y2="22" />
 			<line x1="2" y1="12" x2="4" y2="12" />
@@ -51,6 +61,11 @@
 </button>
 
 <style>
+	/* Lifted out of the page snapshot, so the icon swaps as soon as it is
+	   pressed rather than when the circle reaches it. */
+	.theme-icon {
+		view-transition-name: theme-icon;
+	}
 	/* Moon and sun swap with a short fade and a slight turn. */
 	.moon,
 	.sun {

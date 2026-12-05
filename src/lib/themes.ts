@@ -40,19 +40,19 @@ export const palettes: Palette[] = [
 		id: 'paper',
 		name: 'light',
 		scheme: 'light',
-		// Sand rather than white, to cut glare, with earthy accents. Every text level (including
+		// Warm stone: an off-white that cuts glare, with deep accents. Every text level (including
 		// the dimmed /60 ones) and accent keeps at least 4.5:1 contrast.
 		colors: {
-			darkest: '#ede2cc',
-			dark: '#e5d9c0',
-			black: '#e5d9c0',
-			light: '#d8cab0',
-			white: '#120d0a',
-			orange: '#964612',
-			pink: '#a3354f',
-			purple: '#6b4785',
-			green: '#49642a',
-			blue: '#2f5f72'
+			darkest: '#f5f1ea',
+			dark: '#ebe5da',
+			black: '#ebe5da',
+			light: '#dcd3c4',
+			white: '#1c1917',
+			orange: '#953211',
+			pink: '#9d174d',
+			purple: '#5b21b6',
+			green: '#145f30',
+			blue: '#1e40af'
 		}
 	}
 ];

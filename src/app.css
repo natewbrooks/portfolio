@@ -169,12 +169,18 @@ html.crt-hole .crt-fx {
     var(--hx1) var(--hy1), var(--hx2) var(--hy1), var(--hx2) var(--hy2), var(--hx1) var(--hy2), var(--hx1) var(--hy1));
 }
 
-/* Palette swap: a short, plain cross-fade of the whole page. */
+/* Palette swap: the new page is clipped by a circle growing from the top-right
+   corner (ThemeToggle), so switch off the default cross-fade. */
 ::view-transition-old(root),
 ::view-transition-new(root) {
-  animation-duration: 0.28s;
-  animation-timing-function: ease;
+  animation: none;
+  mix-blend-mode: normal;
 }
+::view-transition-new(root) { z-index: 1; }
+/* The theme icon swaps live above the reveal (ThemeToggle). */
+::view-transition-group(theme-icon) { animation: none; z-index: 2; }
+::view-transition-old(theme-icon) { display: none; }
+::view-transition-new(theme-icon) { animation: none; }
 
 html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
@@ -246,11 +252,6 @@ html { scroll-behavior: smooth; }
 .avatar { filter: brightness(0.9) contrast(1.04); }
 html[data-palette="paper"] .avatar { filter: sepia(0.22) saturate(0.95) brightness(1.03); }
 
-/* Scroll hint at the edges of horizontal rails: always a dark shade, in both
-   themes, so it reads as depth rather than a light glow. */
-.edge-shade-l { background: linear-gradient(to right, rgb(0 0 0 / var(--edge-a, 0.45)), transparent); }
-.edge-shade-r { background: linear-gradient(to left, rgb(0 0 0 / var(--edge-a, 0.45)), transparent); }
-html[data-palette="paper"] { --edge-a: 0.16; }
 /* Dark mode keeps the portrait's studio backdrop, redrawn as a gradient behind
    the cut-out (no second image); light mode shows the cut-out on the page. */
 html:not([data-palette="paper"]) img.avatar {
@@ -263,3 +264,9 @@ html:not([data-palette="paper"]) img.avatar {
 section[id] { scroll-margin-top: 4.75rem; }
 @media (min-width: 768px) { section[id] { scroll-margin-top: 1.5rem; } }
 
+
+/* Light mode: faded text levels are darker than in dark mode, so secondary
+   text (descriptions, dates) stays easy to read on the light background. */
+html[data-palette="paper"] .text-white\/60 { color: color-mix(in oklab, var(--color-white) 78%, transparent); }
+html[data-palette="paper"] .text-white\/65 { color: color-mix(in oklab, var(--color-white) 80%, transparent); }
+html[data-palette="paper"] .text-white\/70 { color: color-mix(in oklab, var(--color-white) 84%, transparent); }

@@ -37,7 +37,7 @@
 	<div
 		class="relative flex items-stretch gap-1 rounded-2xl border border-white/10 bg-dark/85 p-1.5 shadow-[0_8px_30px_rgba(0,0,0,0.35)] backdrop-blur-md"
 	>
-		{#each tabs as { icon: Icon, activeIcon: ActiveIcon, name, colorClass, getIsActive, onClick, getAriaLabel }}
+		{#each tabs as { activeIcon: ActiveIcon, name, colorClass, getIsActive, onClick, getAriaLabel }}
 			{@const active = getIsActive()}
 			<button
 				type="button"
@@ -48,11 +48,8 @@
 				data-umami-event-tab={name}
 				class={`flex min-w-16 flex-col items-center gap-0.5 rounded-xl px-3 py-1.5 text-xs transition-colors ${colorClass} ${active ? 'bg-white/10' : 'opacity-70'}`}
 			>
-				{#if active}
-					<ActiveIcon class="h-5 w-5" />
-				{:else}
-					<Icon class="h-5 w-5" />
-				{/if}
+				<!-- Filled icons throughout; the active tab is marked by its background. -->
+				<ActiveIcon class="h-5 w-5" />
 				<span>{name}</span>
 			</button>
 		{/each}
