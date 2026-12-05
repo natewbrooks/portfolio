@@ -23,7 +23,7 @@
 		<circle cx="12" cy="12" r="10" fill="#fff" />
 		<!-- Shrunk copy of the mark: its circle punches a hole, its body fills
 		     back in, leaving only the cat as the hole. -->
-		<g transform="translate(12 12.6) scale(0.78) translate(-12 -12)">
+		<g transform="translate(12 10.87) scale(0.78) translate(-12 -12)">
 			<circle cx="12" cy="12" r="9.4" fill="#000" />
 			<path d={mark} fill="#fff" />
 		</g>
