@@ -156,9 +156,10 @@
       </div>
     </div>
 
-    <!-- The cut-out portrait stands on the line above the activity strip: the
-         negative margin cancels the gap between them. -->
-    <div class="group -mb-6 md:-mb-4 flex shrink-0 self-end justify-end">
+    <!-- The portrait stands on the line above the activity strip (the negative
+         bottom margin cancels the gap). On phones it also ignores the header's
+         padding: flush with the top-right corner of the screen. -->
+    <div class="group -mt-4 -mr-4 -mb-6 md:mt-0 md:mr-0 md:-mb-4 flex shrink-0 self-end justify-end">
       <button
         onclick={handleProfileClick}
         data-umami-event="profile-pic-click"
@@ -166,11 +167,11 @@
       >
         <img
           src={avatar}
-          class="avatar block w-[120px] h-[150px] min-[375px]:w-[150px] min-[375px]:h-[188px] md:w-[125px] md:h-[156px] select-none"
+          class="avatar block w-[133px] h-[166px] min-[375px]:w-[163px] min-[375px]:h-[204px] md:w-[125px] md:h-[156px] select-none"
           draggable="false"
           alt="profile pic"
-          width="150"
-          height="188"
+          width="163"
+          height="204"
           loading="eager"
         />
       </button>
