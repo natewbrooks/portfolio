@@ -116,13 +116,22 @@ button {
   z-index: 45;
   pointer-events: none;
   background:
-    /* Multi-stop falloff keeps the vignette soft, with no visible edge. */
+    /* Densely sampled smoothstep falloff: no visible rings or edge. */
     radial-gradient(
-      ellipse 75% 75% at center,
-      transparent 55%,
-      rgba(0, 0, 0, calc(var(--vig) * 0.25)) 75%,
-      rgba(0, 0, 0, calc(var(--vig) * 0.65)) 92%,
-      rgba(0, 0, 0, var(--vig)) 115%
+      ellipse 80% 80% at center,
+      rgba(0, 0, 0, calc(var(--vig) * 0.000)) 35.0%,
+      rgba(0, 0, 0, calc(var(--vig) * 0.020)) 41.9%,
+      rgba(0, 0, 0, calc(var(--vig) * 0.074)) 48.8%,
+      rgba(0, 0, 0, calc(var(--vig) * 0.156)) 55.8%,
+      rgba(0, 0, 0, calc(var(--vig) * 0.259)) 62.7%,
+      rgba(0, 0, 0, calc(var(--vig) * 0.376)) 69.6%,
+      rgba(0, 0, 0, calc(var(--vig) * 0.500)) 76.5%,
+      rgba(0, 0, 0, calc(var(--vig) * 0.624)) 83.4%,
+      rgba(0, 0, 0, calc(var(--vig) * 0.741)) 90.3%,
+      rgba(0, 0, 0, calc(var(--vig) * 0.844)) 97.2%,
+      rgba(0, 0, 0, calc(var(--vig) * 0.926)) 104.2%,
+      rgba(0, 0, 0, calc(var(--vig) * 0.980)) 111.1%,
+      rgba(0, 0, 0, calc(var(--vig) * 1.000)) 118.0%
     ),
     repeating-linear-gradient(
       to bottom,
@@ -144,32 +153,6 @@ html.crt-hole .crt-fx {
     var(--hx1) var(--hy1), var(--hx2) var(--hy1), var(--hx2) var(--hy2), var(--hx1) var(--hy2), var(--hx1) var(--hy1));
 }
 
-/* ---------- Scroll reveal ---------- */
-.js .reveal,
-.js .reveal-x {
-  opacity: 0;
-  transition:
-    opacity 0.6s var(--ease-out-quint),
-    transform 0.7s var(--ease-out-quint);
-  transition-delay: var(--reveal-delay, 0ms);
-}
-.js .reveal { transform: translateY(14px); }
-.js .reveal-x { transform: translateX(24px); }
-.js .reveal.revealed,
-.js .reveal-x.revealed {
-  opacity: 1;
-  transform: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .js .reveal,
-  .js .reveal-x {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
-}
-
 /* Smooth palette swaps without animating every transition on the page. */
 html.palette-swap,
 html.palette-swap * {
@@ -187,9 +170,30 @@ html { scroll-behavior: smooth; }
 .no-scrollbar { scrollbar-width: none; }
 .no-scrollbar::-webkit-scrollbar { display: none; }
 
-html.no-reveal .reveal,
-html.no-reveal .reveal-x {
-  opacity: 1 !important;
-  transform: none !important;
-  transition: none !important;
+
+/* Image placeholders: a soft shimmer until the picture arrives, then a fade-in. */
+.img-skeleton {
+  background-image: linear-gradient(
+    100deg,
+    transparent 30%,
+    color-mix(in srgb, var(--color-white) 7%, transparent) 50%,
+    transparent 70%
+  );
+  background-size: 250% 100%;
+  animation: shimmer 1.4s ease-in-out infinite;
+}
+.img-skeleton:has(.is-loaded) { animation: none; background-image: none; }
+@keyframes shimmer {
+  from { background-position: 120% 0; }
+  to { background-position: -120% 0; }
+}
+.fade-img {
+  opacity: 0;
+  transform: scale(1.02);
+  transition: opacity 0.5s ease, transform 0.5s var(--ease-out-quint), scale 0.5s var(--ease-out-quint);
+}
+.fade-img.is-loaded { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .img-skeleton { animation: none; }
+  .fade-img { transition: none; transform: none; }
 }

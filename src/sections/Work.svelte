@@ -1,7 +1,6 @@
 <script lang="ts">
 	import SectionHeader from '../modules/SectionHeader.svelte';
 	import HScroller from '../modules/HScroller.svelte';
-	import { reveal } from '$lib/reveal';
 	import { ui } from '$lib/ui.svelte';
 	import { companies, fmt, span, type Company } from '$lib/workTimeline';
 
@@ -37,7 +36,7 @@
 		{#if ui.v.work === 'split'}
 			<!-- A: one same-size card per role; each names its company -->
 			{#each companies.flatMap((c) => c.roles.map((r) => ({ c, r }))) as { c, r }, i}
-				<li class="flex {CARD} shrink-0 snap-start flex-col" use:reveal={{ axis: 'x', delay: i * 70 }}>
+				<li class="flex {CARD} shrink-0 snap-start flex-col">
 					<div class="flex flex-1 flex-col gap-1 pr-4 pb-4">
 						{@render companyName(c)}
 						<span class="text-white">{r.title}</span>
@@ -52,7 +51,6 @@
 				{@const sel = picked[c.company] ?? 0}
 				<li
 					class="flex shrink-0 snap-start flex-col {grouped && ui.v.work === 'stacked' ? 'w-[86%] sm:w-[60%] md:w-[340px]' : CARD}"
-					use:reveal={{ axis: 'x', delay: i * 70 }}
 				>
 					<div class="flex flex-1 flex-col gap-1 pr-4 pb-4">
 						{@render companyName(c)}

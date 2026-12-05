@@ -1,7 +1,6 @@
 <script lang="ts">
 	import { onMount, onDestroy, tick } from 'svelte';
 	import { ui } from '$lib/ui.svelte';
-	import { reveal } from '$lib/reveal';
 	import IconChevron from '~icons/mdi/chevron-down';
 
 	const BIRTHDAY = new Date('2004-07-01T00:00:00');
@@ -74,7 +73,7 @@
 	</p>
 {/snippet}
 
-<section id="about" use:reveal>
+<section id="about">
 	<div
 		bind:this={box}
 		id="bio-text"

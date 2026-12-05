@@ -1,5 +1,8 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
+	import { fly } from 'svelte/transition';
+	import { quintOut } from 'svelte/easing';
+	import { imgLoaded } from '$lib/imgLoaded';
 	import { TechIcons, type Project } from '$lib/types/project';
 	import IconClose from '~icons/mdi/close';
 	import IconLeft from '~icons/mdi/chevron-left';
@@ -13,7 +16,15 @@
 	}: { items: Project[]; index: number; yearColor: (y: number) => string } = $props();
 
 	const project = $derived(items[index]);
-	const go = (d: number) => (index = (index + d + items.length) % items.length);
+	// Direction of the last step, so slides enter from the side you moved toward.
+	let dir = $state(1);
+	const go = (d: number) => {
+		dir = d;
+		index = (index + d + items.length) % items.length;
+	};
+	const reduce = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+	const slide = (node: Element, { from }: { from: number }) =>
+		fly(node, { x: reduce ? 0 : from * 80, duration: reduce ? 0 : 380, easing: quintOut, opacity: 0 });
 	const close = () => (index = -1);
 
 	let touchX = 0;
@@ -47,38 +58,47 @@
 	}}
 >
 	<div class="panel relative flex max-h-full w-full max-w-4xl flex-col overflow-hidden rounded-md border border-white/10 bg-darkest">
-		{#key index}
-			<img
-				src={'/' + (project.imgFull || project.imgThumb)}
-				alt={project.name}
-				class="max-h-[60vh] w-full bg-dark object-contain"
-				draggable="false"
-			/>
-			<div class="flex flex-col gap-2 overflow-y-auto p-4">
-				<div class="flex flex-wrap items-center gap-x-3 gap-y-1">
-					<span class="font-bold {yearColor(project.year)}">{project.year}</span>
-					<span class="font-bold text-white">{project.name}</span>
-					<span class="flex gap-1.5 text-white/50">
-						{#each project.technologies as t}
-							{@const Icon = TechIcons[t]}
-							<Icon class="h-4 w-4" aria-label={t} />
-						{/each}
-					</span>
+		<!-- Old and new slides share one grid cell, so they cross over without
+		     the panel jumping. The image frame is a fixed 16:10 box it fills. -->
+		<div class="grid min-h-0 overflow-hidden [&>*]:[grid-area:1/1]">
+			{#key index}
+				<div class="flex min-h-0 flex-col" in:slide={{ from: dir }} out:slide={{ from: -dir }}>
+					<div class="img-skeleton aspect-[16/10] max-h-[60vh] w-full shrink-0 overflow-hidden bg-dark">
+						<img
+							src={'/' + (project.imgFull || project.imgThumb)}
+							alt={project.name}
+							class="fade-img h-full w-full object-cover object-top"
+							draggable="false"
+							use:imgLoaded
+						/>
+					</div>
+					<div class="flex h-44 flex-col gap-2 overflow-y-auto p-4 md:h-36">
+						<div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+							<span class="font-bold {yearColor(project.year)}">{project.year}</span>
+							<span class="font-bold text-white">{project.name}</span>
+							<span class="flex gap-1.5 text-white/50">
+								{#each project.technologies as t}
+									{@const Icon = TechIcons[t]}
+									<Icon class="h-4 w-4" aria-label={t} />
+								{/each}
+							</span>
+						</div>
+						<p class="text-white/65">{project.description}</p>
+						{#if project.link}
+							<a href={project.link} target="_blank" rel="noopener noreferrer" class="flex w-fit items-center gap-1 text-sm {yearColor(project.year)} hover:underline"
+								>visit <IconOpen class="h-3.5 w-3.5" /></a
+							>
+						{/if}
+					</div>
 				</div>
-				<p class="text-white/65">{project.description}</p>
-				{#if project.link}
-					<a href={project.link} target="_blank" rel="noopener noreferrer" class="flex w-fit items-center gap-1 text-sm {yearColor(project.year)} hover:underline"
-						>visit <IconOpen class="h-3.5 w-3.5" /></a
-					>
-				{/if}
-			</div>
-		{/key}
+			{/key}
+		</div>
 		<div class="absolute top-2 right-2 flex gap-1">
 			<span class="rounded bg-black/60 px-2 py-1 text-xs text-white/70 tabular-nums">{index + 1}/{items.length}</span>
 			<button type="button" class="rounded bg-black/60 p-1 text-white" onclick={close} aria-label="Close"><IconClose class="h-4 w-4" /></button>
 		</div>
-		<button type="button" class="absolute top-[30vh] left-2 -translate-y-1/2 rounded-full bg-black/60 p-1.5 text-white" onclick={() => go(-1)} aria-label="Previous project"><IconLeft class="h-5 w-5" /></button>
-		<button type="button" class="absolute top-[30vh] right-2 -translate-y-1/2 rounded-full bg-black/60 p-1.5 text-white" onclick={() => go(1)} aria-label="Next project"><IconRight class="h-5 w-5" /></button>
+		<button type="button" class="absolute top-[min(30vh,calc(min(100vw,56rem)*0.3125))] left-2 -translate-y-1/2 rounded-full bg-black/60 p-1.5 text-white" onclick={() => go(-1)} aria-label="Previous project"><IconLeft class="h-5 w-5" /></button>
+		<button type="button" class="absolute top-[min(30vh,calc(min(100vw,56rem)*0.3125))] right-2 -translate-y-1/2 rounded-full bg-black/60 p-1.5 text-white" onclick={() => go(1)} aria-label="Next project"><IconRight class="h-5 w-5" /></button>
 	</div>
 </div>
 

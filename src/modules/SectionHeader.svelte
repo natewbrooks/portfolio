@@ -1,6 +1,5 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
-	import { reveal } from '$lib/reveal';
 
 	let {
 		title,
@@ -10,7 +9,7 @@
 	}: { title: string; color: string; count?: number; children?: Snippet } = $props();
 </script>
 
-<div class="mb-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-2" use:reveal>
+<div class="mb-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
 	<h2 class="flex items-baseline gap-2 text-md md:text-lg">
 		<span class={`${color} font-bold`}>{title}</span>
 		{#if count !== undefined}

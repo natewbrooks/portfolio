@@ -1,7 +1,8 @@
 <script lang="ts">
+	import { onMount } from 'svelte';
+	import { imgLoaded } from '$lib/imgLoaded';
 	import { projects, TechIcons } from '$lib/types/project';
 	import { ui } from '$lib/ui.svelte';
-	import { reveal } from '$lib/reveal';
 	import SectionHeader from '../modules/SectionHeader.svelte';
 	import HScroller from '../modules/HScroller.svelte';
 	import Lightbox from '../modules/Lightbox.svelte';
@@ -12,6 +13,16 @@
 
 	const yearColor = (y: number) =>
 		({ 2025: 'text-purple', 2024: 'text-pink', 2023: 'text-orange' })[y] ?? 'text-green';
+
+	// Once the page has loaded, fetch the full-size images too so the preview
+	// modal never waits on the network.
+	onMount(() => {
+		const warm = () => {
+			for (const p of projects) if (p.imgFull && p.imgFull !== p.imgThumb) new Image().src = '/' + p.imgFull;
+		};
+		if (document.readyState === 'complete') warm();
+		else addEventListener('load', warm, { once: true });
+	});
 
 	const YEARS = ['all', '2026', '2025', '2024', 'earlier'] as const;
 	let year = $state<(typeof YEARS)[number]>('all');
@@ -54,7 +65,7 @@
 	>
 		<button
 			type="button"
-			class="relative block aspect-video w-full overflow-hidden bg-light"
+			class="img-skeleton relative block aspect-video w-full overflow-hidden bg-light"
 			onclick={() => (open = i)}
 			aria-label={`Preview ${p.name}`}
 			data-umami-event="project-preview-open"
@@ -63,10 +74,10 @@
 			<img
 				src={'/' + p.imgThumb}
 				alt=""
-				loading="lazy"
 				decoding="async"
 				draggable="false"
-				class="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.04]"
+				use:imgLoaded
+				class="fade-img h-full w-full object-cover object-top group-hover:scale-[1.04]"
 			/>
 			<span
 				class="absolute right-1.5 bottom-1.5 rounded bg-black/60 p-1 text-white opacity-0 transition-opacity group-hover:opacity-100"
@@ -169,7 +180,6 @@
 			{#each visible as p, i (p.name)}
 				<li
 					class="w-[80%] shrink-0 snap-start sm:w-[46%] md:w-[280px]"
-					use:reveal={{ axis: 'x', delay: Math.min(i, 4) * 70 }}
 				>
 					{@render card(p, i)}
 				</li>

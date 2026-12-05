@@ -111,8 +111,11 @@
 	function startTransition() {
 		if (isTransitioning) return;
 		
-		// Start fade out
+		// Start fade out, and head to the top now: snapping there only when the
+		// new view lands made the page jump under it.
 		contentFadingOut = true;
+		const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+		window.scrollTo({ top: 0, behavior: reduce ? 'instant' : 'smooth' });
 		
 		// After fade out completes, hide content and show icon
 		setTimeout(() => {
@@ -309,13 +312,12 @@
 	}
 
 	@keyframes contentFadeIn {
-		0% {
+		/* Opacity only: the new view lands exactly where it rests. */
+		from {
 			opacity: 0;
-			transform: translateY(10px);
 		}
-		100% {
+		to {
 			opacity: 1;
-			transform: translateY(0);
 		}
 	}
 
