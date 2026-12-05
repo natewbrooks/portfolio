@@ -7,7 +7,6 @@
 	import Lightbox from '../modules/Lightbox.svelte';
 	import IconOpen from '~icons/mdi/arrow-top-right';
 	import IconExpand from '~icons/mdi/arrow-expand';
-	import IconClose from '~icons/mdi/close';
 	import IconTune from '~icons/mdi/tune-variant';
 	import { TECH } from '$lib/types/project';
 
@@ -28,20 +27,16 @@
 	).sort((a, b) => b[1] - a[1]) as [TECH, number][];
 
 	const pickTech = (t: string) => {
-		ui.techFilter = ui.techFilter === t ? '' : t;
+		ui.techFilter = t && ui.techFilter === t ? '' : t;
 		menuOpen = false;
 	};
 
-	$effect(() => {
-		if (ui.v.stack === 'off') ui.techFilter = '';
-	});
 	let scroller: HScroller | undefined = $state();
 
 	const visible = $derived(
 		projects.filter(
 			(p) =>
-				(year === 'all' ||
-					(year === 'earlier' ? p.year < 2024 : p.year === Number(year))) &&
+				(year === 'all' || (year === 'earlier' ? p.year < 2024 : p.year === Number(year))) &&
 				(!ui.techFilter || p.technologies.includes(ui.techFilter as never))
 		)
 	);
@@ -54,7 +49,9 @@
 </script>
 
 {#snippet card(p: (typeof projects)[number], i: number)}
-	<article class="group flex h-full flex-col overflow-hidden rounded-md border border-white/10 bg-dark/40 transition-colors hover:border-white/25">
+	<article
+		class="group flex h-full flex-col overflow-hidden rounded-md border border-white/10 bg-dark/40 transition-colors hover:border-white/25"
+	>
 		<button
 			type="button"
 			class="relative block aspect-video w-full overflow-hidden bg-light"
@@ -71,7 +68,9 @@
 				draggable="false"
 				class="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.04]"
 			/>
-			<span class="absolute right-1.5 bottom-1.5 rounded bg-black/60 p-1 text-white opacity-0 transition-opacity group-hover:opacity-100">
+			<span
+				class="absolute right-1.5 bottom-1.5 rounded bg-black/60 p-1 text-white opacity-0 transition-opacity group-hover:opacity-100"
+			>
 				<IconExpand class="h-3.5 w-3.5" />
 			</span>
 		</button>
@@ -90,7 +89,7 @@
 					href={p.link}
 					target="_blank"
 					rel="noopener noreferrer"
-					class="flex items-start gap-1 leading-snug font-bold text-white hover:underline underline-offset-4"
+					class="flex items-start gap-1 leading-snug font-bold text-white underline-offset-4 hover:underline"
 					data-umami-event="project-link-click"
 					data-umami-event-project={p.name}
 					>{p.name}<IconOpen class="mt-0.5 h-3.5 w-3.5 shrink-0 text-white/40" /></a
@@ -105,70 +104,73 @@
 
 <section id="projects" class="scroll-mt-6">
 	<SectionHeader title="projects" color="text-pink" count={projects.length}>
-		<div class="no-scrollbar -mx-4 flex gap-1 overflow-x-auto px-4 sm:mx-0 sm:px-0" role="group" aria-label="Filter by year">
+		<div
+			class="no-scrollbar -mx-4 flex gap-1 overflow-x-auto px-4 sm:mx-0 sm:px-0"
+			role="group"
+			aria-label="Filter by year"
+		>
 			{#each YEARS as y}
 				<button
 					type="button"
 					aria-pressed={year === y}
 					onclick={() => (year = y)}
-					class="shrink-0 rounded px-2 py-0.5 text-xs transition-colors {year === y ? 'bg-pink text-darkest' : 'text-white/50 hover:text-white'}"
-					>{y}</button
+					class="shrink-0 rounded px-2 py-0.5 text-xs transition-colors {year === y
+						? 'bg-pink text-darkest'
+						: 'text-white/50 hover:text-white'}">{y}</button
 				>
 			{/each}
-			{#if ui.techFilter && ui.v.stack !== 'menu'}
-				<button type="button" onclick={() => (ui.techFilter = '')} class="flex shrink-0 items-center gap-1 rounded border border-pink px-2 py-0.5 text-xs text-pink" aria-label="Clear technology filter">
-					{ui.techFilter.toLowerCase()} <IconClose class="h-3 w-3" />
-				</button>
+		</div>
+		<div class="relative shrink-0">
+			<button
+				type="button"
+				onclick={() => (menuOpen = !menuOpen)}
+				aria-expanded={menuOpen}
+				aria-haspopup="true"
+				class="flex items-center gap-1 rounded px-2 py-0.5 text-xs {ui.techFilter
+					? 'text-pink'
+					: 'text-white/50 hover:text-white'}"
+			>
+				<IconTune class="h-3.5 w-3.5" />{ui.techFilter ? ui.techFilter.toLowerCase() : 'tech'}
+			</button>
+			{#if menuOpen}
+				<div
+					class="menu absolute top-full right-0 z-20 mt-1 grid w-56 grid-cols-2 gap-0.5 rounded-md border border-white/10 bg-dark p-1.5 shadow-xl"
+				>
+					<button
+						type="button"
+						onclick={() => pickTech('')}
+						class="col-span-2 rounded px-1.5 py-1 text-left text-xs {ui.techFilter
+							? 'text-white/70 hover:bg-white/5'
+							: 'bg-pink/15 text-pink'}">all tech</button
+					>
+					{#each techs as [t, n]}
+						{@const Icon = TechIcons[t]}
+						<button
+							type="button"
+							onclick={() => pickTech(t)}
+							class="flex items-center gap-1.5 rounded px-1.5 py-1 text-left text-xs {ui.techFilter ===
+							t
+								? 'bg-pink/15 text-pink'
+								: 'text-white/70 hover:bg-white/5'}"
+						>
+							<Icon class="h-3.5 w-3.5 shrink-0" /><span class="truncate">{t.toLowerCase()}</span
+							><span class="ml-auto text-white/30">{n}</span>
+						</button>
+					{/each}
+				</div>
 			{/if}
 		</div>
-		{#if ui.v.stack === 'menu'}
-			<div class="relative shrink-0">
-				<button
-					type="button"
-					onclick={() => (menuOpen = !menuOpen)}
-					aria-expanded={menuOpen}
-					aria-haspopup="true"
-					class="flex items-center gap-1 rounded px-2 py-0.5 text-xs {ui.techFilter ? 'text-pink' : 'text-white/50 hover:text-white'}"
-				>
-					<IconTune class="h-3.5 w-3.5" />{ui.techFilter ? ui.techFilter.toLowerCase() : 'tech'}
-				</button>
-			{#if menuOpen}
-					<div class="menu absolute top-full right-0 z-20 mt-1 grid w-56 grid-cols-2 gap-0.5 rounded-md border border-white/10 bg-dark p-1.5 shadow-xl">
-						{#each techs as [t, n]}
-							{@const Icon = TechIcons[t]}
-							<button type="button" onclick={() => pickTech(t)} class="flex items-center gap-1.5 rounded px-1.5 py-1 text-left text-xs {ui.techFilter === t ? 'bg-pink/15 text-pink' : 'text-white/70 hover:bg-white/5'}">
-								<Icon class="h-3.5 w-3.5 shrink-0" /><span class="truncate">{t.toLowerCase()}</span><span class="ml-auto text-white/30">{n}</span>
-							</button>
-						{/each}
-					</div>
-				{/if}
-			</div>
-		{/if}
 	</SectionHeader>
-
-	{#if ui.v.stack === 'row'}
-		<div class="no-scrollbar -mx-4 -mt-2 mb-3 flex gap-1.5 overflow-x-auto px-4 md:mx-0 md:px-0" role="group" aria-label="Filter by technology">
-			{#each techs as [t, n]}
-				{@const Icon = TechIcons[t]}
-				<button
-					type="button"
-					aria-pressed={ui.techFilter === t}
-					title="{t} · {n} projects"
-					onclick={() => pickTech(t)}
-					class="flex shrink-0 items-center gap-1 rounded-full border px-2 py-0.5 text-xs transition-colors {ui.techFilter === t ? 'border-pink text-pink' : 'border-white/10 text-white/45 hover:text-white'}"
-				>
-					<Icon class="h-3.5 w-3.5" />{t.toLowerCase()}
-				</button>
-			{/each}
-		</div>
-	{/if}
 
 	{#if visible.length === 0}
 		<p class="py-6 text-center text-xs text-white/40">no projects match that filter</p>
 	{:else}
-		<HScroller label="Projects" bind:this={scroller}>
+		<HScroller label="Projects" accent="text-pink" bind:this={scroller}>
 			{#each visible as p, i (p.name)}
-				<li class="w-[80%] shrink-0 snap-start sm:w-[46%] md:w-[280px]" use:reveal={{ axis: 'x', delay: Math.min(i, 4) * 70 }}>
+				<li
+					class="w-[80%] shrink-0 snap-start sm:w-[46%] md:w-[280px]"
+					use:reveal={{ axis: 'x', delay: Math.min(i, 4) * 70 }}
+				>
 					{@render card(p, i)}
 				</li>
 			{/each}

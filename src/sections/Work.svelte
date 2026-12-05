@@ -8,7 +8,7 @@
 <section id="work">
 	<SectionHeader title="work" color="text-green" count={companies.length} />
 
-	<HScroller label="Work timeline">
+	<HScroller label="Work timeline" accent="text-green">
 		{#each companies as c, i}
 			{@const grouped = c.roles.length > 1}
 			<li
@@ -19,7 +19,13 @@
 			>
 				<div class="flex flex-1 flex-col gap-1 pr-4 pb-4">
 					{#if c.url}
-						<a href={c.url} target="_blank" rel="noopener noreferrer" class="w-fit font-bold {c.color.text} hover:underline underline-offset-4">{c.company}</a>
+						<a
+							href={c.url}
+							target="_blank"
+							rel="noopener noreferrer"
+							class="w-fit font-bold {c.color.text} underline-offset-4 hover:underline"
+							>{c.company}</a
+						>
 					{:else}
 						<span class="font-bold {c.color.text}">{c.company}</span>
 					{/if}
@@ -29,23 +35,38 @@
 						<ol class="mt-1 ml-1 flex flex-col gap-3 border-l border-white/15 pl-3">
 							{#each c.roles as r}
 								<li class="relative">
-									<span class="absolute top-[7px] -left-[16.5px] h-2 w-2 rounded-full {r.current ? `border ${c.color.border} bg-darkest` : c.color.bg}" aria-hidden="true"></span>
+									<span
+										class="absolute top-[7px] -left-[16.5px] h-2 w-2 rounded-full {r.current
+											? `border ${c.color.border} bg-darkest`
+											: c.color.bg}"
+										aria-hidden="true"
+									></span>
 									<div class="text-white">{r.title}</div>
-									<div class="text-xs text-white/45 tabular-nums">{fmt(r.start)} – {fmt(r.end)}</div>
-									<p class="mt-1 line-clamp-3 text-white/55" title={r.description}>{r.description}</p>
+									<div class="text-xs text-white/45 tabular-nums">
+										{fmt(r.start)} – {fmt(r.end)}
+									</div>
+									<p class="mt-1 line-clamp-3 text-white/55" title={r.description}>
+										{r.description}
+									</p>
 								</li>
 							{/each}
 						</ol>
 					{:else}
 						<span class="text-white">{c.roles[0].title}</span>
-						<p class="line-clamp-5 text-white/55" title={c.roles[0].description}>{c.roles[0].description}</p>
+						<p class="line-clamp-5 text-white/55" title={c.roles[0].description}>
+							{c.roles[0].description}
+						</p>
 					{/if}
 				</div>
 
 				<!-- The axis runs underneath every card; dates hang below each stop -->
 				<div class="relative mt-auto h-3" aria-hidden="true">
 					<span class="absolute top-[5px] -right-3 left-0 h-0.5 {c.color.bg} opacity-60"></span>
-					<span class="absolute top-0 left-0 h-3 w-3 rounded-full border-2 {c.color.border} {c.current ? 'bg-darkest' : c.color.bg}"></span>
+					<span
+						class="absolute top-0 left-0 h-3 w-3 rounded-full border-2 {c.color.border} {c.current
+							? 'bg-darkest'
+							: c.color.bg}"
+					></span>
 				</div>
 				<div class="mt-2 flex flex-col text-xs tabular-nums">
 					<span class={c.color.text}>{fmt(c.start)} – {fmt(c.end)}</span>

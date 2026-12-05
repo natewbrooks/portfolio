@@ -2,10 +2,9 @@ import { DEFAULT_PALETTE } from './themes';
 
 // Every design idea is a switchable variant so options can be compared in the
 // real app: append ?lab to the URL for the switcher panel, or set any key
-// directly, e.g. /?bio=fade&stack=row&crt=off&palette=ember
+// directly, e.g. /?bio=fade&crt=off&palette=ember
 export const variantOptions = {
 	bio: { fade: 'fade out', blur: 'fade + blur', full: 'full text' },
-	stack: { off: 'no tech filter', row: 'tech chips in projects', menu: 'tech dropdown in projects' },
 	crt: { on: 'CRT on', off: 'CRT off' },
 	reveal: { on: 'scroll reveal', off: 'no motion' }
 } as const;
@@ -14,7 +13,6 @@ export type Variants = { [K in keyof typeof variantOptions]: keyof (typeof varia
 
 export const recommended: Variants = {
 	bio: 'blur',
-	stack: 'off',
 	crt: 'on',
 	reveal: 'on'
 };

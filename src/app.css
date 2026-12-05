@@ -107,7 +107,9 @@ button {
   position: fixed;
   top: 0;
   left: 0;
-  right: 0;
+  /* 100vw, not right: 0. The root reserves a scrollbar gutter, and Chromium
+     excludes that strip from fixed elements, which left an uncovered band. */
+  width: 100vw;
   /* Large-viewport height so iOS Safari stays covered when its toolbars collapse. */
   height: 100vh;
   height: 100lvh;

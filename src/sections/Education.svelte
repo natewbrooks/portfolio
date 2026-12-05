@@ -11,7 +11,9 @@
 			<li class="border-l-2 border-blue pl-4" use:reveal={{ delay: i * 60 }}>
 				<div class="flex flex-wrap items-baseline justify-between gap-x-3">
 					<span class="font-bold text-blue">{edu.school}</span>
-					<span class="text-xs text-white/45 tabular-nums">{edu.startDate.toLowerCase()} – {edu.endDate.toLowerCase()}</span>
+					<span class="text-xs text-white/45 tabular-nums"
+						>{edu.startDate.toLowerCase()} – {edu.endDate.toLowerCase()}</span
+					>
 				</div>
 				<p class="text-white">{edu.major}</p>
 				<p class="text-white/70">GPA: {edu.gpa}</p>
