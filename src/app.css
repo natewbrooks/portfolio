@@ -171,12 +171,17 @@ html.crt-hole .crt-fx {
 
 /* Palette swap: the new page is clipped by a circle growing from the top-right
    corner (ThemeToggle), so switch off the default cross-fade. */
-::view-transition-old(root),
+::view-transition-old(root) { animation: none; }
 ::view-transition-new(root) {
-  animation: none;
+  z-index: 1;
   mix-blend-mode: normal;
+  /* A radius of 150% of the box's reference size passes the far corner. */
+  animation: theme-reveal 0.7s cubic-bezier(0.65, 0, 0.35, 1) both;
 }
-::view-transition-new(root) { z-index: 1; }
+@keyframes theme-reveal {
+  from { clip-path: circle(0% at 100% 0%); }
+  to { clip-path: circle(150% at 100% 0%); }
+}
 
 html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

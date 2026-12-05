@@ -16,17 +16,8 @@
 		const swap = () => (ui.palette = applyPalette(next));
 		const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 		if (!document.startViewTransition || reduce) return swap();
-		const transition = document.startViewTransition(swap);
-		transition.ready
-			.then(() => {
-				const w = window.innerWidth;
-				const r = Math.hypot(w, window.innerHeight);
-				document.documentElement.animate(
-					{ clipPath: [`circle(0px at ${w}px 0px)`, `circle(${r}px at ${w}px 0px)`] },
-					{ duration: 700, easing: 'cubic-bezier(0.65, 0, 0.35, 1)', pseudoElement: '::view-transition-new(root)' }
-				);
-			})
-			.catch(() => {});
+		// The circle itself is a CSS animation (app.css), which every engine runs.
+		document.startViewTransition(swap);
 	}
 </script>
 

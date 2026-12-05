@@ -14,7 +14,7 @@
 	style="vertical-align: -0.125em"
 	aria-hidden="true"
 >
-	<circle cx="274" cy="274" r="260" fill="#e10f04" />
+	<circle cx="274" cy="274" r="260" fill="#b3261e" />
 	<rect x="108" y="0" width="122" height="550" fill="var(--color-darkest)" />
 	<rect x="0" y="310" width="550" height="48" fill="var(--color-darkest)" />
 </svg>
