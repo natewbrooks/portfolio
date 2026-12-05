@@ -150,15 +150,15 @@
             <span class:underline={getIsActive()} class="underline-offset-4">{name}</span>
           </button>
         {/each}
-        <span class="h-4 w-px bg-white/15" aria-hidden="true"></span>
-        <ThemeToggle />
       </nav>
     </div>
 
     <!-- The portrait stands on the line above the activity strip (the negative
          bottom margin cancels the gap). On phones it also ignores the header's
          padding: flush with the top-right corner of the screen. -->
-    <div class="group -mt-4 -mr-4 -mb-6 md:mt-0 md:mr-0 md:-mb-4 flex shrink-0 self-end justify-end">
+    <div class="group -mt-4 -mr-4 -mb-6 md:mt-0 md:mr-0 md:-mb-4 flex shrink-0 self-end items-start justify-end md:gap-2">
+      <!-- Desktop: the theme switch sits beside the photo, level with its top. -->
+      <div class="hidden md:block"><ThemeToggle variant="icon" /></div>
       <button
         onclick={handleProfileClick}
         data-umami-event="profile-pic-click"

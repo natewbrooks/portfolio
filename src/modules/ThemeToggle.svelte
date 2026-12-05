@@ -4,7 +4,7 @@
 
 	// Dark / light switch: the moon spins out as the sun spins in. Transforms
 	// and opacity only, so every engine animates it the same way.
-	let { variant = 'inline' }: { variant?: 'inline' | 'dock' } = $props();
+	let { variant = 'inline' }: { variant?: 'inline' | 'dock' | 'icon' } = $props();
 
 	const dark = $derived(ui.palette !== 'paper');
 
@@ -48,7 +48,9 @@
 	</svg>
 	<!-- Icon and label follow html[data-palette], which is set before first paint,
 	     so they are right on the first frame without waiting for scripts. -->
-	<span class="label-dark">dark</span><span class="label-light">light</span>
+	{#if variant !== 'icon'}
+		<span class="label-dark">dark</span><span class="label-light">light</span>
+	{/if}
 </button>
 
 <style>
