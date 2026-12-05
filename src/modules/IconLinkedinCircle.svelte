@@ -1,5 +1,6 @@
-<!-- LinkedIn mark in a circle (Entypo Social), padded so its circle is the
-     same size as the GitHub mark's: 20/24 of the icon box. -->
+<!-- LinkedIn mark in a circle (Entypo Social). Its circle fills 88% of the box,
+     a touch more than the GitHub mark's 83%: at equal size the bright GitHub
+     circle reads as larger than the blue one. -->
 <script lang="ts">
 	let { class: className = '' }: { class?: string } = $props();
 </script>
@@ -8,7 +9,7 @@
 	xmlns="http://www.w3.org/2000/svg"
 	width="1.2em"
 	height="1.2em"
-	viewBox="-1.52 -1.52 23.04 23.04"
+	viewBox="-0.9 -0.9 21.8 21.8"
 	class={className}
 	style="vertical-align: -0.125em"
 	aria-hidden="true"
