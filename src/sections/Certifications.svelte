@@ -11,7 +11,7 @@
 				<!-- Same layout as education: issuer and date on one line, then the name. -->
 				<div class="flex flex-wrap items-baseline justify-between gap-x-3">
 					<span class="font-bold text-purple">{cert.issuer}</span>
-					<span class="text-xs text-white/60 tabular-nums">{cert.date}</span>
+					<span class="text-xs text-white/60 tabular-nums">{cert.date.toLowerCase()}</span>
 				</div>
 				<p class="text-white">{cert.name}</p>
 			</li>

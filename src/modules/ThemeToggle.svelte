@@ -28,6 +28,7 @@
 	aria-pressed={!dark}
 	data-umami-event="theme-toggle"
 	data-umami-event-to={dark ? 'light' : 'dark'}
+	class:theme-icon-btn={variant === 'icon'}
 	class={variant === 'dock'
 		? 'flex min-w-14 flex-col items-center gap-0.5 rounded-xl px-2 py-1.5 text-xs text-blue'
 		: 'flex items-center gap-1.5 py-1 text-sm text-blue'}
@@ -72,6 +73,13 @@
 	}
 	.label-light {
 		display: none;
+	}
+	/* Desktop icon-only switch: a gold moon in dark mode, a dark purple sun in light. */
+	.theme-icon-btn {
+		color: #f2c14e;
+	}
+	:global(html[data-palette='paper']) .theme-icon-btn {
+		color: var(--color-purple);
 	}
 	:global(html[data-palette='paper']) .moon {
 		transform: rotate(45deg) scale(0.7);
