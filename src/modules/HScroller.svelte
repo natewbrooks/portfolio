@@ -7,12 +7,16 @@
 	let {
 		label,
 		accent = 'text-white',
+		count = 0,
 		children
-	}: { label: string; accent?: string; children: Snippet } = $props();
+	}: { label: string; accent?: string; count?: number; children: Snippet } = $props();
 
 	let track: HTMLUListElement;
 	let current = $state(1);
-	let total = $state(0);
+	// Known from the data, so the counter is in the server-rendered page; scripts
+	// keep it in step with the cards after that.
+	// svelte-ignore state_referenced_locally
+	let total = $state(count);
 	let atStart = $state(true);
 	let atEnd = $state(false);
 

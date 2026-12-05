@@ -32,7 +32,7 @@
 <section id="work">
 	<SectionHeader title="work" color="text-green" count={companies.length} />
 
-	<HScroller label="Work timeline" accent="text-green">
+	<HScroller label="Work timeline" accent="text-green" count={companies.reduce((n, c) => n + c.roles.length, 0)}>
 			<!-- A: one same-size card per role; each names its company -->
 			{#each companies.flatMap((c) => c.roles.map((r) => ({ c, r }))) as { c, r }, i}
 				<li class="flex {CARD} shrink-0 snap-start flex-col">

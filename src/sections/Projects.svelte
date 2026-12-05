@@ -202,7 +202,7 @@
 	{#if visible.length === 0}
 		<p class="py-6 text-center text-xs text-white/60">no projects match that filter</p>
 	{:else}
-		<HScroller label="Projects" accent="text-pink" bind:this={scroller}>
+		<HScroller label="Projects" accent="text-pink" count={visible.length} bind:this={scroller}>
 			{#each visible as p, i (p.name)}
 				<li
 					class="w-[80%] shrink-0 snap-start sm:w-[46%] md:w-[280px]"
