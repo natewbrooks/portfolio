@@ -169,18 +169,12 @@ html.crt-hole .crt-fx {
     var(--hx1) var(--hy1), var(--hx2) var(--hy1), var(--hx2) var(--hy2), var(--hx1) var(--hy2), var(--hx1) var(--hy1));
 }
 
-/* Palette swap: the new page is clipped by a growing circle (ThemeToggle), so
-   switch off the default cross-fade and let the new view sit on top. */
+/* Palette swap: a short, plain cross-fade of the whole page. */
 ::view-transition-old(root),
 ::view-transition-new(root) {
-  animation: none;
-  mix-blend-mode: normal;
+  animation-duration: 0.28s;
+  animation-timing-function: ease;
 }
-::view-transition-new(root) { z-index: 1; }
-/* The theme icon morphs live above the reveal (ThemeToggle). */
-::view-transition-group(theme-icon) { animation: none; z-index: 2; }
-::view-transition-old(theme-icon) { display: none; }
-::view-transition-new(theme-icon) { animation: none; }
 
 html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
@@ -268,10 +262,4 @@ html:not([data-palette="paper"]) img.avatar {
    pinned mobile header, plus a little air. */
 section[id] { scroll-margin-top: 4.75rem; }
 @media (min-width: 768px) { section[id] { scroll-margin-top: 1.5rem; } }
-/* The header photo's frame is wider than the portrait (object-contain): in
-   dark mode the backdrop fills it; in light mode the shoulders, which end at
-   the photo's edges, fade out instead of stopping on a hard line. */
-html[data-palette="paper"] img.avatar-main {
-  -webkit-mask-image: linear-gradient(to right, transparent 7%, #000 20%, #000 80%, transparent 93%);
-  mask-image: linear-gradient(to right, transparent 7%, #000 20%, #000 80%, transparent 93%);
-}
+

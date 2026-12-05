@@ -8,25 +8,15 @@
 
 	const dark = $derived(ui.palette !== 'paper');
 
-	// The new palette is revealed by a hard-edged circle growing out of the
-	// top-right corner (View Transitions). Browsers without them, and people who
-	// ask for less motion, get an instant swap: no colour fade, so nothing on the
-	// page is caught half-way between palettes.
+	// The whole page cross-fades to the new palette (View Transitions), so no
+	// element is ever caught half-way between colours. Browsers without them,
+	// and people who ask for less motion, get an instant swap.
 	function toggle() {
 		const next = dark ? 'paper' : 'midnight';
 		const swap = () => (ui.palette = applyPalette(next));
 		const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 		if (!document.startViewTransition || reduce) return swap();
-		const transition = document.startViewTransition(swap);
-		transition.ready.catch(() => {}).then(() => {
-			const w = window.innerWidth;
-			const h = window.innerHeight;
-			const r = Math.hypot(w, h);
-			document.documentElement.animate(
-				{ clipPath: [`circle(0px at ${w}px 0px)`, `circle(${r}px at ${w}px 0px)`] },
-				{ duration: 800, easing: 'cubic-bezier(0.65, 0, 0.35, 1)', pseudoElement: '::view-transition-new(root)' }
-			);
-		});
+		document.startViewTransition(swap);
 	}
 </script>
 
@@ -61,31 +51,24 @@
 </button>
 
 <style>
-	/* Lifted out of the page snapshot during the circle reveal, so the swap
-	   plays in step with it wherever the button sits. */
-	.theme-icon {
-		view-transition-name: theme-icon;
-		overflow: visible;
-	}
-	/* The moon spins away as the sun spins in (and back). Each shape stays
-	   whole, scaled about the centre, so nothing is ever cut off mid-way. */
+	/* Moon and sun swap with a short fade and a slight turn. */
 	.moon,
 	.sun {
 		transform-box: view-box;
 		transform-origin: 12px 12px;
 		transition:
-			transform 0.8s cubic-bezier(0.65, 0, 0.35, 1),
-			opacity 0.8s cubic-bezier(0.65, 0, 0.35, 1);
+			transform 0.28s ease,
+			opacity 0.28s ease;
 	}
 	.sun {
-		transform: rotate(-120deg) scale(0.3);
+		transform: rotate(-45deg) scale(0.7);
 		opacity: 0;
 	}
 	.label-light {
 		display: none;
 	}
 	:global(html[data-palette='paper']) .moon {
-		transform: rotate(120deg) scale(0.3);
+		transform: rotate(45deg) scale(0.7);
 		opacity: 0;
 	}
 	:global(html[data-palette='paper']) .sun {
