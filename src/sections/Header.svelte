@@ -3,7 +3,7 @@
   import avatar from "$lib/assets/nate-avatar.webp?inline";
   import { onMount } from "svelte";
   import { getContext } from "svelte";
-  import IconGithub from "../modules/IconGithubCircle.svelte";
+  import IconGithub from "~icons/mdi/github";
   import IconMail from "~icons/mdi/email-outline";
   import IconMailFilled from "~icons/mdi/email";
   import IconCV from "~icons/tabler/file-cv";
