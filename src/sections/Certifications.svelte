@@ -5,7 +5,7 @@
 </script>
 
 <section id="certifications">
-	<SectionHeader index="05" title="certifications" color="text-purple" count={certifications.length} />
+	<SectionHeader title="certifications" color="text-purple" count={certifications.length} />
 	<ul class="flex flex-col gap-3">
 		{#each certifications as cert, i}
 			<li class="border-l-2 border-purple pl-4" use:reveal={{ delay: i * 60 }}>

@@ -216,7 +216,7 @@
 
 <svelte:window bind:innerWidth={windowWidth} bind:scrollY={scrollY} />
 
-<main class="crt-boot mx-auto max-w-3xl font-sans h-full w-full text-sm md:text-md pb-28 md:pb-16">
+<main class="mx-auto max-w-3xl font-sans h-full w-full text-sm md:text-md pb-28 md:pb-16">
 	<Header />
     
 	<div class="relative">
@@ -261,7 +261,7 @@
 	</div>
 </main>
 
-{#if ui.v.crt !== 'off'}
+{#if ui.v.crt === 'on'}
 	<CrtOverlay />
 {/if}
 

@@ -96,93 +96,46 @@ button {
 }
 
 /* ---------- CRT effect ----------
-   Built only from layers every engine renders cheaply: gradient scanlines, a
-   vignette, one slow GPU-transformed band and text-shadow glow. No SVG filters
-   or page-wide backdrop-filter, which are slow or inconsistent on Firefox and
-   iOS Safari. Intensity comes from html.crt-subtle / html.crt-full. */
+   Deliberately light so text and images stay fully readable: faint scanlines
+   and a soft vignette across the whole viewport, plus a gentle glow on text. Uses only a
+   gradient background and text-shadow, which Chromium, Firefox and Safari
+   (desktop and iOS) all render identically and cheaply: no SVG filters,
+   blend modes, backdrop-filter or animation. Enabled by html.crt. */
 .crt-fx {
-  --scan: 0.16;
-  --vig: 0.4;
+  --scan: 0.09;
+  --vig: 0.3;
   position: fixed;
-  inset: 0;
-  z-index: 45;
-  pointer-events: none;
-  overflow: hidden;
-}
-html.crt-full .crt-fx { --scan: 0.26; --vig: 0.6; }
-html[data-palette="paper"] .crt-fx { --scan: 0.05; --vig: 0.12; }
-html.crt-full[data-palette="paper"] .crt-fx { --scan: 0.09; --vig: 0.2; }
-
-.crt-fx::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: repeating-linear-gradient(
-    to bottom,
-    transparent 0,
-    transparent 2px,
-    rgba(0, 0, 0, var(--scan)) 2px,
-    rgba(0, 0, 0, var(--scan)) 3px
-  );
-}
-.crt-fx::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, var(--vig)) 100%);
-}
-.crt-roll {
-  position: absolute;
+  top: 0;
   left: 0;
   right: 0;
-  top: 0;
-  height: 25vh;
-  background: linear-gradient(
-    to bottom,
-    transparent,
-    color-mix(in srgb, var(--color-white) 5%, transparent),
-    transparent
-  );
-  animation: crt-roll 9s linear infinite;
-  will-change: transform;
+  /* Large-viewport height so iOS Safari stays covered when its toolbars collapse. */
+  height: 100vh;
+  height: 100lvh;
+  z-index: 45;
+  pointer-events: none;
+  background:
+    /* Multi-stop falloff keeps the vignette soft, with no visible edge. */
+    radial-gradient(
+      ellipse 75% 75% at center,
+      transparent 55%,
+      rgba(0, 0, 0, calc(var(--vig) * 0.25)) 75%,
+      rgba(0, 0, 0, calc(var(--vig) * 0.65)) 92%,
+      rgba(0, 0, 0, var(--vig)) 115%
+    ),
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 2px,
+      rgba(0, 0, 0, var(--scan)) 2px,
+      rgba(0, 0, 0, var(--scan)) 3px
+    );
 }
-html.crt-full .crt-roll { animation-duration: 6s; }
-@keyframes crt-roll {
-  from { transform: translateY(-30vh); }
-  to { transform: translateY(130vh); }
-}
+html[data-palette="paper"] .crt-fx { --scan: 0.035; --vig: 0.1; }
 
-/* Phosphor glow: each glyph blooms in its own color. */
-html.crt-subtle body {
-  text-shadow: 0 0 3px color-mix(in srgb, currentColor 35%, transparent);
+html.crt body {
+  text-shadow: 0 0 3px color-mix(in srgb, currentColor 28%, transparent);
 }
-html.crt-full body {
-  text-shadow:
-    0 0 4px color-mix(in srgb, currentColor 50%, transparent),
-    -0.6px 0 rgba(255, 40, 90, 0.28),
-    0.6px 0 rgba(40, 200, 255, 0.28);
-}
-html[data-palette="paper"].crt-subtle body,
-html[data-palette="paper"].crt-full body {
-  text-shadow: -0.4px 0 rgba(255, 40, 90, 0.18), 0.4px 0 rgba(40, 160, 255, 0.18);
-}
-
-/* Full mode powers on once when the page loads. No fill mode, so the
-   transform is gone afterwards and fixed elements are unaffected. */
-html.crt-full main.crt-boot {
-  animation: crt-turn-on 0.9s var(--ease-out-quint);
-}
-@keyframes crt-turn-on {
-  0% { transform: scaleY(0.004) scaleX(0.6); filter: brightness(4); opacity: 1; }
-  35% { transform: scaleY(0.004) scaleX(1); filter: brightness(3); }
-  60% { transform: scaleY(1); filter: brightness(1.6); }
-  100% { transform: none; filter: none; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .crt-roll { display: none; }
-  html.crt-full main.crt-boot { animation: none; }
-}
+html.crt[data-palette="paper"] body { text-shadow: none; }
 
 /* ---------- Scroll reveal ---------- */
 .js .reveal,

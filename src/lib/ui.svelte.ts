@@ -2,11 +2,11 @@ import { DEFAULT_PALETTE } from './themes';
 
 // Every design idea is a switchable variant so options can be compared in the
 // real app: append ?lab to the URL for the switcher panel, or set any key
-// directly, e.g. /?bio=fade&stack=row&crt=full&palette=ember
+// directly, e.g. /?bio=fade&stack=row&crt=off&palette=ember
 export const variantOptions = {
 	bio: { fade: 'fade out', blur: 'fade + blur', full: 'full text' },
 	stack: { off: 'no tech filter', row: 'tech chips in projects', menu: 'tech dropdown in projects' },
-	crt: { off: 'no CRT', subtle: 'subtle CRT', full: 'full CRT' },
+	crt: { on: 'CRT on', off: 'CRT off' },
 	reveal: { on: 'scroll reveal', off: 'no motion' }
 } as const;
 
@@ -15,7 +15,7 @@ export type Variants = { [K in keyof typeof variantOptions]: keyof (typeof varia
 export const recommended: Variants = {
 	bio: 'blur',
 	stack: 'off',
-	crt: 'subtle',
+	crt: 'on',
 	reveal: 'on'
 };
 
@@ -38,8 +38,7 @@ export function readVariantsFromUrl(url: URL) {
 function syncRootClasses() {
 	const root = document.documentElement;
 	root.classList.toggle('no-reveal', ui.v.reveal === 'off');
-	root.classList.remove('crt-subtle', 'crt-full');
-	if (ui.v.crt !== 'off') root.classList.add(`crt-${ui.v.crt}`);
+	root.classList.toggle('crt', ui.v.crt === 'on');
 }
 
 export function setVariant<K extends keyof Variants>(key: K, value: Variants[K]) {

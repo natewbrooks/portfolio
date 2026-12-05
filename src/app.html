@@ -10,8 +10,7 @@
 				var root = document.documentElement;
 				root.classList.add('js');
 				// CRT level must match ui.svelte.ts defaults to avoid a flash of the wrong look.
-				var crt = new URLSearchParams(location.search).get('crt') || 'subtle';
-				if (crt === 'subtle' || crt === 'full') root.classList.add('crt-' + crt);
+				if (new URLSearchParams(location.search).get('crt') !== 'off') root.classList.add('crt');
 				try {
 					var saved = localStorage.getItem('nwb-palette');
 					if (saved) root.dataset.palette = saved;

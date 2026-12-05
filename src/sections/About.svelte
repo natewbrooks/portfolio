@@ -116,8 +116,8 @@
 	:global(.js) .bio.collapsible {
 		max-height: 11.25em; /* 7.5 lines at line-height 1.5 */
 		overflow: hidden;
-		-webkit-mask-image: linear-gradient(to bottom, #000 40%, transparent 100%);
-		mask-image: linear-gradient(to bottom, #000 40%, transparent 100%);
+		-webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent 100%);
+		mask-image: linear-gradient(to bottom, #000 62%, transparent 100%);
 		-webkit-mask-repeat: no-repeat;
 		mask-repeat: no-repeat;
 		-webkit-mask-size: 100% 100%;
@@ -137,14 +137,14 @@
 		inset: 0;
 		pointer-events: none;
 		user-select: none;
-		filter: blur(2.2px);
-		-webkit-mask-image: linear-gradient(to bottom, transparent 30%, #000 70%);
-		mask-image: linear-gradient(to bottom, transparent 30%, #000 70%);
+		filter: blur(1.2px);
+		-webkit-mask-image: linear-gradient(to bottom, transparent 67%, #000 87%);
+		mask-image: linear-gradient(to bottom, transparent 67%, #000 87%);
 		transition: opacity 0.5s ease;
 	}
 	:global(.js) .bio.soft-mode:not(.open) .sharp {
-		-webkit-mask-image: linear-gradient(to bottom, #000 30%, transparent 70%);
-		mask-image: linear-gradient(to bottom, #000 30%, transparent 70%);
+		-webkit-mask-image: linear-gradient(to bottom, #000 67%, transparent 87%);
+		mask-image: linear-gradient(to bottom, #000 67%, transparent 87%);
 	}
 	.bio.open .soft {
 		opacity: 0;

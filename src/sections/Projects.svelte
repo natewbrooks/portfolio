@@ -104,7 +104,7 @@
 {/snippet}
 
 <section id="projects" class="scroll-mt-6">
-	<SectionHeader index="03" title="projects" color="text-pink" count={projects.length}>
+	<SectionHeader title="projects" color="text-pink" count={projects.length}>
 		<div class="no-scrollbar -mx-4 flex gap-1 overflow-x-auto px-4 sm:mx-0 sm:px-0" role="group" aria-label="Filter by year">
 			{#each YEARS as y}
 				<button
