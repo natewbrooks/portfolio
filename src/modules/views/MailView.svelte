@@ -1,9 +1,6 @@
 <script lang="ts">
-  import { getContext } from "svelte";
   import IconSend from "~icons/mdi/send";
-  import IconHome from "~icons/mdi/home";
 
-  const navigateToHome = getContext<() => void>("navigateToHome");
 
   let name = $state("");
   let email = $state("");
@@ -61,14 +58,6 @@
 <div class="relative py-4 px-4 h-full flex flex-col space-y-4">
   <div class="sticky top-0 w-full flex items-center justify-between bg-darkest py-2 z-10">
     <span class="text-purple font-bold">send me a message</span>
-    <button 
-      onclick={() => navigateToHome?.()}
-      class="text-pink hover:text-pink/80 transition-colors flex items-center space-x-1 cursor-pointer"
-      aria-label="Return to home"
-    >
-      <IconHome class="w-5 h-5" />
-      <span class="hidden sm:inline text-sm">return</span>
-    </button>
   </div>
 
   {#if sent}
