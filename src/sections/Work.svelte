@@ -5,6 +5,8 @@
 	import { companies, fmt, span, type Company } from '$lib/workTimeline';
 
 	const CARD = 'w-[78%] sm:w-[46%] md:w-[250px]';
+	// One "read more" opens every role: someone who wants one wants the rest.
+	let expanded = $state(false);
 </script>
 
 <!-- Shared timeline foot: the axis segment, a stop, and dates hanging below it -->
@@ -37,7 +39,7 @@
 					<div class="flex flex-1 flex-col gap-1 pr-4 pb-4">
 						{@render companyName(c)}
 						<span class="text-white">{r.title}</span>
-						<ClampText id="role-{i}" text={r.description} class="text-white/65" />
+						<ClampText id="role-{i}" text={r.description} bind:open={expanded} class="text-white/65" />
 					</div>
 					{@render axis(c, r.start, r.end, r.current)}
 				</li>

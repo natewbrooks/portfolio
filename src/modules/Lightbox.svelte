@@ -102,11 +102,11 @@
 			{/key}
 		</div>
 		<div class="absolute top-[calc(env(safe-area-inset-top)+0.5rem)] right-2 flex gap-1 md:top-2">
-			<span class="rounded bg-[rgb(0_0_0/0.6)] px-2 py-1 text-xs text-white/70 tabular-nums">{index + 1}/{items.length}</span>
-			<button type="button" class="rounded bg-[rgb(0_0_0/0.6)] p-1 text-white" onclick={close} aria-label="Close"><IconClose class="h-4 w-4" /></button>
+			<span class="rounded bg-darkest/80 px-2 py-1 text-xs text-white/80 tabular-nums shadow">{index + 1}/{items.length}</span>
+			<button type="button" class="rounded bg-darkest/80 p-1 text-white shadow" onclick={close} aria-label="Close"><IconClose class="h-4 w-4" /></button>
 		</div>
-		<button type="button" class="absolute top-[min(30vh,calc(min(100vw,56rem)*0.3125))] left-2 -translate-y-1/2 rounded-full bg-[rgb(0_0_0/0.6)] p-1.5 text-white" onclick={() => go(-1)} aria-label="Previous project"><IconLeft class="h-5 w-5" /></button>
-		<button type="button" class="absolute top-[min(30vh,calc(min(100vw,56rem)*0.3125))] right-2 -translate-y-1/2 rounded-full bg-[rgb(0_0_0/0.6)] p-1.5 text-white" onclick={() => go(1)} aria-label="Next project"><IconRight class="h-5 w-5" /></button>
+		<button type="button" class="absolute top-[min(30vh,calc(min(100vw,56rem)*0.3125))] left-2 -translate-y-1/2 rounded-full bg-darkest/80 p-1.5 text-white shadow" onclick={() => go(-1)} aria-label="Previous project"><IconLeft class="h-5 w-5" /></button>
+		<button type="button" class="absolute top-[min(30vh,calc(min(100vw,56rem)*0.3125))] right-2 -translate-y-1/2 rounded-full bg-darkest/80 p-1.5 text-white shadow" onclick={() => go(1)} aria-label="Next project"><IconRight class="h-5 w-5" /></button>
 	</div>
 </div>
 

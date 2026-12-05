@@ -6,14 +6,15 @@
 	// and soften out, and "read more" opens it like an accordion. The toggle's
 	// row is always there (invisible when the text fits), so finding out whether
 	// it fits never moves the layout.
+	// `open` can be bound, so several of these can open and close together.
 	let {
 		text,
 		id,
 		lines = 4.5,
+		open = $bindable(false),
 		class: className = ''
-	}: { text: string; id: string; lines?: number; class?: string } = $props();
+	}: { text: string; id: string; lines?: number; open?: boolean; class?: string } = $props();
 
-	let open = $state(false);
 	let overflows = $state(false);
 	let box: HTMLDivElement;
 	let height = $state<string | undefined>(undefined);
@@ -28,14 +29,19 @@
 		return () => ro.disconnect();
 	});
 
-	async function toggle() {
+	// Animate from the current height to the new one whenever `open` changes,
+	// whichever card's button changed it.
+	let first = true;
+	$effect(() => {
+		const isOpen = open;
+		if (first) return void (first = false);
 		const from = box.getBoundingClientRect().height;
-		open = !open;
 		height = `${from}px`;
-		await tick();
-		const target = open ? box.scrollHeight : collapsedPx();
-		requestAnimationFrame(() => (height = `${target}px`));
-	}
+		tick().then(() => {
+			const target = isOpen ? box.scrollHeight : collapsedPx();
+			requestAnimationFrame(() => (height = `${target}px`));
+		});
+	});
 
 	function settled(e: TransitionEvent) {
 		if (e.propertyName === 'max-height' && open) height = 'none';
@@ -66,7 +72,7 @@
 	tabindex={overflows || open ? 0 : -1}
 	aria-expanded={open}
 	aria-controls={id}
-	onclick={toggle}
+	onclick={() => (open = !open)}
 >
 	<IconChevron class="h-4 w-4 transition-transform duration-500 {open ? 'rotate-180' : ''}" />
 	{open ? 'show less' : 'read more'}
