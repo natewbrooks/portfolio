@@ -250,7 +250,8 @@ html { scroll-behavior: smooth; }
 
 /* The photo takes a light tint per theme, so the theme reveal visibly sweeps
    across it like the rest of the page instead of seeming to float above it. */
-.avatar { filter: brightness(0.9) contrast(1.04); }
+/* The photo is shown mirrored. */
+.avatar { filter: brightness(0.9) contrast(1.04); transform: scaleX(-1); }
 html[data-palette="paper"] .avatar { filter: sepia(0.22) saturate(0.95) brightness(1.03); }
 
 /* Dark mode keeps the portrait's studio backdrop, redrawn as a gradient behind
