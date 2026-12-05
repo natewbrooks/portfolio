@@ -15,7 +15,10 @@
 		class: className = ''
 	}: { text: string; id: string; lines?: number; open?: boolean; class?: string } = $props();
 
-	let overflows = $state(false);
+	// First guess from the text's length, so the server renders the fade and
+	// "read more" in the first paint (no snap); scripts measure and correct it.
+	// About 30 monospace characters fit a line in the narrowest place this is used.
+	let overflows = $state(text.length > lines * 30);
 	let box: HTMLDivElement;
 	let height = $state<string | undefined>(undefined);
 
