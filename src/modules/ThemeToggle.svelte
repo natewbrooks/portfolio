@@ -98,6 +98,10 @@
 		transform: none;
 		opacity: 1;
 	}
+	/* The dock's sun in light mode takes the name's colour. */
+	:global(html[data-palette='paper']) button:not(.theme-icon-btn) .sun {
+		color: var(--color-orange);
+	}
 	:global(html[data-palette='paper']) .label-dark {
 		display: none;
 	}
