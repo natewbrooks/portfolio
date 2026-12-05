@@ -15,7 +15,9 @@
 		const next = dark ? 'paper' : 'midnight';
 		const swap = () => (ui.palette = applyPalette(next));
 		const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-		if (!document.startViewTransition || reduce) return swap();
+		// Samsung Internet squashes the snapshots vertically during the reveal.
+		const samsung = /SamsungBrowser/.test(navigator.userAgent);
+		if (!document.startViewTransition || reduce || samsung) return swap();
 		// The circle itself is a CSS animation (app.css), which every engine runs.
 		document.startViewTransition(swap);
 	}

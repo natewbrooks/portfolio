@@ -24,8 +24,7 @@
   setContext('github-data', github);
 </script>
 
-<br/>
-<div class="px-4 lg:px-0">
+<div class="px-4 pt-2 lg:px-0">
     <div class="flex flex-col gap-10 py-2 md:px-0">
         <About />
         <Work />
