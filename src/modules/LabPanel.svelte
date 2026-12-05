@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { ui, variantOptions, setVariant, recommended, type Variants } from '$lib/ui.svelte';
-	import PalettePicker from './PalettePicker.svelte';
+	import ThemeToggle from './ThemeToggle.svelte';
 	import IconFlask from '~icons/mdi/flask-outline';
 	import IconClose from '~icons/mdi/close';
 
@@ -37,7 +37,7 @@
 				{/each}
 				<div class="flex flex-col gap-1">
 					<span class="text-white/60">palette · {ui.palette}</span>
-					<PalettePicker compact />
+					<ThemeToggle />
 				</div>
 				<div class="mt-1 flex gap-2">
 					<button type="button" class="flex-1 rounded bg-green py-1 font-bold text-darkest" onclick={applyRecommended}>reset to recommended</button>

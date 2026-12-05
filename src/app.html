@@ -11,10 +11,15 @@
 				root.classList.add('js');
 				// CRT level must match ui.svelte.ts defaults to avoid a flash of the wrong look.
 				if (new URLSearchParams(location.search).get('crt') !== 'off') root.classList.add('crt');
-				try {
-					var saved = localStorage.getItem('nwb-palette');
-					if (saved) root.dataset.palette = saved;
-				} catch (e) {}
+				// Saved choice first; otherwise follow the device's light/dark setting.
+				var saved = null;
+				try { saved = localStorage.getItem('nwb-palette'); } catch (e) {}
+				if (saved !== 'paper' && saved !== 'midnight')
+					saved = matchMedia('(prefers-color-scheme: light)').matches ? 'paper' : null;
+				if (saved === 'paper') {
+					root.dataset.palette = 'paper';
+					document.querySelector('meta[name="theme-color"]').setAttribute('content', '#efe7d6');
+				}
 			})();
 		</script>
 		%sveltekit.head%

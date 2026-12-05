@@ -67,3 +67,6 @@ await sharp(path.join(INPUT_DIR, "nate.jpg"))
   .resize({ width: 250, withoutEnlargement: true })
   .webp({ quality: QUALITY })
   .toFile(path.join(OUT_DIR, "nate-avatar.webp"));
+// The same avatar, inlined into the page (Header imports it with ?inline) so it
+// paints with the first HTML instead of waiting on a request.
+await fs.copyFile(path.join(OUT_DIR, "nate-avatar.webp"), "src/lib/assets/nate-avatar.webp");

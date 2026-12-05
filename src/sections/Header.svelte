@@ -1,4 +1,7 @@
 <script lang="ts">
+  // Inlined (a few KB) so the photo paints with the first HTML: no request to wait on.
+  import avatar from "$lib/assets/nate-avatar.webp?inline";
+  import { onMount } from "svelte";
   import { getContext } from "svelte";
   import IconGithub from "~icons/mdi/github";
   import IconMail from "~icons/mdi/email-outline";
@@ -9,7 +12,7 @@
   import IconHome from "~icons/mdi/home-outline";
   import IconHomeFilled from "~icons/mdi/home";
   import StatusMarquee from "../modules/StatusMarquee.svelte";
-  import PalettePicker from "../modules/PalettePicker.svelte";
+  import ThemeToggle from "../modules/ThemeToggle.svelte";
   import MobileDock from "../modules/MobileDock.svelte";
 
   const getIsOnCvPage = getContext<() => boolean>("isOnCvPage");
@@ -80,6 +83,22 @@
     },
   ];
   
+  // Mobile: once the full header has scrolled away, a compact copy pins to the
+  // top. It overlays the page (fixed), so showing it never moves the content.
+  let headerEl: HTMLElement;
+  let pinned = $state(false);
+  // Rendered after start-up only: it is never visible on first paint, and this
+  // keeps the inlined photo out of the HTML a second time.
+  let mounted = $state(false);
+  onMount(() => {
+    mounted = true;
+    const io = new IntersectionObserver(([entry]) => (pinned = !entry.isIntersecting), {
+      rootMargin: "-56px 0px 0px 0px"
+    });
+    io.observe(headerEl);
+    return () => io.disconnect();
+  });
+
   function handleProfileClick() {
     if (isOnCvPage || isOnMailPage) {
       navigateToHome?.();
@@ -89,7 +108,7 @@
   }
 </script>
 
-<header class="w-full pt-4 md:pt-12 space-y-2 border-b-1 border-dark pb-2 bg-darkest z-30">
+<header bind:this={headerEl} class="w-full pt-4 md:pt-12 space-y-2 border-b-1 border-dark pb-2 bg-darkest z-30">
   <div class="flex items-start w-full space-x-2 px-4 lg:px-0 flex-row justify-between">
     <div class="flex min-w-0 flex-col self-stretch md:self-auto text-start">
       <div>
@@ -98,7 +117,7 @@
       <h1 class="text-purple font-bold">@ <a href="http://www.gopanda.dev" target="_blank" rel="noopener noreferrer">gopanda</a></h1>
       </div>
       
-      <div class="group mt-auto flex gap-3 pt-2 text-[18px] md:mt-0 md:gap-2 md:pt-1">
+      <div class="group mt-auto flex gap-4 pt-2 text-[28px] md:mt-0 md:gap-2 md:pt-1 md:text-[18px]">
         {#each socialLinks as { icon: Icon, href, label, colorClass }}
           <a 
             {href} 
@@ -133,7 +152,7 @@
         {/each}
       </nav>
       <div class="mt-3 hidden md:block">
-        <PalettePicker />
+        <ThemeToggle />
       </div>
     </div>
 
@@ -146,15 +165,13 @@
         class="relative h-full z-10 cursor-pointer"
       >
         <img
-          src="images/optimized/nate-avatar.webp"
+          src={avatar}
           class="block w-[110px] h-[124px] md:w-[125px] md:h-[140px] object-cover object-top select-none rounded-sm"
           draggable="false"
           alt="profile pic"
           width="125"
           height="140"
           loading="eager"
-          decoding="async"
-          fetchpriority="high"
         />
       </button>
     </div>
@@ -165,4 +182,46 @@
   </div>
 </header>
 
+{#if mounted}
+<div
+  class="pinned-bar fixed inset-x-0 top-0 z-40 md:hidden"
+  class:pinned-shown={pinned}
+  aria-hidden={!pinned}
+  inert={!pinned}
+>
+  <div class="flex items-center gap-3 border-b border-white/10 bg-darkest/90 px-4 pb-2 backdrop-blur-md" style="padding-top: max(0.5rem, env(safe-area-inset-top))">
+    <button
+      type="button"
+      class="flex min-w-0 flex-1 items-center gap-3 text-left"
+      aria-label="Back to top"
+      onclick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+    >
+      <img src={avatar} alt="" width="36" height="40" class="h-10 w-9 shrink-0 rounded-sm object-cover object-top" draggable="false" />
+      <span class="min-w-0 leading-tight">
+        <span class="block truncate font-bold text-orange">nate w. brooks</span>
+        <span class="block truncate text-xs font-bold"><span class="text-pink">software engineer</span> <span class="text-purple">@ gopanda</span></span>
+      </span>
+    </button>
+    <div class="flex shrink-0 gap-3 text-[18px]">
+      {#each socialLinks as { icon: Icon, href, label, colorClass }}
+        <a {href} target="_blank" rel="noopener noreferrer" aria-label={label} class={colorClass} data-umami-event="social-click" data-umami-event-platform={label}><Icon /></a>
+      {/each}
+    </div>
+  </div>
+</div>
+{/if}
+
 <MobileDock tabs={navTabs} />
+
+<style>
+  .pinned-bar {
+    transform: translateY(-110%);
+    transition: transform 0.3s var(--ease-out-quint);
+  }
+  .pinned-bar.pinned-shown {
+    transform: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pinned-bar { transition: none; }
+  }
+</style>

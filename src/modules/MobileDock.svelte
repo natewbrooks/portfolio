@@ -1,8 +1,6 @@
 <script lang="ts">
 	import type { Component } from 'svelte';
-	import IconPalette from '~icons/mdi/palette-outline';
-	import { palettes, applyPalette } from '$lib/themes';
-	import { ui } from '$lib/ui.svelte';
+	import ThemeToggle from './ThemeToggle.svelte';
 
 	type Tab = {
 		icon: Component;
@@ -19,9 +17,6 @@
 	// Tuck the dock away while reading downward; bring it back on any upward scroll.
 	let hidden = $state(false);
 	let lastY = 0;
-	let toast = $state('');
-	let toastTimer: ReturnType<typeof setTimeout>;
-
 	function onScroll() {
 		const y = window.scrollY;
 		const nearBottom = window.innerHeight + y >= document.documentElement.scrollHeight - 40;
@@ -30,17 +25,6 @@
 		lastY = y;
 	}
 
-	function cyclePalette() {
-		const index = palettes.findIndex((p) => p.id === ui.palette);
-		const next = palettes[(index + 1) % palettes.length];
-		const root = document.documentElement;
-		root.classList.add('palette-swap');
-		ui.palette = applyPalette(next.id);
-		setTimeout(() => root.classList.remove('palette-swap'), 400);
-		toast = next.name;
-		clearTimeout(toastTimer);
-		toastTimer = setTimeout(() => (toast = ''), 1200);
-	}
 </script>
 
 <svelte:window onscroll={onScroll} />
@@ -73,22 +57,7 @@
 			</button>
 		{/each}
 		<span class="my-2 w-px bg-white/10" aria-hidden="true"></span>
-		<button
-			type="button"
-			onclick={cyclePalette}
-			aria-label={`Change color palette (current: ${ui.palette})`}
-			data-umami-event="palette-cycle"
-			class="flex min-w-14 flex-col items-center gap-0.5 rounded-xl px-2 py-1.5 text-xs text-green opacity-70"
-		>
-			<IconPalette class="h-5 w-5" />
-			<span>colors</span>
-		</button>
-		{#if toast}
-			<span
-				class="toast absolute -top-9 right-0 rounded-md border border-white/10 bg-dark px-2 py-1 text-xs text-white"
-				role="status">{toast}</span
-			>
-		{/if}
+		<ThemeToggle variant="dock" />
 	</div>
 </nav>
 
@@ -99,14 +68,5 @@
 	}
 	.dock-hidden {
 		transform: translateY(130%);
-	}
-	.toast {
-		animation: toast-in 0.2s ease-out;
-	}
-	@keyframes toast-in {
-		from {
-			opacity: 0;
-			transform: translateY(4px);
-		}
 	}
 </style>

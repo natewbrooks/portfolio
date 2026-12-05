@@ -2,7 +2,7 @@ import { DEFAULT_PALETTE } from './themes';
 
 // Every design idea is a switchable variant so options can be compared in the
 // real app: append ?lab to the URL for the switcher panel, or set any key
-// directly, e.g. /?bio=fade&crt=off&palette=ember
+// directly, e.g. /?bio=fade&crt=off&palette=paper
 export const variantOptions = {
 	bio: { fade: 'fade out', blur: 'fade + blur', full: 'full text' },
 	crt: { on: 'CRT on', off: 'CRT off' },

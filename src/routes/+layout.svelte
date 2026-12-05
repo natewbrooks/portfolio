@@ -256,12 +256,6 @@
 	<!-- Fetch the font with the page rather than after the CSS is parsed. -->
 	<link rel="preload" as="font" type="font/woff2" href={droidLatin} crossorigin="anonymous" />
 	{@html `<style>${paletteCss()}</style>`}
-	<link
-		rel="preload"
-		as="image"
-		href="/images/optimized/nate-avatar.webp"
-		type="image/webp"
-	/>
 </svelte:head>
 
 <svelte:window bind:innerWidth={windowWidth} bind:scrollY={scrollY} />

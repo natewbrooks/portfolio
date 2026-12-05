@@ -21,7 +21,7 @@ export type Palette = {
 export const palettes: Palette[] = [
 	{
 		id: 'midnight',
-		name: 'midnight',
+		name: 'dark',
 		scheme: 'dark',
 		colors: {
 			darkest: '#1f1f1f',
@@ -37,37 +37,22 @@ export const palettes: Palette[] = [
 		}
 	},
 	{
-		id: 'ember',
-		name: 'ember',
-		scheme: 'dark',
-		colors: {
-			darkest: '#1c1915',
-			dark: '#29241e',
-			black: '#29241e',
-			light: '#3a3229',
-			white: '#ecdfc6',
-			orange: '#f6a945',
-			pink: '#ef7a6a',
-			purple: '#d39bc0',
-			green: '#b5c46a',
-			blue: '#85b8aa'
-		}
-	},
-	{
 		id: 'paper',
-		name: 'paper',
+		name: 'light',
 		scheme: 'light',
+		// Cream rather than white, to cut glare. Every text level (including
+		// the dimmed /60 ones) and accent keeps at least 4.5:1 contrast.
 		colors: {
-			darkest: '#f5f1e8',
-			dark: '#e8e2d4',
-			black: '#e8e2d4',
-			light: '#dcd4c2',
-			white: '#26231f',
-			orange: '#c25a0a',
-			pink: '#c0216a',
-			purple: '#7340d6',
-			green: '#0d806a',
-			blue: '#1e66c9'
+			darkest: '#efe7d6',
+			dark: '#e7ddc8',
+			black: '#e7ddc8',
+			light: '#dcd1ba',
+			white: '#120f0b',
+			orange: '#984a0c',
+			pink: '#a3275c',
+			purple: '#6442aa',
+			green: '#256b51',
+			blue: '#285c9b'
 		}
 	}
 ];

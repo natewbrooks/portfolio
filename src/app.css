@@ -171,7 +171,7 @@ html.crt-hole .crt-fx {
 
 /* Smooth palette swaps without animating every transition on the page. */
 html.palette-swap,
-html.palette-swap * {
+html.palette-swap *:not(.theme-icon, .theme-icon *) {
   transition:
     background-color 0.35s ease,
     border-color 0.35s ease,
