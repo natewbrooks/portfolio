@@ -270,3 +270,13 @@ section[id] { scroll-margin-top: 4.75rem; }
 html[data-palette="paper"] .text-white\/60 { color: color-mix(in oklab, var(--color-white) 78%, transparent); }
 html[data-palette="paper"] .text-white\/65 { color: color-mix(in oklab, var(--color-white) 80%, transparent); }
 html[data-palette="paper"] .text-white\/70 { color: color-mix(in oklab, var(--color-white) 84%, transparent); }
+
+/* Rail edge fades: wide and eased, so the cut-off card dissolves into the page
+   background rather than meeting a band. */
+.edge-fade-l, .edge-fade-r {
+  --edge: var(--color-darkest);
+  --edge-stops: var(--edge) 0%, color-mix(in srgb, var(--edge) 82%, transparent) 22%,
+    color-mix(in srgb, var(--edge) 50%, transparent) 50%, color-mix(in srgb, var(--edge) 18%, transparent) 78%, transparent 100%;
+}
+.edge-fade-l { background: linear-gradient(to right, var(--edge-stops)); }
+.edge-fade-r { background: linear-gradient(to left, var(--edge-stops)); }
