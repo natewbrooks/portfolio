@@ -35,7 +35,7 @@
 	class:dock-hidden={hidden}
 >
 	<div
-		class="relative flex items-stretch gap-1 rounded-2xl border border-white/10 bg-dark/85 p-1.5 shadow-[0_8px_30px_rgba(0,0,0,0.35)] backdrop-blur-md"
+		class="relative flex items-stretch gap-1 rounded-2xl border border-white/10 bg-dark p-1.5 shadow-[0_8px_30px_rgba(0,0,0,0.35)]"
 	>
 		{#each tabs as { activeIcon: ActiveIcon, name, colorClass, getIsActive, onClick, getAriaLabel }}
 			{@const active = getIsActive()}

@@ -189,7 +189,7 @@
   aria-hidden={!pinned}
   inert={!pinned}
 >
-  <div class="flex items-center gap-3 border-b border-white/10 bg-darkest/90 px-4 pb-2 backdrop-blur-md" style="padding-top: max(0.5rem, env(safe-area-inset-top))">
+  <div class="flex items-center gap-3 border-b border-white/10 bg-darkest px-4 pb-2" style="padding-top: max(0.5rem, env(safe-area-inset-top))">
     <button
       type="button"
       class="flex min-w-0 flex-1 items-center gap-3 text-left"
