@@ -2,6 +2,7 @@
 	import { onMount } from 'svelte';
 	import { fly } from 'svelte/transition';
 	import { quintOut } from 'svelte/easing';
+	import { pushState } from '$app/navigation';
 	import { imgLoaded } from '$lib/imgLoaded';
 	import type { Project } from '$lib/types/project';
 	import TechIcon from './TechIcon.svelte';
@@ -32,7 +33,8 @@
 	const reduce = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 	const slide = (node: Element, { from }: { from: number }) =>
 		fly(node, { x: reduce ? 0 : from * 80, duration: reduce ? 0 : 380, easing: quintOut, opacity: 0 });
-	const close = () => (index = -1);
+	// Open pushes a history entry so Android's back swipe closes the preview in place.
+	const close = () => history.back();
 
 	let touchX = 0;
 	onMount(() => {
@@ -41,9 +43,13 @@
 			if (e.key === 'ArrowLeft') go(-1);
 			if (e.key === 'ArrowRight') go(1);
 		};
+		const pop = () => (index = -1);
+		pushState('', {});
+		window.addEventListener('popstate', pop);
 		window.addEventListener('keydown', key);
 		document.body.style.overflow = 'hidden';
 		return () => {
+			window.removeEventListener('popstate', pop);
 			window.removeEventListener('keydown', key);
 			document.body.style.overflow = '';
 		};

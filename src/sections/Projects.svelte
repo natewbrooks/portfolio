@@ -6,7 +6,6 @@
 	import { ui } from '$lib/ui.svelte';
 	import SectionHeader from '../modules/SectionHeader.svelte';
 	import HScroller from '../modules/HScroller.svelte';
-	import IconOpen from '~icons/mdi/arrow-top-right';
 	import IconExpand from '~icons/mdi/arrow-expand';
 	import IconTune from '~icons/mdi/tune-variant';
 	import { TECH } from '$lib/types/project';
@@ -67,19 +66,15 @@
 </script>
 
 {#snippet card(p: (typeof projects)[number], i: number)}
-	<!-- The whole card opens the preview (the image button is its keyboard
-	     route); links inside it still go where they point. -->
+	<!-- The whole card opens the preview (the image button is its keyboard route). -->
 	<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_noninteractive_element_interactions -->
 	<article
 		class="group flex h-full cursor-pointer flex-col overflow-hidden rounded-md border border-white/10 bg-dark/40 transition-colors hover:border-white/25"
-		onclick={(e) => {
-			if (!(e.target as HTMLElement).closest('a, button')) open = i;
-		}}
+		onclick={() => (open = i)}
 	>
 		<button
 			type="button"
 			class="img-skeleton relative block aspect-video w-full overflow-hidden bg-light"
-			onclick={() => (open = i)}
 			aria-label={`Preview ${p.name}`}
 			data-umami-event="project-preview-open"
 			data-umami-event-project={p.name}
@@ -113,19 +108,7 @@
 					{/each}
 				</span>
 			</div>
-			{#if p.link}
-				<a
-					href={p.link}
-					target="_blank"
-					rel="noopener noreferrer"
-					class="flex items-start gap-1 leading-snug font-bold text-white underline-offset-4 hover:underline"
-					data-umami-event="project-link-click"
-					data-umami-event-project={p.name}
-					>{p.name}<IconOpen class="mt-0.5 h-3.5 w-3.5 shrink-0 text-white/60" /></a
-				>
-			{:else}
-				<span class="leading-snug font-bold text-white">{p.name}</span>
-			{/if}
+			<span class="leading-snug font-bold text-white">{p.name}</span>
 			<p class="line-clamp-3 text-xs leading-relaxed text-white/65">{p.description}</p>
 		</div>
 	</article>
