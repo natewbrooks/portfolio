@@ -67,11 +67,16 @@
 			transform 0.28s ease,
 			opacity 0.28s ease;
 	}
-	/* The icon shows the mode a press switches to: the sun in dark mode, the
-	   moon in light mode. */
-	.moon {
+	/* The dock shows the current mode (moon in dark, sun in light); the desktop
+	   icon shows the mode a press switches to (sun in dark, moon in light). */
+	.sun,
+	.theme-icon-btn .moon {
 		transform: rotate(-45deg) scale(0.7);
 		opacity: 0;
+	}
+	.theme-icon-btn .sun {
+		transform: none;
+		opacity: 1;
 	}
 	.label-light {
 		display: none;
@@ -83,11 +88,13 @@
 	:global(html[data-palette='paper']) .theme-icon-btn {
 		color: var(--color-purple);
 	}
-	:global(html[data-palette='paper']) .sun {
+	:global(html[data-palette='paper']) .moon,
+	:global(html[data-palette='paper']) .theme-icon-btn .sun {
 		transform: rotate(45deg) scale(0.7);
 		opacity: 0;
 	}
-	:global(html[data-palette='paper']) .moon {
+	:global(html[data-palette='paper']) .sun,
+	:global(html[data-palette='paper']) .theme-icon-btn .moon {
 		transform: none;
 		opacity: 1;
 	}
