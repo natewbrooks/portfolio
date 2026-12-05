@@ -47,11 +47,11 @@
 
 @theme {
     /* Colors */
-    --color-black: #302f37;
-    --color-light: #393841;
+    --color-black: #2a2c2d;
+    --color-light: #31353a;
     --color-white: #E6E6E6;
-    --color-dark: #302f37;
-    --color-darkest: #25242b;
+    --color-dark: #2a2c2d;
+    --color-darkest: #1f1f1f;
     --color-blue: #45A9F9;
     --color-green: #19f9d8;
     --color-orange: #FFB86C;
