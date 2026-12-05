@@ -3,11 +3,14 @@
 	import { ui } from '$lib/ui.svelte';
 	import IconChevron from '~icons/mdi/chevron-down';
 
-	// Collapsed: a few solid lines, then the next lines stay visible but fade
-	// (and, in blur mode, soften) out. Expanding animates height and lifts the fade.
+	// Collapsed: the first paragraph in full, then the start of the rest, which
+	// fades (and, in blur mode, softens) out. Expanding animates height and lifts the fade.
 	const collapsible = $derived(ui.v.bio !== 'full');
 	let open = $state(false);
+	let section: HTMLElement;
 	let box: HTMLDivElement;
+	// Lines of the rest shown while collapsed (also in the CSS below).
+	const REST_LINES = 3;
 	let height = $state<string | undefined>(undefined);
 
 	async function toggle() {
@@ -17,12 +20,12 @@
 		await tick();
 		const target = open ? box.scrollHeight : collapsedPx();
 		requestAnimationFrame(() => (height = `${target}px`));
-		if (!open && box.getBoundingClientRect().top < 0)
-			box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+		if (!open && section.getBoundingClientRect().top < 0)
+			section.scrollIntoView({ behavior: 'smooth', block: 'start' });
 	}
 
 	function collapsedPx() {
-		return parseFloat(getComputedStyle(box).lineHeight) * 7.5;
+		return parseFloat(getComputedStyle(box).lineHeight) * REST_LINES;
 	}
 
 	function settled(e: TransitionEvent) {
@@ -30,20 +33,25 @@
 	}
 </script>
 
-{#snippet bio()}
+{#snippet intro()}
 	<p>
 		I'm a software engineer with a background in full-stack development, cybersecurity, cloud infrastructure, and
 		systems architecture. At <a href="#work" class="text-green link-dots">GoPanda</a>, I
 		implement features for a production e-commerce and auction platform, review pull requests, and
 		perform QA. My work includes real-time bidding, payment integrations, administrative tools, and
 		customer-facing features.
-		<br /><br />
+	</p>
+{/snippet}
+
+{#snippet rest()}
+	<p>
 		I earned my <a href="#school" class="text-blue link-dots">Computer Science degree</a> at
 		<a href="#school" class="text-blue link-dots">Towson University</a> with a 3.8 GPA, and
 		gained experience in network automation, cloud infrastructure, and enterprise cybersecurity at
 		<a href="#work" class="text-green link-dots">Fortinet Federal</a> and
 		<a href="#work" class="text-green link-dots">Kite Technology Group</a>.
-		<br /><br />
+	</p>
+	<p class="mt-[1.5em]">
 		I started programming at age 10, building Minecraft plugins. That curiosity grew into recreating
 		games, developing websites, and exploring new technology through
 		<a href="#projects" class="text-pink link-dots">independent projects</a>. I’m currently
@@ -53,23 +61,25 @@
 	</p>
 {/snippet}
 
-<section id="about">
-	<div
-		bind:this={box}
-		id="bio-text"
-		class="bio"
-		class:collapsible
-		class:open
-		class:soft-mode={ui.v.bio === 'blur'}
-		style:max-height={collapsible ? height : undefined}
-		ontransitionend={settled}
-	>
-		<div class="sharp">{@render bio()}</div>
-		{#if collapsible && ui.v.bio === 'blur'}
-			<!-- A blurred copy masked to the lower lines gives a progressive blur
-			     with plain filter + mask, which every engine renders consistently. -->
-			<div class="soft" aria-hidden="true" inert>{@render bio()}</div>
-		{/if}
+<section id="about" bind:this={section}>
+	<div id="bio-text">
+		{@render intro()}
+		<div
+			bind:this={box}
+			class="bio mt-[1.5em]"
+			class:collapsible
+			class:open
+			class:soft-mode={ui.v.bio === 'blur'}
+			style:max-height={collapsible ? height : undefined}
+			ontransitionend={settled}
+		>
+			<div class="sharp">{@render rest()}</div>
+			{#if collapsible && ui.v.bio === 'blur'}
+				<!-- A blurred copy masked to the lower lines gives a progressive blur
+				     with plain filter + mask, which every engine renders consistently. -->
+				<div class="soft" aria-hidden="true" inert>{@render rest()}</div>
+			{/if}
+		</div>
 	</div>
 
 	{#if collapsible}
@@ -93,10 +103,10 @@
 	}
 	/* Without JavaScript the full bio shows; the collapsed state needs html.js. */
 	:global(.js) .bio.collapsible {
-		max-height: 11.25em; /* 7.5 lines at line-height 1.5 */
+		max-height: 4.5em; /* REST_LINES (3) lines at line-height 1.5 */
 		overflow: hidden;
-		-webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent 100%);
-		mask-image: linear-gradient(to bottom, #000 70%, transparent 100%);
+		-webkit-mask-image: linear-gradient(to bottom, #000 25%, transparent 100%);
+		mask-image: linear-gradient(to bottom, #000 25%, transparent 100%);
 		-webkit-mask-repeat: no-repeat;
 		mask-repeat: no-repeat;
 		-webkit-mask-size: 100% 100%;
@@ -117,13 +127,13 @@
 		pointer-events: none;
 		user-select: none;
 		filter: blur(0.6px);
-		-webkit-mask-image: linear-gradient(to bottom, transparent 74%, #000 96%);
-		mask-image: linear-gradient(to bottom, transparent 74%, #000 96%);
+		-webkit-mask-image: linear-gradient(to bottom, transparent 30%, #000 92%);
+		mask-image: linear-gradient(to bottom, transparent 30%, #000 92%);
 		transition: opacity 0.5s ease;
 	}
 	:global(.js) .bio.soft-mode:not(.open) .sharp {
-		-webkit-mask-image: linear-gradient(to bottom, #000 74%, transparent 96%);
-		mask-image: linear-gradient(to bottom, #000 74%, transparent 96%);
+		-webkit-mask-image: linear-gradient(to bottom, #000 30%, transparent 92%);
+		mask-image: linear-gradient(to bottom, #000 30%, transparent 92%);
 	}
 	.bio.open .soft {
 		opacity: 0;
