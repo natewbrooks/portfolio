@@ -1,9 +1,9 @@
 <script lang="ts">
   import { setContext } from "svelte";
-  import Projects from '../../sections/Projects.svelte';
-  import Work from '../../sections/Work.svelte';
-  import Certifications from '../../sections/Certifications.svelte';
   import About from '../../sections/About.svelte';
+  import Work from '../../sections/Work.svelte';
+  import Projects from '../../sections/Projects.svelte';
+  import Certifications from '../../sections/Certifications.svelte';
   import Education from '../../sections/Education.svelte';
 
   type SpotifyData = {
@@ -26,11 +26,13 @@
 
 <br/>
 <div class="px-4 lg:px-0">
-    <div class="flex flex-col gap-7 py-2 md:px-0">
-        <About/>
+    <div class="flex flex-col gap-10 py-2 md:px-0">
+        <About />
         <Work />
         <Projects />
-        <Education/>
-        <Certifications />
+        <div class="grid grid-cols-1 gap-10 md:grid-cols-2 md:gap-8">
+            <Education />
+            <Certifications />
+        </div>
     </div>
 </div>

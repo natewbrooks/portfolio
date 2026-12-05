@@ -13,7 +13,9 @@
 		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
 		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
 		"format": "prettier --write .",
-		"lint": "prettier --check . && eslint ."
+		"lint": "prettier --check . && eslint .",
+		"test": "node tests/quality.mjs",
+		"test:lighthouse": "node tests/lighthouse.mjs"
 	},
 	"devDependencies": {
 		"@eslint/compat": "^1.2.5",
@@ -30,6 +32,7 @@
 		"eslint-plugin-svelte": "^3.0.0",
 		"fast-glob": "^3.3.3",
 		"globals": "^16.0.0",
+		"playwright": "^1.65.2",
 		"prettier": "^3.4.2",
 		"prettier-plugin-svelte": "^3.3.3",
 		"prettier-plugin-tailwindcss": "^0.6.11",
@@ -47,7 +50,6 @@
 		"@sveltejs/adapter-node": "^5.5.2",
 		"clsx": "^2.1.1",
 		"nodemailer": "^7.0.12",
-		"swiper": "^11.2.10",
 		"tailwind-merge": "^3.4.0",
 		"tailwindcss-animate": "^1.0.7",
 		"tw-animate-css": "^1.3.8"

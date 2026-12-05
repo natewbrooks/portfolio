@@ -1,14 +1,19 @@
 <script lang="ts">
+  // Inlined (a few KB) so the photo paints with the first HTML: no request to wait on.
+  import avatar from "$lib/assets/nate-avatar.webp?inline";
+  import { onMount } from "svelte";
   import { getContext } from "svelte";
   import IconGithub from "~icons/mdi/github";
   import IconMail from "~icons/mdi/email-outline";
   import IconMailFilled from "~icons/mdi/email";
   import IconCV from "~icons/tabler/file-cv";
   import IconCVFilled from "~icons/tabler/file-cv-filled";
-  import IconLinkedin from "~icons/mdi/linkedin";
+  import IconLinkedin from "../modules/IconLinkedinCircle.svelte";
   import IconHome from "~icons/mdi/home-outline";
   import IconHomeFilled from "~icons/mdi/home";
   import StatusMarquee from "../modules/StatusMarquee.svelte";
+  import ThemeToggle from "../modules/ThemeToggle.svelte";
+  import MobileDock from "../modules/MobileDock.svelte";
 
   const getIsOnCvPage = getContext<() => boolean>("isOnCvPage");
   const getIsOnHomePage = getContext<() => boolean>("isOnHomePage");
@@ -78,6 +83,22 @@
     },
   ];
   
+  // Mobile: once the full header has scrolled away, a compact copy pins to the
+  // top. It overlays the page (fixed), so showing it never moves the content.
+  let headerEl: HTMLElement;
+  let pinned = $state(false);
+  // Rendered after start-up only: it is never visible on first paint, and this
+  // keeps the inlined photo out of the HTML a second time.
+  let mounted = $state(false);
+  onMount(() => {
+    mounted = true;
+    const io = new IntersectionObserver(([entry]) => (pinned = !entry.isIntersecting), {
+      rootMargin: "-56px 0px 0px 0px"
+    });
+    io.observe(headerEl);
+    return () => io.disconnect();
+  });
+
   function handleProfileClick() {
     if (isOnCvPage || isOnMailPage) {
       navigateToHome?.();
@@ -87,16 +108,16 @@
   }
 </script>
 
-<header class="crt w-full pt-4 md:pt-12 space-y-2 border-b-1 border-dark pb-2 bg-darkest z-30">
+<header bind:this={headerEl} class="w-full pt-4 md:pt-12 space-y-2 border-b-1 border-dark pb-2 bg-darkest z-30">
   <div class="flex items-start w-full space-x-2 px-4 lg:px-0 flex-row justify-between">
     <div class="flex min-w-0 flex-col self-stretch md:self-auto text-start">
       <div>
-      <span class="font-bold text-[20px] text-orange">nate w. brooks</span>
+      <span class="font-bold whitespace-nowrap text-[18px] min-[375px]:text-[21px] md:text-[20px] text-orange">nate w. brooks</span>
       <h1 class="text-pink font-bold">software engineer</h1>
       <h1 class="text-purple font-bold">@ <a href="http://www.gopanda.dev" target="_blank" rel="noopener noreferrer">gopanda</a></h1>
       </div>
       
-      <div class="group flex text-[18px] gap-2 pt-1">
+      <div class="group mt-auto flex gap-4 pt-2 text-[28px] min-[375px]:gap-4 min-[375px]:text-[31px] md:mt-0 md:gap-2 md:pt-1 md:text-[18px]">
         {#each socialLinks as { icon: Icon, href, label, colorClass }}
           <a 
             {href} 
@@ -111,7 +132,7 @@
           </a>
         {/each}
       </div>
-      <nav aria-label="Main navigation" class="mt-auto flex flex-wrap items-center gap-x-4 gap-y-1 pt-3 md:mt-3 md:pt-0">
+      <nav aria-label="Main navigation" class="mt-3 hidden flex-wrap items-center gap-x-4 gap-y-1 md:flex">
         {#each navTabs as { icon: Icon, activeIcon: ActiveIcon, name, colorClass, getIsActive, onClick, getAriaLabel }}
           <button
             onclick={onClick}
@@ -122,40 +143,87 @@
             class={`flex items-center gap-1 md:py-1 text-sm transition-colors ${colorClass}`}
           >
             {#if getIsActive()}
-              <ActiveIcon class={name === "resume" ? "h-6 w-6 md:h-4 md:w-4" : "h-[26px] w-[26px] md:h-4 md:w-4"} />
+              <ActiveIcon class="h-4 w-4" />
             {:else}
-              <Icon class={name === "resume" ? "h-6 w-6 md:h-4 md:w-4" : "h-[26px] w-[26px] md:h-4 md:w-4"} />
+              <Icon class="h-4 w-4" />
             {/if}
-            <span class:underline={getIsActive()} class="hidden underline-offset-4 md:inline">{name}</span>
+            <span class:underline={getIsActive()} class="underline-offset-4">{name}</span>
           </button>
         {/each}
       </nav>
     </div>
 
-    <div class="group flex shrink-0 justify-end">
-
-
+    <!-- The portrait stands on the line above the activity strip (the negative
+         bottom margin cancels the gap). On phones it also ignores the header's
+         padding: flush with the top-right corner of the screen. -->
+    <div class="group relative -mt-4 -mr-4 -mb-6 md:mt-0 md:mr-0 md:-mb-4 flex shrink-0 self-end items-start justify-end">
+      <!-- Desktop: the theme switch sits level with the photo's top, just outside
+           the page column on its right; where the margin is too narrow for that
+           (under lg), it sits on the photo's left instead. -->
+      <div class="absolute top-0 right-full mr-1 hidden md:block lg:right-auto lg:left-full lg:mr-0 lg:ml-2"><ThemeToggle variant="icon" /></div>
       <button
         onclick={handleProfileClick}
         data-umami-event="profile-pic-click"
-        class="relative h-full z-10 cursor-pointer"
+        class="relative z-10 cursor-pointer"
       >
         <img
-          src="images/optimized/nate-avatar.webp"
-          class="block w-[125px] h-[140px] object-cover object-top select-none"
+          src={avatar}
+          class="avatar block w-[133px] h-[166px] min-[375px]:w-[163px] min-[375px]:h-[204px] md:w-[125px] md:h-[156px] select-none"
           draggable="false"
           alt="profile pic"
-          width="125"
-          height="140"
+          width="163"
+          height="204"
           loading="eager"
-          decoding="async"
-          fetchpriority="high"
         />
       </button>
     </div>
   </div>
 
-  <div class="pt-2">
+  <div class="pt-4 md:pt-2">
     <StatusMarquee />
   </div>
 </header>
+
+{#if mounted}
+<div
+  class="pinned-bar fixed inset-x-0 top-0 z-40 md:hidden"
+  class:pinned-shown={pinned}
+  aria-hidden={!pinned}
+  inert={!pinned}
+>
+  <div class="flex items-center gap-3 border-b border-white/10 bg-darkest px-4 pb-2" style="padding-top: max(0.5rem, env(safe-area-inset-top))">
+    <button
+      type="button"
+      class="flex min-w-0 flex-1 items-center gap-3 text-left"
+      aria-label="Back to top"
+      onclick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+    >
+      <img src={avatar} alt="" width="40" height="40" class="avatar h-10 w-10 shrink-0 object-cover object-top" draggable="false" />
+      <span class="min-w-0 leading-tight">
+        <span class="block truncate font-bold text-orange">nate w. brooks</span>
+        <span class="block truncate text-xs font-bold text-pink">software engineer</span>
+      </span>
+    </button>
+    <div class="flex shrink-0 gap-3.5 text-[23px]">
+      {#each socialLinks as { icon: Icon, href, label, colorClass }}
+        <a {href} target="_blank" rel="noopener noreferrer" aria-label={label} class={colorClass} data-umami-event="social-click" data-umami-event-platform={label}><Icon /></a>
+      {/each}
+    </div>
+  </div>
+</div>
+{/if}
+
+<MobileDock tabs={navTabs} />
+
+<style>
+  .pinned-bar {
+    transform: translateY(-110%);
+    transition: transform 0.3s var(--ease-out-quint);
+  }
+  .pinned-bar.pinned-shown {
+    transform: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pinned-bar { transition: none; }
+  }
+</style>

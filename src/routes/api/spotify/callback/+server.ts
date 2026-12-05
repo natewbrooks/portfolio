@@ -1,6 +1,6 @@
 import { env } from "$env/dynamic/private";
 
-export async function GET({ url }) {
+export async function GET({ url }: { url: URL }) {
   const code = url.searchParams.get("code");
   if (!code) return new Response("Missing code", { status: 400 });
 
@@ -14,7 +14,7 @@ export async function GET({ url }) {
     body: new URLSearchParams({
       grant_type: "authorization_code",
       code,
-      redirect_uri: env.SPOTIFY_REDIRECT_URI
+      redirect_uri: env.SPOTIFY_REDIRECT_URI ?? ""
     })
   });
 

@@ -10,6 +10,7 @@
   import IconFire from "~icons/mdi/fire";
   import IconBrain from "~icons/mdi/brain";
   import IconGame from "~icons/solar/gamepad-bold";
+  import IconSmash from "./IconSmash.svelte";
 
   type SpotifySummary = {
     listening?: {
@@ -26,8 +27,6 @@
     commitsThisMonth?: number;
     currentStreak?: number;
   };
-
-  const activityReady = getContext<() => boolean>("activity-ready");
 
   const spotify = getContext<SpotifySummary>("spotify-data");
   const github = getContext<GitHubSummary>("github-data");
@@ -46,7 +45,8 @@
         icon: IconGame,
         colorClass: "text-purple",
         label: "favorite game:",
-        status: "super smash bros. melee"
+        status: "super smash bros. melee",
+        trailing: IconSmash
       }
     );
 
@@ -108,15 +108,15 @@
 </script>
 
 <div class="status-strip overflow-hidden w-full relative border-t-1 border-dark pt-2">
-  {#if activityReady?.() ?? true}
   <Marquee class="[--duration:40s] [--gap:2rem]">
-    {#each statusItems as { icon, colorClass, label, status, subLabel }}
+    {#each statusItems as { icon, colorClass, label, status, subLabel, trailing: Trailing }}
       {@const Icon = icon}
       <div class="flex space-x-2 items-center whitespace-nowrap">
         <Icon class={colorClass}/>
         <p class={colorClass}>
           <span class="">{label.toLowerCase()}</span>
           <span class="text-white">{status.toLowerCase()}</span>
+          {#if Trailing}<Trailing class="ml-0.5 inline" />{/if}
           {#if subLabel}
             <span class={colorClass}>{subLabel.toLowerCase()}</span>
           {/if}
@@ -124,13 +124,6 @@
       </div>
     {/each}
   </Marquee>
-  {:else}
-    <div class="flex h-[1lh] w-full items-center gap-8" role="status" aria-label="Loading activity">
-      <span class="h-2 min-w-0 flex-1 rounded bg-white/15"></span>
-      <span class="h-2 min-w-0 flex-[1.4] rounded bg-white/10"></span>
-      <span class="h-2 min-w-0 flex-1 rounded bg-white/15"></span>
-    </div>
-  {/if}
   <div class="pointer-events-none absolute inset-y-0 left-0 w-1/4 bg-gradient-to-r from-darkest"></div>
   <div class="pointer-events-none absolute inset-y-0 right-0 w-1/4 bg-gradient-to-l from-darkest"></div>
 </div>
