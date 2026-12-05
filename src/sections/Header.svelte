@@ -112,7 +112,7 @@
   <div class="flex items-start w-full space-x-2 px-4 lg:px-0 flex-row justify-between">
     <div class="flex min-w-0 flex-col self-stretch md:self-auto text-start">
       <div>
-      <span class="font-bold whitespace-nowrap text-[18px] min-[375px]:text-[21px] md:text-[20px] text-orange">nate w. brooks</span>
+      <span class="font-bold whitespace-nowrap text-[18px] min-[375px]:text-[20px] min-[390px]:text-[21px] md:text-[20px] text-orange">nate w. brooks</span>
       <h1 class="text-pink font-bold">software engineer</h1>
       <h1 class="text-purple font-bold">@ <a href="http://www.gopanda.dev" target="_blank" rel="noopener noreferrer">gopanda</a></h1>
       </div>
@@ -166,10 +166,10 @@
       >
         <img
           src={avatar}
-          class="avatar block w-[120px] h-[150px] min-[375px]:w-[150px] min-[375px]:h-[188px] md:w-[125px] md:h-[156px] select-none"
+          class="avatar avatar-main block w-[124px] h-[150px] min-[375px]:w-[160px] min-[375px]:h-[188px] md:w-[150px] md:h-[156px] object-contain object-bottom select-none"
           draggable="false"
           alt="profile pic"
-          width="150"
+          width="160"
           height="188"
           loading="eager"
         />
@@ -199,7 +199,7 @@
       <img src={avatar} alt="" width="40" height="40" class="avatar h-10 w-10 shrink-0 object-cover object-top" draggable="false" />
       <span class="min-w-0 leading-tight">
         <span class="block truncate font-bold text-orange">nate w. brooks</span>
-        <span class="block truncate text-xs font-bold"><span class="text-pink">software engineer</span> <span class="text-purple">@ gopanda</span></span>
+        <span class="block truncate text-xs font-bold text-pink">software engineer</span>
       </span>
     </button>
     <div class="flex shrink-0 gap-3.5 text-[23px]">

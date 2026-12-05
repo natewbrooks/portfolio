@@ -107,7 +107,7 @@
 
 </script>
 
-<div class="status-strip overflow-hidden w-full relative border-t-1 border-dark pt-2">
+<div class="status-strip overflow-hidden w-full relative pt-2">
   <Marquee class="[--duration:40s] [--gap:2rem]">
     {#each statusItems as { icon, colorClass, label, status, subLabel, trailing: Trailing }}
       {@const Icon = icon}

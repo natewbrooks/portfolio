@@ -268,3 +268,10 @@ html:not([data-palette="paper"]) img.avatar {
    pinned mobile header, plus a little air. */
 section[id] { scroll-margin-top: 4.75rem; }
 @media (min-width: 768px) { section[id] { scroll-margin-top: 1.5rem; } }
+/* The header photo's frame is wider than the portrait (object-contain): in
+   dark mode the backdrop fills it; in light mode the shoulders, which end at
+   the photo's edges, fade out instead of stopping on a hard line. */
+html[data-palette="paper"] img.avatar-main {
+  -webkit-mask-image: linear-gradient(to right, transparent 7%, #000 20%, #000 80%, transparent 93%);
+  mask-image: linear-gradient(to right, transparent 7%, #000 20%, #000 80%, transparent 93%);
+}
