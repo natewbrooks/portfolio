@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { getContext } from "svelte";
+  import { getContext, onMount } from "svelte";
   import IconDownload from "~icons/mdi/download";
   import IconOpenNew from "~icons/mdi/open-in-new";
   import IconHome from "~icons/mdi/home";
@@ -7,6 +7,41 @@
   const pdfUrl = "Nathaniel Brooks Resume.pdf";
   
   const navigateToHome = getContext<() => void>("navigateToHome");
+
+  // Keep the CRT effect on the page but cut it out over the PDF itself:
+  // publish the embed's viewport rect for the overlay's clip-path hole.
+  let pdf: HTMLElement;
+  onMount(() => {
+    const root = document.documentElement;
+    let frame = 0;
+    const track = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const r = pdf.getBoundingClientRect();
+        root.style.setProperty("--hx1", `${r.left}px`);
+        root.style.setProperty("--hy1", `${r.top}px`);
+        root.style.setProperty("--hx2", `${r.right}px`);
+        root.style.setProperty("--hy2", `${r.bottom}px`);
+      });
+    };
+    track();
+    root.classList.add("crt-hole");
+    const ro = new ResizeObserver(track);
+    ro.observe(pdf);
+    addEventListener("scroll", track, { passive: true });
+    addEventListener("resize", track);
+    // The view slides in on navigation, so follow it for the first moments.
+    const settle = setInterval(track, 50);
+    setTimeout(() => clearInterval(settle), 1200);
+    return () => {
+      root.classList.remove("crt-hole");
+      ro.disconnect();
+      removeEventListener("scroll", track);
+      removeEventListener("resize", track);
+      clearInterval(settle);
+      cancelAnimationFrame(frame);
+    };
+  });
 </script>
 
 <div class="relative py-4 px-4 h-full flex flex-col space-y-2 min-h-screen">
@@ -43,5 +78,5 @@
             </button>
         </div>
     </div>
-    <embed src={pdfUrl} class="w-full flex-1 rounded-sm" style="min-height: 80vh;">
+    <embed bind:this={pdf} src={pdfUrl} class="w-full flex-1 rounded-sm" style="min-height: 80vh;">
 </div>

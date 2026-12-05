@@ -138,6 +138,11 @@ html.crt body {
   text-shadow: 0 0 3px color-mix(in srgb, currentColor 28%, transparent);
 }
 html.crt[data-palette="paper"] body { text-shadow: none; }
+/* A cut-out in the CRT layer over the resume PDF, tracked by CvView. */
+html.crt-hole .crt-fx {
+  clip-path: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0,
+    var(--hx1) var(--hy1), var(--hx2) var(--hy1), var(--hx2) var(--hy2), var(--hx1) var(--hy2), var(--hx1) var(--hy1));
+}
 
 /* ---------- Scroll reveal ---------- */
 .js .reveal,
