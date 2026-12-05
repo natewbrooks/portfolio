@@ -1,0 +1,113 @@
+<script lang="ts">
+	import { applyPalette } from '$lib/themes';
+	import { ui } from '$lib/ui.svelte';
+
+	// Dark / light switch: the moon spins out as the sun spins in. Transforms
+	// and opacity only, so every engine animates it the same way.
+	let { variant = 'inline' }: { variant?: 'inline' | 'dock' | 'icon' } = $props();
+
+	const dark = $derived(ui.palette !== 'paper');
+
+	// The new palette is revealed by a hard-edged circle growing out of the
+	// top-right corner (View Transitions). Browsers without them, and people who
+	// ask for less motion, get an instant swap.
+	function toggle() {
+		const next = dark ? 'paper' : 'midnight';
+		const swap = () => (ui.palette = applyPalette(next));
+		const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+		if (!document.startViewTransition || reduce) return swap();
+		// The circle itself is a CSS animation (app.css), which every engine runs.
+		document.startViewTransition(swap);
+	}
+</script>
+
+<button
+	type="button"
+	onclick={toggle}
+	aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}
+	aria-pressed={!dark}
+	data-umami-event="theme-toggle"
+	data-umami-event-to={dark ? 'light' : 'dark'}
+	class:theme-icon-btn={variant === 'icon'}
+	class={variant === 'dock'
+		? 'flex min-w-14 flex-col items-center gap-0.5 rounded-xl px-2 py-1.5 text-xs text-blue'
+		: 'flex items-center gap-1.5 py-1 text-sm text-blue'}
+>
+	<svg viewBox="0 0 24 24" class="theme-icon h-5 w-5" aria-hidden="true">
+		<path class="moon" fill="currentColor" d="M21 14.3A9.2 9.2 0 1 1 9.7 3a8.6 8.6 0 0 0 11.3 11.3z" />
+		<g class="sun" fill="currentColor" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
+			<circle cx="12" cy="12" r="5" stroke="none" />
+			<line x1="12" y1="2" x2="12" y2="4" />
+			<line x1="12" y1="20" x2="12" y2="22" />
+			<line x1="2" y1="12" x2="4" y2="12" />
+			<line x1="20" y1="12" x2="22" y2="12" />
+			<line x1="4.9" y1="4.9" x2="6.3" y2="6.3" />
+			<line x1="17.7" y1="17.7" x2="19.1" y2="19.1" />
+			<line x1="4.9" y1="19.1" x2="6.3" y2="17.7" />
+			<line x1="17.7" y1="6.3" x2="19.1" y2="4.9" />
+		</g>
+	</svg>
+	<!-- Icon and label follow html[data-palette], which is set before first paint,
+	     so they are right on the first frame without waiting for scripts. -->
+	{#if variant !== 'icon'}
+		<span class="label-dark">dark</span><span class="label-light">light</span>
+	{/if}
+</button>
+
+<style>
+	.theme-icon {
+		overflow: visible;
+	}
+	/* Moon and sun swap with a short fade and a slight turn. */
+	.moon,
+	.sun {
+		transform-box: view-box;
+		transform-origin: 12px 12px;
+		transition:
+			transform 0.28s ease,
+			opacity 0.28s ease;
+	}
+	/* The dock shows the current mode (moon in dark, sun in light); the desktop
+	   icon shows the mode a press switches to (sun in dark, moon in light). */
+	.sun,
+	.theme-icon-btn .moon {
+		transform: rotate(-45deg) scale(0.7);
+		opacity: 0;
+	}
+	.theme-icon-btn .sun {
+		transform: none;
+		opacity: 1;
+	}
+	.label-light {
+		display: none;
+	}
+	/* Desktop icon-only switch: gold in dark mode, dark purple in light. */
+	.theme-icon-btn {
+		color: #f2c14e;
+	}
+	:global(html[data-palette='paper']) .theme-icon-btn {
+		color: var(--color-purple);
+	}
+	:global(html[data-palette='paper']) .moon,
+	:global(html[data-palette='paper']) .theme-icon-btn .sun {
+		transform: rotate(45deg) scale(0.7);
+		opacity: 0;
+	}
+	:global(html[data-palette='paper']) .sun,
+	:global(html[data-palette='paper']) .theme-icon-btn .moon {
+		transform: none;
+		opacity: 1;
+	}
+	:global(html[data-palette='paper']) .label-dark {
+		display: none;
+	}
+	:global(html[data-palette='paper']) .label-light {
+		display: inline;
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.moon,
+		.sun {
+			transition: none;
+		}
+	}
+</style>

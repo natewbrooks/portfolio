@@ -1,0 +1,48 @@
+# Every push and pull request: type-check, build, then test the built site in
+# Chromium for layout shift, SEO and server rendering, and hold Lighthouse
+# scores to their floors (tests/lighthouse.mjs).
+name: CI
+
+on:
+  push:
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check-build-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Type-check
+        run: npm run check
+
+      - name: Build
+        run: npm run build
+
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Start the built site
+        run: |
+          PORT=3000 ORIGIN=http://localhost:3000 node build &
+          npx --yes wait-on --timeout 30000 http://localhost:3000
+
+      - name: Quality checks (layout shift, SEO, server rendering)
+        run: node tests/quality.mjs http://localhost:3000
+
+      - name: Lighthouse budgets
+        run: |
+          export CHROME_PATH="$(node -e "console.log(require('playwright').chromium.executablePath())")"
+          node tests/lighthouse.mjs http://localhost:3000

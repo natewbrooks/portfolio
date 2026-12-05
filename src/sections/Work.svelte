@@ -1,65 +1,48 @@
 <script lang="ts">
-    import { workExperience } from "$lib/types/work";
+	import SectionHeader from '../modules/SectionHeader.svelte';
+	import HScroller from '../modules/HScroller.svelte';
+	import ClampText from '../modules/ClampText.svelte';
+	import { companies, fmt, span, type Company } from '$lib/workTimeline';
 
-    const COLOR = {
-      purple: { text: "text-purple", border: "border-purple", bg: "bg-purple" },
-      pink: { text: "text-pink", border: "border-pink", bg: "bg-pink" },
-      orange: { text: "text-orange", border: "border-orange", bg: "bg-orange" },
-      blue: { text: "text-blue", border: "border-blue", bg: "bg-blue" }
-    } as const;
-
+	const CARD = 'w-[78%] sm:w-[46%] md:w-[250px]';
+	// One "read more" opens every role: someone who wants one wants the rest.
+	let expanded = $state(false);
 </script>
 
-<section id="work">
-  <span class="font-bold text-md md:text-lg text-green">work <span class="text-xs font-normal text-white/60">({workExperience.length})</span></span>
-  <br/>
-  <br/>
-  <ul class="list-none ml-2 md:ml-4 flex-col">
-      {#each workExperience as work, workIndex}
-        {@const c = COLOR[work.colorClass as keyof typeof COLOR]}
-        <li>
-          <div class={`relative pl-[26px] pr-4 pt-2 pb-1 ${c.text} font-bold`}>
-            {#if workIndex > 0}
-              <span class={`absolute left-0 inset-y-0 border-l-2 ${c.border}`} aria-hidden="true"></span>
-            {/if}
-            {#if work.url}
-              <a href={work.url} target="_blank" rel="noopener noreferrer" class="hover:underline underline-offset-4">{work.company}</a>
-            {:else}
-              {work.company}
-            {/if}
-          </div>
-          <ul class="list-none flex-col">
-            {#each work.roles as role, roleIndex}
-              {@const isCurrent = role.date.end === "Present"}
-              <li class="timeline-role relative pl-[26px] pr-4 pb-2">
-                <span
-                  class={`timeline-line absolute left-0 inset-y-0 border-l-2 ${c.border}`}
-                  class:timeline-start={workIndex === 0 && roleIndex === 0}
-                  class:timeline-end={workIndex === workExperience.length - 1 && roleIndex === work.roles.length - 1}
-                  aria-hidden="true"
-                ></span>
-                <span
-                  class={`timeline-dot absolute -left-[5px] top-[2px] md:top-[3.5px] w-3 h-3 rounded-full border-2 ${c.border} ${isCurrent ? "bg-darkest" : c.bg}`}
-                  aria-hidden="true"
-                ></span>
-                <div class="flex flex-col md:flex-row md:items-center md:gap-2">
-                  <span class="text-white">{role.title}</span>
-                  <span class={`${c.text} opacity-60 text-sm`}><span class="hidden min-md:inline-block">|</span> {role.date.start} — {role.date.end}</span>
-                </div>
-                <p class="text-white/50 max-md:mt-1">{role.description}</p>
-              </li>
-            {/each}
-          </ul>
-        </li>
-      {/each}
-  </ul>
-</section>
+<!-- Shared timeline foot: the axis segment, a stop, and dates hanging below it -->
+{#snippet axis(c: Company, start: string, end: string, current: boolean, last = true)}
+	<div class="relative mt-auto h-3" aria-hidden="true">
+		<span class="absolute top-[5px] left-0 h-0.5 {c.color.bg} opacity-60 {last ? '-right-3' : '-right-3'}"></span>
+		<span class="absolute top-0 left-0 h-3 w-3 rounded-full border-2 {c.color.border} {current ? 'bg-darkest' : c.color.bg}"></span>
+	</div>
+	<div class="mt-2 flex flex-col text-xs tabular-nums">
+		<span class={c.color.text}>{fmt(start)} – {fmt(end)}</span>
+		<span class="text-white/60">{span(start, end)}</span>
+	</div>
+{/snippet}
 
-<style>
-  .timeline-role { --dot-center: 8px; }
-  .timeline-start { top: var(--dot-center); }
-  .timeline-end { bottom: calc(100% - var(--dot-center)); }
-  @media (min-width: 768px) {
-    .timeline-role { --dot-center: 9.5px; }
-  }
-</style>
+{#snippet companyName(c: Company)}
+	{#if c.url}
+		<a href={c.url} target="_blank" rel="noopener noreferrer" class="w-fit font-bold {c.color.text} hover:underline underline-offset-4">{c.company}</a>
+	{:else}
+		<span class="font-bold {c.color.text}">{c.company}</span>
+	{/if}
+{/snippet}
+
+<section id="work">
+	<SectionHeader title="work" color="text-green" count={companies.length} />
+
+	<HScroller label="Work timeline" accent="text-green" count={companies.reduce((n, c) => n + c.roles.length, 0)}>
+			<!-- A: one same-size card per role; each names its company -->
+			{#each companies.flatMap((c) => c.roles.map((r) => ({ c, r }))) as { c, r }, i}
+				<li class="flex {CARD} shrink-0 snap-start flex-col">
+					<div class="flex flex-1 flex-col gap-1 pr-4 pb-4">
+						{@render companyName(c)}
+						<span class="text-white">{r.title}</span>
+						<ClampText id="role-{i}" text={r.description} bind:open={expanded} class="text-white/65" />
+					</div>
+					{@render axis(c, r.start, r.end, r.current)}
+				</li>
+			{/each}
+	</HScroller>
+</section>

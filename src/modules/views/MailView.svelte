@@ -151,8 +151,8 @@
         {/if}
       </button>
 
-      <p class="text-white/40 text-xs text-center">
-        Or email me directly at <a href="mailto:natewbrooks@gmail.com" data-umami-event="mailto-click" class="text-purple hover:underline">natewbrooks@gmail.com</a>
+      <p class="text-white/60 text-xs text-center">
+        Or email me directly at <a href="mailto:natewbrooks@gmail.com" data-umami-event="mailto-click" class="text-purple link-dots">natewbrooks@gmail.com</a>
       </p>
     </form>
   {/if}

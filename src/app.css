@@ -8,7 +8,10 @@
   src: url("/src/lib/assets/fonts/DroidSansMono.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
-  font-display: swap;
+  font-display: optional;
+  /* Outside the latin subset only, and not emoji: the font has none, and
+     checking for them made every visit download this file. */
+  unicode-range: U+0250-1FFF, U+2070-209F, U+20D0-FFFF;
 }
 
 /* Keep the full font as a fallback for live activity in other writing systems. */
@@ -17,8 +20,29 @@
   src: url("/src/lib/assets/fonts/DroidSansMono-latin.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
-  font-display: swap;
+  font-display: optional;
   unicode-range: U+0000-024F, U+2000-206F, U+20A0-20CF;
+}
+
+/* Stand-ins with Droid Sans Mono's exact metrics (0.6em advance, 0.928 ascent,
+   0.236 descent), so text keeps its line breaks and heights when the web font
+   swaps in late: no layout shift. Overrides are divided by size-adjust. */
+@font-face {
+  font-family: "Droid Fallback";
+  src: local("Droid Sans Mono"), local("DroidSansMono"), local("Menlo"), local("Menlo-Regular"),
+    local("DejaVu Sans Mono"), local("Liberation Mono"), local("Courier New");
+  size-adjust: 99.7%;
+  ascent-override: 93.1%;
+  descent-override: 23.65%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Droid Fallback Consolas";
+  src: local("Consolas");
+  size-adjust: 109.15%;
+  ascent-override: 85.04%;
+  descent-override: 21.6%;
+  line-gap-override: 0%;
 }
 
 @theme {
@@ -43,7 +67,7 @@
 
     /* Font */
     /* --font-sans: monospace; */
-    --font-sans: "Droid Sans Mono", monospace;
+    --font-sans: "Droid Sans Mono", "Droid Fallback Consolas", "Droid Fallback", monospace;
     /* --font-sans: "Nanum Gothic Coding", monospace; */
 
     --breakpoint-xs: 380px;
@@ -75,156 +99,207 @@ button {
 }
 
 ::-webkit-scrollbar-thumb {
-    background: rgba(255, 255, 255, 0.5);
+    background: color-mix(in srgb, var(--color-white) 50%, transparent);
     border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-    background: rgba(255, 255, 255, 0.7);
+    background: color-mix(in srgb, var(--color-white) 70%, transparent);
 }
 
 /* Firefox */
 * {
     scrollbar-width: thin;
-    scrollbar-color: rgba(255, 255, 255, 0.5) transparent;
+    scrollbar-color: color-mix(in srgb, var(--color-white) 50%, transparent) transparent;
 }
 
 :root {
   scrollbar-gutter: stable;
   --ease-out-quint: cubic-bezier(0.230, 1.000, 0.320, 1.000);
   --ease-in-quint: cubic-bezier(0.755, 0.050, 0.855, 0.060);
-  --screen-background: #121010;
 }
 
-@keyframes crt-flicker {
-  0% { opacity: 0.05; }
-  10% { opacity: 0.10; }
-  20% { opacity: 0.03; }
-  30% { opacity: 0.12; }
-  40% { opacity: 0.06; }
-  50% { opacity: 0.14; }
-  60% { opacity: 0.05; }
-  70% { opacity: 0.11; }
-  80% { opacity: 0.04; }
-  90% { opacity: 0.09; }
-  100% { opacity: 0.06; }
-}
-
-@keyframes crt-turn-on {
-  0% {
-    transform: scale(1, 0.8) translate3d(0, 0, 0);
-    filter: brightness(30);
-    opacity: 1;
-  }
-  3.5% { transform: scale(1, 0.8) translate3d(0, 100%, 0); }
-  3.6% { transform: scale(1, 0.8) translate3d(0, -100%, 0); opacity: 1; }
-  9% {
-    transform: scale(1.3, 0.6) translate3d(0, 100%, 0);
-    filter: brightness(30);
-    opacity: 0;
-  }
-  11% {
-    transform: scale(1, 1) translate3d(0, 0, 0);
-    filter: contrast(0) brightness(0);
-    opacity: 0;
-  }
-  100% {
-    transform: scale(1, 1) translate3d(0, 0, 0);
-    filter: contrast(1) brightness(1.15) saturate(1.25);
-    opacity: 1;
-  }
-}
-
-@keyframes crt-turn-off {
-  0% {
-    transform: scale(1, 1.3) translate3d(0, 0, 0);
-    filter: brightness(1);
-    opacity: 1;
-  }
-  60% {
-    transform: scale(1.3, 0.001) translate3d(0, 0, 0);
-    filter: brightness(10);
-  }
-  100% {
-    transform: scale(0.0001, 0.0001) translate3d(0, 0, 0);
-    filter: brightness(50);
-    opacity: 0;
-  }
-}
-
-.crt-container {
-  position: relative;
-  overflow: hidden;
-  background: var(--screen-background);
-  border: 2px solid #666;
-}
-
-.crt-container::before {
-  content: "";
-  position: absolute;
-  inset: 0;
+/* ---------- CRT effect ----------
+   Deliberately light so text and images stay fully readable: faint scanlines
+   and a soft vignette across the whole viewport, plus a gentle glow on text. Uses only a
+   gradient background and text-shadow, which Chromium, Firefox and Safari
+   (desktop and iOS) all render identically and cheaply: no SVG filters,
+   blend modes, backdrop-filter or animation. Enabled by html.crt. */
+.crt-fx {
+  --scan: 0.105;
+  --vig: 0.36;
+  position: fixed;
+  top: 0;
+  left: 0;
+  /* 100vw, not right: 0. The root reserves a scrollbar gutter, and Chromium
+     excludes that strip from fixed elements, which left an uncovered band. */
+  width: 100vw;
+  /* Large-viewport height so iOS Safari stays covered when its toolbars collapse. */
+  height: 100vh;
+  height: 100lvh;
+  z-index: 45;
+  pointer-events: none;
+  /* Scanlines, plus a CSS copy of the vignette so it is there on the first
+     paint. Once scripts run, the dithered canvas (CrtOverlay) takes over and
+     this copy is dropped: the canvas has no banding in Firefox. Stops follow
+     the canvas curve (smoothstep from 35% to 118% of the radius). */
   background:
-    linear-gradient(transparent 50%, rgba(0, 0, 0, 0.25) 50%),
-    linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.03), rgba(0, 0, 255, 0.06));
-  background-size: 100% 2px, 3px 100%;
-  pointer-events: none;
-  z-index: 2;
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 2px,
+      rgba(0, 0, 0, var(--scan)) 2px,
+      rgba(0, 0, 0, var(--scan)) 3px
+    ),
+    radial-gradient(
+      ellipse 80% 80% at 50% 50%,
+      transparent 35%,
+      rgb(0 0 0 / calc(var(--vig) * 0.156)) 55.75%,
+      rgb(0 0 0 / calc(var(--vig) * 0.5)) 76.5%,
+      rgb(0 0 0 / calc(var(--vig) * 0.844)) 97.25%,
+      rgb(0 0 0 / var(--vig)) 118%
+    );
 }
-
-.crt-container::after {
-  content: "";
+.crt-fx.drawn {
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 2px,
+      rgba(0, 0, 0, var(--scan)) 2px,
+      rgba(0, 0, 0, var(--scan)) 3px
+    );
+}
+.crt-vignette {
   position: absolute;
   inset: 0;
-  background: rgba(18, 16, 16, 0.10);
-  opacity: 0;
-  pointer-events: none;
-  z-index: 3;
-}
-
-.crt-screen {
   width: 100%;
   height: 100%;
-  border: none;
+}
+html[data-palette="paper"] .crt-fx { --scan: 0.04; --vig: 0.12; }
+
+html.crt body {
+  text-shadow: 0 0 3px color-mix(in srgb, currentColor 28%, transparent);
+}
+html.crt[data-palette="paper"] body { text-shadow: none; }
+/* Browsers reset text-shadow on form controls; let tabs and buttons glow too. */
+html.crt :is(button, input, textarea, select) { text-shadow: inherit; }
+/* A cut-out in the CRT layer over the resume PDF, tracked by CvView. */
+html.crt-hole .crt-fx {
+  clip-path: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0,
+    var(--hx1) var(--hy1), var(--hx2) var(--hy1), var(--hx2) var(--hy2), var(--hx1) var(--hy2), var(--hx1) var(--hy1));
 }
 
-.crt-on .crt-container::after {
-  animation: crt-flicker 0.15s infinite;
+/* Palette swap: the new page is clipped by a circle growing from the top-right
+   corner (ThemeToggle), so switch off the default cross-fade. */
+::view-transition-old(root) { animation: none; }
+::view-transition-new(root) {
+  z-index: 1;
+  mix-blend-mode: normal;
+  /* A radius of 150% of the box's reference size passes the far corner. */
+  animation: theme-reveal 0.7s cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+@keyframes theme-reveal {
+  from { clip-path: circle(0% at 100% 0%); }
+  to { clip-path: circle(150% at 100% 0%); }
 }
 
-.crt-off .crt-screen {
-  animation: crt-turn-off 0.55s var(--ease-out-quint) forwards;
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* Hide the horizontal scrollbar on galleries; position is shown by a progress bar. */
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+
+/* Image placeholders: a soft shimmer until the picture arrives, then a fade-in. */
+.img-skeleton {
+  background-image: linear-gradient(
+    100deg,
+    transparent 30%,
+    color-mix(in srgb, var(--color-white) 7%, transparent) 50%,
+    transparent 70%
+  );
+  background-size: 250% 100%;
+  animation: shimmer 1.4s ease-in-out infinite;
+}
+.img-skeleton:has(.is-loaded) { animation: none; background-image: none; }
+@keyframes shimmer {
+  from { background-position: 120% 0; }
+  to { background-position: -120% 0; }
+}
+.fade-img {
+  opacity: 0;
+  transform: scale(1.02);
+  transition: opacity 0.5s ease, transform 0.5s var(--ease-out-quint), scale 0.5s var(--ease-out-quint);
+}
+.fade-img.is-loaded { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .img-skeleton { animation: none; }
+  .fade-img { transition: none; transform: none; }
 }
 
-.crt-on .crt-screen {
-  animation: crt-turn-on 1.2s linear forwards;
-}
-
-.crt-overlay {
-  position: fixed;
+/* Blurred, enlarged copy behind a contained image: shows the whole picture
+   while still filling its frame. */
+.fill-backdrop {
+  position: absolute;
   inset: 0;
-  z-index: 40;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: blur(18px) brightness(0.55) saturate(1.2);
+  transform: scale(1.15);
   pointer-events: none;
+  user-select: none;
 }
 
-.crt-overlay::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(transparent 50%, rgba(0, 0, 0, 0.25) 50%),
-    linear-gradient(
-      90deg,
-      rgba(255, 0, 0, 0.06),
-      rgba(0, 255, 0, 0.03),
-      rgba(0, 0, 255, 0.06)
-    );
-  background-size: 100% 2px, 3px 100%;
+/* Dotted link underline with round dots, larger and more spaced than the
+   browser's dotted decoration; turns into a solid line on hover. */
+.link-dots {
+  text-decoration: none;
+  padding-bottom: 4px;
+  background-image: radial-gradient(circle, currentColor 1px, transparent 1.4px);
+  background-size: 6px 3px;
+  background-repeat: repeat-x;
+  background-position: 0 100%;
+}
+.link-dots:hover,
+.link-dots:focus-visible {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 100% 1.5px;
 }
 
-.crt-overlay::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: rgba(18, 16, 16, 0.08);
-  animation: crt-flicker 0.15s infinite;
+/* The photo takes a light tint per theme, so the theme reveal visibly sweeps
+   across it like the rest of the page instead of seeming to float above it. */
+.avatar { filter: brightness(0.9) contrast(1.04); }
+html[data-palette="paper"] .avatar { filter: sepia(0.22) saturate(0.95) brightness(1.03); }
+
+/* Dark mode keeps the portrait's studio backdrop, redrawn as a gradient behind
+   the cut-out (no second image); light mode shows the cut-out on the page. */
+html:not([data-palette="paper"]) img.avatar {
+  background: radial-gradient(ellipse 80% 70% at 50% 36%, #e2e0e2 0%, #cdc9cc 38%, #b6b3b6 62%, #8a888a 88%, #5f5e63 108%);
 }
+/* Square corners on phones, where the photo sits flush in the screen corner. */
+@media (min-width: 768px) { html:not([data-palette="paper"]) img.avatar { border-radius: 0.125rem; } }
+
+/* In-page links (#work, #projects…) land with the section title clear of the
+   pinned mobile header, plus a little air. */
+section[id] { scroll-margin-top: 4.75rem; }
+@media (min-width: 768px) { section[id] { scroll-margin-top: 1.5rem; } }
+
+
+/* Light mode: faded text levels are darker than in dark mode, so secondary
+   text (descriptions, dates) stays easy to read on the light background. */
+html[data-palette="paper"] .text-white\/60 { color: color-mix(in oklab, var(--color-white) 78%, transparent); }
+html[data-palette="paper"] .text-white\/65 { color: color-mix(in oklab, var(--color-white) 80%, transparent); }
+html[data-palette="paper"] .text-white\/70 { color: color-mix(in oklab, var(--color-white) 84%, transparent); }
+
+/* Rail edge fades: wide and eased, so the cut-off card dissolves into the page
+   background rather than meeting a band. */
+.edge-fade-l, .edge-fade-r {
+  --edge: var(--color-darkest);
+  --edge-stops: var(--edge) 0%, color-mix(in srgb, var(--edge) 82%, transparent) 22%,
+    color-mix(in srgb, var(--edge) 50%, transparent) 50%, color-mix(in srgb, var(--edge) 18%, transparent) 78%, transparent 100%;
+}
+.edge-fade-l { background: linear-gradient(to right, var(--edge-stops)); }
+.edge-fade-r { background: linear-gradient(to left, var(--edge-stops)); }

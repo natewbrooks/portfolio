@@ -26,7 +26,7 @@ const gopandaInternRole: Role = {
 };
 
 const gopandaSweRole: Role = {
-  title: "Software Engineer I",
+  title: "Software Engineer",
   date: { start: "Jun 2026", end: "Present" },
   description: "Implement features and fix bugs across a production e-commerce and auction platform, including real-time bidding, payment integrations, administrative tools, and customer-facing interfaces. Review pull requests, perform QA, support deployments, and help onboard interns."
 };
