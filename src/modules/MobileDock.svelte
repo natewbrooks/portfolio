@@ -42,7 +42,7 @@
 				<span>{name}</span>
 			</button>
 		{/each}
-		<span class="my-1.5 w-px bg-white/10" aria-hidden="true"></span>
+		<span class="divider my-1.5 w-px" aria-hidden="true"></span>
 		<ThemeToggle variant="dock" />
 	</div>
 </nav>
@@ -51,15 +51,19 @@
 	.dock {
 		padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
 	}
+	/* The tray is a rich dark brown in both themes, like a wood-grain set. */
 	.remote {
-		background: linear-gradient(
-			180deg,
-			color-mix(in srgb, var(--color-white) 7%, var(--color-dark)) 0%,
-			var(--color-dark) 45%,
-			color-mix(in srgb, #000 14%, var(--color-dark)) 100%
-		);
-		border: 1px solid color-mix(in srgb, var(--color-white) 12%, transparent);
+		background: linear-gradient(180deg, #4a2e1f 0%, #3a2316 50%, #2a1810 100%);
+		border: 1px solid rgb(255 255 255 / 0.12);
 		box-shadow: 0 4px 0 rgb(0 0 0 / 0.45);
+	}
+	.divider {
+		background: rgb(255 255 255 / 0.15);
+	}
+	/* Text that sits on the tray itself (the dial's label) stays light enough to
+	   read on the brown in light mode too. */
+	:global(html[data-palette='paper']) .remote > :global(button:not(.key)) {
+		color: #93c5fd;
 	}
 	/* IR window: dark until a key is pressed, then a short red blink. */
 	.ir {
@@ -70,7 +74,7 @@
 		height: 3px;
 		margin-left: -9px;
 		border-radius: 9999px;
-		background: color-mix(in srgb, #000 55%, var(--color-dark));
+		background: #1a0e08;
 		transition: background 0.4s ease, box-shadow 0.4s ease;
 	}
 	.remote:has(:global(button:active)) .ir {
