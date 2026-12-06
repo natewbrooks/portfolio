@@ -108,9 +108,7 @@
 		height: 30px;
 		/* Shadows on the dial, not the ring, so they stay put while it turns. */
 		border-radius: 9999px;
-		box-shadow:
-			0 2px 0 rgb(0 0 0 / 0.35),
-			0 3px 6px rgb(0 0 0 / 0.25);
+		box-shadow: 0 3px 0 rgb(0 0 0 / 0.5);
 	}
 	.dial-ring {
 		position: absolute;
@@ -140,8 +138,8 @@
 		opacity: 1;
 	}
 	button:active .dial {
-		box-shadow: 0 1px 0 rgb(0 0 0 / 0.35);
-		translate: 0 1px;
+		box-shadow: 0 1px 0 rgb(0 0 0 / 0.5);
+		translate: 0 2px;
 	}
 	.dial .theme-icon {
 		position: relative;

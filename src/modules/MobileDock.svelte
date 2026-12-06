@@ -22,11 +22,11 @@
 	class="dock fixed inset-x-0 bottom-0 z-50 flex justify-center px-4 md:hidden"
 >
 	<!-- Styled as a TV remote: a bevelled body with an IR light that blinks on any
-	     press, rubber keys with channel numbers, and the current page's key held
+	     press, rubber keys with hard shadows, and the current page's key held
 	     down with its icon glowing like phosphor. -->
 	<div class="remote relative flex items-stretch gap-1.5 rounded-2xl p-2 pt-3">
 		<span class="ir" aria-hidden="true"></span>
-		{#each tabs as { activeIcon: ActiveIcon, name, colorClass, getIsActive, onClick, getAriaLabel }, i}
+		{#each tabs as { activeIcon: ActiveIcon, name, colorClass, getIsActive, onClick, getAriaLabel }}
 			{@const active = getIsActive()}
 			<button
 				type="button"
@@ -37,7 +37,6 @@
 				data-umami-event-tab={name}
 				class={`key relative flex min-w-16 flex-col items-center gap-0.5 rounded-lg px-3 py-1.5 text-xs ${colorClass}`}
 				class:on={active}
-				data-ch={String(i + 1).padStart(2, '0')}
 			>
 				<ActiveIcon class="glyph h-5 w-5" />
 				<span>{name}</span>
@@ -60,10 +59,7 @@
 			color-mix(in srgb, #000 14%, var(--color-dark)) 100%
 		);
 		border: 1px solid color-mix(in srgb, var(--color-white) 12%, transparent);
-		box-shadow:
-			inset 0 1px 0 rgb(255 255 255 / 0.08),
-			inset 0 -2px 0 rgb(0 0 0 / 0.25),
-			0 10px 30px rgb(0 0 0 / 0.4);
+		box-shadow: 0 4px 0 rgb(0 0 0 / 0.45);
 	}
 	/* IR window: dark until a key is pressed, then a short red blink. */
 	.ir {
@@ -82,40 +78,25 @@
 		box-shadow: 0 0 6px #ff4d4d;
 		transition: none;
 	}
-	/* Rubber keys: raised, and pressed in while held or for the current page. */
+	/* Rubber keys with hard, cartoon-style shadows (no blur): raised, and pushed
+	   down onto their shadow while held or for the current page. */
 	.remote :global(.key) {
 		background: linear-gradient(
 			180deg,
 			color-mix(in srgb, var(--color-white) 9%, var(--color-dark)),
 			color-mix(in srgb, var(--color-white) 3%, var(--color-dark))
 		);
-		box-shadow:
-			inset 0 1px 0 rgb(255 255 255 / 0.08),
-			0 2px 0 rgb(0 0 0 / 0.35),
-			0 3px 6px rgb(0 0 0 / 0.2);
-		transition: transform 0.12s ease, box-shadow 0.12s ease;
+		box-shadow: 0 3px 0 rgb(0 0 0 / 0.5);
+		transition: transform 0.1s ease, box-shadow 0.1s ease;
 	}
 	.remote :global(.key:active),
 	.remote :global(.key.on) {
-		transform: translateY(1px);
+		transform: translateY(2px);
 		background: color-mix(in srgb, #000 12%, var(--color-dark));
-		box-shadow:
-			inset 0 2px 4px rgb(0 0 0 / 0.45),
-			0 1px 0 rgb(255 255 255 / 0.04);
+		box-shadow: 0 1px 0 rgb(0 0 0 / 0.5);
 	}
 	.key.on :global(.glyph) {
 		filter: drop-shadow(0 0 4px currentColor);
-	}
-	/* Channel number: drawn by CSS, as decoration rather than text. */
-	.key[data-ch]::after {
-		content: attr(data-ch);
-		position: absolute;
-		top: 2px;
-		right: 4px;
-		font-size: 8px;
-		line-height: 1;
-		opacity: 0.45;
-		font-variant-numeric: tabular-nums;
 	}
 	@media (prefers-reduced-motion: reduce) {
 		.remote :global(.key),
