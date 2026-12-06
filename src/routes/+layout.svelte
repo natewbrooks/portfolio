@@ -11,9 +11,14 @@
 	import { beforeNavigate, pushState } from '$app/navigation';
 	import { page } from '$app/stores';
 	import { browser } from '$app/environment';
-	import IconCV from "~icons/tabler/file-cv";
+	// Transition icons match the nav they came from: the dock's Phosphor glyphs on
+	// phones, the desktop tabs' filled icons from md up.
+	import IconCV from "~icons/tabler/file-cv-filled";
 	import IconHome from "~icons/mdi/home";
-	import IconMail from "~icons/uil/envelope";
+	import IconMail from "~icons/mdi/email";
+	import IconFile from '~icons/ph/file-text-bold';
+	import IconHouse from '~icons/ph/house-bold';
+	import IconEnvelope from '~icons/ph/envelope-simple-bold';
 	import Header from '../sections/Header.svelte';
 	import CvView from '../modules/views/CvView.svelte';
 	import HomeView from '../modules/views/HomeView.svelte';
@@ -276,11 +281,14 @@
 					onanimationend={handleTransitionEnd}
 				>
 					{#if transitionDirection === 'to-cv'}
-						<IconCV class="w-20 h-20 md:w-28 md:h-28" />
+						<IconFile class="w-20 h-20 md:hidden" />
+						<IconCV class="hidden md:block w-28 h-28" />
 					{:else if transitionDirection === 'to-mail'}
-						<IconMail class="w-20 h-20 md:w-28 md:h-28" />
+						<IconEnvelope class="w-20 h-20 md:hidden" />
+						<IconMail class="hidden md:block w-28 h-28" />
 					{:else}
-						<IconHome class="w-20 h-20 md:w-28 md:h-28" />
+						<IconHouse class="w-20 h-20 md:hidden" />
+						<IconHome class="hidden md:block w-28 h-28" />
 					{/if}
 				</div>
 			</div>
