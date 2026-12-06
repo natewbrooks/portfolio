@@ -24,17 +24,15 @@
 	<!-- Styled as a TV remote: a bevelled body with rabbit-ear antenna, wooden keys with carved icons and hard shadows, and the current
 	     page's key held down. -->
 	<div class="remote relative flex items-center gap-1.5 rounded-2xl p-2">
-		<!-- Rabbit-ear antenna, drawn flat in vector style, like an old CRT set's. -->
-		<svg class="antenna" viewBox="0 0 48 28" aria-hidden="true">
-			<g stroke="#5c636a" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
-				<path d="M22 24 L9 5" stroke-width="3.2" />
-				<path d="M26 24 L39 5" stroke-width="3.2" />
-				<path d="M22 24 L9 5" stroke="#c9ced4" stroke-width="2.2" />
-				<path d="M26 24 L39 5" stroke="#c9ced4" stroke-width="2.2" />
-				<circle cx="9" cy="5" r="2.6" fill="#e4e8ec" />
-				<circle cx="39" cy="5" r="2.6" fill="#e4e8ec" />
-				<path d="M15 28 A9 7 0 0 1 33 28 Z" fill="#9aa1a8" />
-				<path d="M19.5 26 A4.5 3.5 0 0 1 25 22.6" fill="none" stroke="#e4e8ec" stroke-width="1.5" />
+		<!-- A telescoping antenna off the top-right corner, drawn flat: plain
+		     silver fills, no outlines or highlights. -->
+		<svg class="antenna" viewBox="0 0 40 44" aria-hidden="true">
+			<g transform="rotate(32 6 40)">
+				<rect x="3" y="36" width="6" height="6" rx="1" fill="#7f868d" />
+				<rect x="4.25" y="20" width="3.5" height="17" fill="#aeb4ba" />
+				<rect x="4.75" y="8" width="2.5" height="13" fill="#bfc5ca" />
+				<rect x="5.25" y="1" width="1.5" height="8" fill="#cdd2d6" />
+				<circle cx="6" cy="1.5" r="2" fill="#cdd2d6" />
 			</g>
 		</svg>
 		{#each tabs as { activeIcon: ActiveIcon, name, colorClass, getIsActive, onClick, getAriaLabel }}
@@ -94,15 +92,14 @@
 	:global(.key.on) > .stripe {
 		filter: brightness(0.72) saturate(0.9);
 	}
-	/* The antenna stands on the top edge, centred. */
+	/* The antenna is mounted on the right side, near the top, and leans outward. */
 	.antenna {
 		position: absolute;
-		bottom: 100%;
-		left: 50%;
-		width: 48px;
-		height: 28px;
-		margin-left: -24px;
-		margin-bottom: -1px;
+		bottom: calc(100% - 16px);
+		right: -27px;
+		width: 40px;
+		height: 44px;
+		pointer-events: none;
 	}
 	/* Rubber keys with hard, cartoon-style shadows (no blur): raised, and pushed
 	   down onto their shadow while held or for the current page. */
