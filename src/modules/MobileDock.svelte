@@ -21,11 +21,11 @@
 	aria-label="Main navigation"
 	class="dock fixed inset-x-0 bottom-0 z-50 flex justify-center px-4 md:hidden"
 >
-	<!-- Styled as a TV remote: a bevelled body with an IR light that blinks on any
-	     press, wooden keys with carved icons and hard shadows, and the current
+	<!-- Styled as a TV remote: a bevelled body with a small silver antenna, wooden keys with carved icons and hard shadows, and the current
 	     page's key held down. -->
-	<div class="remote relative flex items-stretch gap-1.5 rounded-2xl p-2 pt-3">
-		<span class="ir" aria-hidden="true"></span>
+	<div class="remote relative flex items-center gap-1.5 rounded-2xl p-2">
+		<!-- A small silver antenna on the top edge. -->
+		<span class="antenna" aria-hidden="true"></span>
 		{#each tabs as { activeIcon: ActiveIcon, name, colorClass, getIsActive, onClick, getAriaLabel }}
 			{@const active = getIsActive()}
 			<button
@@ -47,7 +47,6 @@
 				></span>
 			</button>
 		{/each}
-		<span class="divider my-1.5 w-px" aria-hidden="true"></span>
 		<ThemeToggle variant="dock" />
 	</div>
 </nav>
@@ -83,25 +82,42 @@
 	:global(.key.on) > .stripe {
 		filter: brightness(0.72) saturate(0.9);
 	}
-	.divider {
-		background: rgb(255 255 255 / 0.15);
-	}
-	/* IR window: dark until a key is pressed, then a short red blink. */
-	.ir {
+	/* Silver antenna: a thin chrome rod leaning right, with a ball tip, on a
+	   small base at the top edge. */
+	.antenna {
 		position: absolute;
-		top: 4px;
-		left: 50%;
-		width: 18px;
-		height: 3px;
-		margin-left: -9px;
-		border-radius: 9999px;
-		background: #1a0e08;
-		transition: background 0.4s ease, box-shadow 0.4s ease;
+		bottom: 100%;
+		right: 22%;
+		width: 3px;
+		height: 22px;
+		margin-bottom: -2px;
+		border-radius: 2px 2px 0 0;
+		background: linear-gradient(90deg, #7d8389, #eef1f4 45%, #a3a9af);
+		transform: rotate(18deg);
+		transform-origin: bottom center;
 	}
-	.remote:has(:global(button:active)) .ir {
-		background: #ff4d4d;
-		box-shadow: 0 0 6px #ff4d4d;
-		transition: none;
+	.antenna::before {
+		content: '';
+		position: absolute;
+		top: -4px;
+		left: 50%;
+		width: 6px;
+		height: 6px;
+		margin-left: -3px;
+		border-radius: 9999px;
+		background: radial-gradient(circle at 35% 35%, #fff, #b9bfc5 55%, #7d8389);
+	}
+	.antenna::after {
+		content: '';
+		position: absolute;
+		bottom: -1px;
+		left: 50%;
+		width: 9px;
+		height: 4px;
+		margin-left: -4.5px;
+		border-radius: 3px 3px 0 0;
+		background: linear-gradient(90deg, #6d7379, #d7dbdf 50%, #8d9399);
+		transform: rotate(-18deg);
 	}
 	/* Rubber keys with hard, cartoon-style shadows (no blur): raised, and pushed
 	   down onto their shadow while held or for the current page. */
@@ -129,8 +145,7 @@
 		filter: drop-shadow(0 1px 0 rgb(255 255 255 / 0.28));
 	}
 	@media (prefers-reduced-motion: reduce) {
-		.remote :global(.key),
-		.ir {
+		.remote :global(.key) {
 			transition: none;
 		}
 	}
