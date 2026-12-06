@@ -26,7 +26,7 @@
 	     page's key held down. -->
 	<div class="remote relative flex items-stretch gap-1.5 rounded-2xl p-2 pt-3">
 		<span class="ir" aria-hidden="true"></span>
-		{#each tabs as { activeIcon: ActiveIcon, name, getIsActive, onClick, getAriaLabel }}
+		{#each tabs as { activeIcon: ActiveIcon, name, colorClass, getIsActive, onClick, getAriaLabel }}
 			{@const active = getIsActive()}
 			<button
 				type="button"
@@ -39,6 +39,12 @@
 				class:on={active}
 			>
 				<ActiveIcon class="glyph h-7 w-7" />
+				<!-- A painted stripe in the tab's colour, out of the flow so the icon stays centred. -->
+				<span
+					class="stripe"
+					style:background={`var(--color-${colorClass.match(/text-(\w+)/)?.[1] ?? 'white'})`}
+					aria-hidden="true"
+				></span>
 			</button>
 		{/each}
 		<span class="divider my-1.5 w-px" aria-hidden="true"></span>
@@ -63,6 +69,14 @@
 		background: linear-gradient(180deg, #4a2e1f 0%, #3a2316 50%, #2a1810 100%);
 		border: 1px solid rgb(255 255 255 / 0.12);
 		box-shadow: 0 4px 0 rgb(0 0 0 / 0.45);
+	}
+	.stripe {
+		position: absolute;
+		left: 30%;
+		right: 30%;
+		bottom: 5px;
+		height: 3px;
+		border-radius: 1px;
 	}
 	.divider {
 		background: rgb(255 255 255 / 0.15);
