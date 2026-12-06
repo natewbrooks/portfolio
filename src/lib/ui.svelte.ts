@@ -6,6 +6,7 @@ import { DEFAULT_PALETTE } from './themes';
 export const variantOptions = {
 	bio: { fade: 'fade out', blur: 'fade + blur', full: 'full text' },
 	crt: { on: 'CRT on', off: 'CRT off' },
+	text: { bright: 'bright text, tinted titles', classic: 'classic text' },
 } as const;
 
 export type Variants = { [K in keyof typeof variantOptions]: keyof (typeof variantOptions)[K] };
@@ -13,6 +14,7 @@ export type Variants = { [K in keyof typeof variantOptions]: keyof (typeof varia
 export const recommended: Variants = {
 	bio: 'blur',
 	crt: 'on',
+	text: 'bright',
 };
 
 export const ui = $state({
@@ -34,6 +36,7 @@ export function readVariantsFromUrl(url: URL) {
 function syncRootClasses() {
 	const root = document.documentElement;
 	root.classList.toggle('crt', ui.v.crt === 'on');
+	root.classList.toggle('text-bright', ui.v.text === 'bright');
 }
 
 export function setVariant<K extends keyof Variants>(key: K, value: Variants[K]) {

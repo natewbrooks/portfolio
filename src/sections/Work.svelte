@@ -38,8 +38,8 @@
 				<li class="flex {CARD} shrink-0 snap-start flex-col">
 					<div class="flex flex-1 flex-col gap-1 pr-4 pb-4">
 						{@render companyName(c)}
-						<span class="text-white">{r.title}</span>
-						<ClampText id="role-{i}" text={r.description} bind:open={expanded} class="text-white/65" />
+						<span class="key-title text-balance text-white" style:--key={c.color.css}>{r.title}</span>
+						<ClampText id="role-{i}" text={r.description} bind:open={expanded} class="text-white" />
 					</div>
 					{@render axis(c, r.start, r.end, r.current)}
 				</li>

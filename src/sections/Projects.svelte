@@ -69,7 +69,7 @@
 	<!-- The whole card opens the preview (the image button is its keyboard route). -->
 	<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_noninteractive_element_interactions -->
 	<article
-		class="group flex h-full cursor-pointer flex-col overflow-hidden rounded-md border border-white/10 bg-dark/40 transition-colors hover:border-white/25"
+		class="group flex h-full cursor-pointer flex-col overflow-hidden rounded-md bg-dark [html[data-palette=paper]_&]:bg-[color-mix(in_srgb,var(--color-light)_92%,black)]"
 		onclick={() => (open = i)}
 	>
 		<button

@@ -320,6 +320,11 @@
 	.icon-animate {
 		animation: iconFadeIn 0.6s ease-out forwards;
 	}
+	/* Bigger than other icons, so a wider, brighter CRT glow. */
+	:global(html.crt:not([data-palette='paper'])) .icon-animate {
+		filter: drop-shadow(0 0 3px color-mix(in srgb, currentColor 70%, transparent))
+			drop-shadow(0 0 14px color-mix(in srgb, currentColor 60%, transparent));
+	}
 
 	@keyframes iconFadeIn {
 		0% {

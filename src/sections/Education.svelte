@@ -14,7 +14,7 @@
 						>{edu.startDate.toLowerCase()} – {edu.endDate.toLowerCase()}</span
 					>
 				</div>
-				<p class="text-white">{edu.major}</p>
+				<p class="key-title text-white" style:--key="var(--color-blue)">{edu.major}</p>
 				<p class="text-white/70">GPA: {edu.gpa}</p>
 				{#if edu.highlights.length}
 					<p class="text-white/65">{edu.highlights.join('; ')}</p>

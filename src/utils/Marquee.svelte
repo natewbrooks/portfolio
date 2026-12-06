@@ -1,3 +1,8 @@
+<script module lang="ts">
+  /** Where the loop was when the marquee last unmounted, so switching views resumes it there. */
+  let resumeAt = 0;
+</script>
+
 <script lang="ts">
   import { onMount } from "svelte";
   import { cn } from "$lib/utils";
@@ -12,6 +17,10 @@
 
   onMount(() => {
     const copies = [...container.querySelectorAll<HTMLElement>('.marquee-copy')];
+    for (const copy of copies) {
+      const running = copy.getAnimations()[0];
+      if (running) running.currentTime = resumeAt;
+    }
     const extent = () => vertical ? copies[0].offsetHeight : copies[0].offsetWidth;
     let previousExtent = extent();
     const observer = new ResizeObserver(() => {
@@ -31,7 +40,10 @@
       previousExtent = nextExtent;
     });
     observer.observe(copies[0]);
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      resumeAt = Number(copies[0].getAnimations()[0]?.currentTime ?? 0);
+    };
   });
 </script>
 

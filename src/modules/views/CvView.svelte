@@ -15,6 +15,7 @@
   // Keep the CRT effect on the page but cut it out over the resume itself:
   // publish its viewport rect for the overlay's clip-path hole.
   let pdf: HTMLElement;
+  let toolbar: HTMLElement;
   onMount(() => {
     mode = navigator.pdfViewerEnabled !== false && matchMedia("(min-width: 768px)").matches ? "embed" : "image";
     const root = document.documentElement;
@@ -23,8 +24,11 @@
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => {
         const r = pdf.getBoundingClientRect();
+        // Stop the hole under the sticky toolbar and the pinned header, so they keep the effect.
+        const pinned = document.querySelector(".pinned-bar.pinned-shown")?.getBoundingClientRect().bottom ?? 0;
+        const top = Math.min(r.bottom, Math.max(r.top, toolbar.getBoundingClientRect().bottom, pinned));
         root.style.setProperty("--hx1", `${r.left}px`);
-        root.style.setProperty("--hy1", `${r.top}px`);
+        root.style.setProperty("--hy1", `${top}px`);
         root.style.setProperty("--hx2", `${r.right}px`);
         root.style.setProperty("--hy2", `${r.bottom}px`);
       });
@@ -35,6 +39,8 @@
     ro.observe(pdf);
     addEventListener("scroll", track, { passive: true });
     addEventListener("resize", track);
+    // The pinned header slides in after the scroll that pins it.
+    addEventListener("transitionend", track);
     // The view slides in on navigation, so follow it for the first moments.
     const settle = setInterval(track, 50);
     setTimeout(() => clearInterval(settle), 1200);
@@ -43,6 +49,7 @@
       ro.disconnect();
       removeEventListener("scroll", track);
       removeEventListener("resize", track);
+      removeEventListener("transitionend", track);
       clearInterval(settle);
       cancelAnimationFrame(frame);
     };
@@ -50,7 +57,7 @@
 </script>
 
 <div class="relative py-4 px-4 h-full flex flex-col space-y-2 min-h-screen">
-    <div class="sticky top-0 w-full flex items-center justify-between bg-darkest py-2 z-10">
+    <div bind:this={toolbar} class="sticky top-0 w-full flex items-center justify-between bg-darkest py-2 z-10">
         <span class="text-orange font-bold">my resume</span>
         <div class="flex items-center gap-2">
             <a

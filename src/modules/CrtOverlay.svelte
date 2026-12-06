@@ -19,7 +19,7 @@
 			canvas.height = h;
 			const ctx = canvas.getContext('2d');
 			if (!ctx) return;
-			const vig = parseFloat(getComputedStyle(canvas).getPropertyValue('--vig')) || 0.5;
+			const vig = parseFloat(getComputedStyle(canvas).getPropertyValue('--vig')) || 0.56;
 			const img = ctx.createImageData(w, h);
 			const px = img.data;
 			const rx = 0.8 * w;

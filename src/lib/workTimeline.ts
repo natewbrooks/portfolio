@@ -2,11 +2,11 @@ import { workExperience } from './types/work';
 import { parseMonth } from './dates';
 
 export const COLOR = {
-	purple: { text: 'text-purple', border: 'border-purple', bg: 'bg-purple' },
-	pink: { text: 'text-pink', border: 'border-pink', bg: 'bg-pink' },
-	orange: { text: 'text-orange', border: 'border-orange', bg: 'bg-orange' },
-	blue: { text: 'text-blue', border: 'border-blue', bg: 'bg-blue' },
-	green: { text: 'text-green', border: 'border-green', bg: 'bg-green' }
+	purple: { text: 'text-purple', border: 'border-purple', bg: 'bg-purple', css: 'var(--color-purple)' },
+	pink: { text: 'text-pink', border: 'border-pink', bg: 'bg-pink', css: 'var(--color-pink)' },
+	orange: { text: 'text-orange', border: 'border-orange', bg: 'bg-orange', css: 'var(--color-orange)' },
+	blue: { text: 'text-blue', border: 'border-blue', bg: 'bg-blue', css: 'var(--color-blue)' },
+	green: { text: 'text-green', border: 'border-green', bg: 'bg-green', css: 'var(--color-green)' }
 } as const;
 
 /** "Jun 2026" → "jun 2026", "Present" → "present" */
