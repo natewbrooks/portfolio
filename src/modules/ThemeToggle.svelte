@@ -47,7 +47,7 @@
 	class:theme-icon-btn={variant === 'icon'}
 	class:turning
 	class={variant === 'dock'
-		? 'flex min-w-14 flex-col items-center gap-0.5 px-1 text-xs text-blue'
+		? 'grid h-12 w-12 place-items-center'
 		: 'flex items-center gap-1.5 py-1 text-sm text-blue'}
 >
 	{#if variant === 'dock'}
@@ -88,7 +88,7 @@
 	{/if}
 	<!-- Icon and label follow html[data-palette], which is set before first paint,
 	     so they are right on the first frame without waiting for scripts. -->
-	{#if variant !== 'icon'}
+	{#if variant === 'inline'}
 		<span class="label-dark">dark</span><span class="label-light">light</span>
 	{/if}
 </button>
@@ -104,8 +104,8 @@
 		position: relative;
 		display: grid;
 		place-items: center;
-		width: 30px;
-		height: 30px;
+		width: 40px;
+		height: 40px;
 		/* Shadows on the dial, not the ring, so they stay put while it turns. */
 		border-radius: 9999px;
 		box-shadow: 0 3px 0 rgb(0 0 0 / 0.5);
@@ -144,8 +144,8 @@
 	.dial .theme-icon {
 		position: relative;
 		display: block;
-		width: 16px;
-		height: 16px;
+		width: 22px;
+		height: 22px;
 	}
 	/* The moon's shape sits right of its box's centre; nudge it to look centred. */
 	.dial .moon {
@@ -192,7 +192,7 @@
 		opacity: 1;
 	}
 	/* The dock's sun in light mode takes the name's colour. */
-	:global(html[data-palette='paper']) button:not(.theme-icon-btn) .sun {
+	:global(html[data-palette='paper']) button:not(.theme-icon-btn):not(:has(.dial)) .sun {
 		color: var(--color-orange);
 	}
 	:global(html[data-palette='paper']) .label-dark {

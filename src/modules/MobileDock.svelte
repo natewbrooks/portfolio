@@ -22,11 +22,11 @@
 	class="dock fixed inset-x-0 bottom-0 z-50 flex justify-center px-4 md:hidden"
 >
 	<!-- Styled as a TV remote: a bevelled body with an IR light that blinks on any
-	     press, rubber keys with hard shadows, and the current page's key held
-	     down with its icon glowing like phosphor. -->
+	     press, wooden keys with carved icons and hard shadows, and the current
+	     page's key held down. -->
 	<div class="remote relative flex items-stretch gap-1.5 rounded-2xl p-2 pt-3">
 		<span class="ir" aria-hidden="true"></span>
-		{#each tabs as { activeIcon: ActiveIcon, name, colorClass, getIsActive, onClick, getAriaLabel }}
+		{#each tabs as { activeIcon: ActiveIcon, name, getIsActive, onClick, getAriaLabel }}
 			{@const active = getIsActive()}
 			<button
 				type="button"
@@ -35,11 +35,10 @@
 				aria-current={active ? 'page' : undefined}
 				data-umami-event="nav-click"
 				data-umami-event-tab={name}
-				class={`key relative flex min-w-16 flex-col items-center gap-0.5 rounded-lg px-3 py-1.5 text-xs ${colorClass}`}
+				class="key relative grid h-12 w-14 place-items-center rounded-lg"
 				class:on={active}
 			>
-				<ActiveIcon class="glyph h-5 w-5" />
-				<span>{name}</span>
+				<ActiveIcon class="glyph h-7 w-7" />
 			</button>
 		{/each}
 		<span class="divider my-1.5 w-px" aria-hidden="true"></span>
@@ -54,32 +53,19 @@
 	/* The tray is a rich dark brown in both themes, like a wood-grain set. */
 	.remote {
 		/* Key and dial faces: lighter wood than the tray, like the manual controls
-		   on an old CRT set (light walnut here, cream in light mode). */
-		--key-top: #6b4e3a;
-		--key-bot: #563e2e;
-		--key-down: #432f22;
-		--key-ridge: #34241a;
+		   on an old CRT set; the same in both themes. */
+		--key-top: #8c6b50;
+		--key-bot: #735740;
+		--key-down: #634a36;
+		--key-ridge: #4a3526;
+		/* Icons are carved into the wood: dark brown with a hard light edge below. */
+		--carve: #2b1a10;
 		background: linear-gradient(180deg, #4a2e1f 0%, #3a2316 50%, #2a1810 100%);
 		border: 1px solid rgb(255 255 255 / 0.12);
 		box-shadow: 0 4px 0 rgb(0 0 0 / 0.45);
 	}
-	:global(html[data-palette='paper']) .remote {
-		--key-top: #faf5ec;
-		--key-bot: #ebe2d2;
-		--key-down: #ddd2bf;
-		--key-ridge: #b9ab93;
-	}
-	/* On the walnut keys, labels are lifted toward white so they stay readable. */
-	:global(html:not([data-palette='paper'])) .remote :global(.key) > span:last-child {
-		color: color-mix(in srgb, currentColor 65%, #fff);
-	}
 	.divider {
 		background: rgb(255 255 255 / 0.15);
-	}
-	/* Text that sits on the tray itself (the dial's label) stays light enough to
-	   read on the brown in light mode too. */
-	:global(html[data-palette='paper']) .remote > :global(button:not(.key)) {
-		color: #93c5fd;
 	}
 	/* IR window: dark until a key is pressed, then a short red blink. */
 	.ir {
@@ -115,8 +101,13 @@
 			inset 0 1px 0 rgb(0 0 0 / 0.15),
 			0 1px 0 rgb(0 0 0 / 0.5);
 	}
-	.key.on :global(.glyph) {
-		filter: drop-shadow(0 0 4px currentColor);
+	.remote :global(.key),
+	.remote :global(.dial) {
+		color: var(--carve);
+	}
+	.remote :global(.key svg),
+	.remote :global(.dial svg) {
+		filter: drop-shadow(0 1px 0 rgb(255 255 255 / 0.28));
 	}
 	@media (prefers-reduced-motion: reduce) {
 		.remote :global(.key),
