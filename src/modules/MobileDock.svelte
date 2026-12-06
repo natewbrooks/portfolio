@@ -24,15 +24,15 @@
 	<!-- Styled as a TV remote: a bevelled body with rabbit-ear antenna, wooden keys with carved icons and hard shadows, and the current
 	     page's key held down. -->
 	<div class="remote relative flex items-center gap-1.5 rounded-2xl p-2">
-		<!-- Rabbit-ear antenna, drawn flat like a vector cartoon of an old CRT set. -->
+		<!-- Rabbit-ear antenna, drawn flat in vector style, like an old CRT set's. -->
 		<svg class="antenna" viewBox="0 0 48 28" aria-hidden="true">
-			<g stroke="#1a0e08" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-				<path d="M22 24 L9 5" stroke-width="4.5" />
-				<path d="M26 24 L39 5" stroke-width="4.5" />
-				<path d="M22 24 L9 5" stroke="#c9ced4" stroke-width="2" />
-				<path d="M26 24 L39 5" stroke="#c9ced4" stroke-width="2" />
-				<circle cx="9" cy="5" r="3" fill="#e4e8ec" />
-				<circle cx="39" cy="5" r="3" fill="#e4e8ec" />
+			<g stroke="#5c636a" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+				<path d="M22 24 L9 5" stroke-width="3.2" />
+				<path d="M26 24 L39 5" stroke-width="3.2" />
+				<path d="M22 24 L9 5" stroke="#c9ced4" stroke-width="2.2" />
+				<path d="M26 24 L39 5" stroke="#c9ced4" stroke-width="2.2" />
+				<circle cx="9" cy="5" r="2.6" fill="#e4e8ec" />
+				<circle cx="39" cy="5" r="2.6" fill="#e4e8ec" />
 				<path d="M15 28 A9 7 0 0 1 33 28 Z" fill="#9aa1a8" />
 				<path d="M19.5 26 A4.5 3.5 0 0 1 25 22.6" fill="none" stroke="#e4e8ec" stroke-width="1.5" />
 			</g>
