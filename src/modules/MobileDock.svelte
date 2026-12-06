@@ -74,7 +74,7 @@
 		position: absolute;
 		left: 0;
 		right: 0;
-		bottom: 6px;
+		bottom: 3px;
 		height: 3px;
 		transition: filter 0.1s ease;
 	}
