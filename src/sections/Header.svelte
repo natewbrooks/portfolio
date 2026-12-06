@@ -111,7 +111,7 @@
 <header bind:this={headerEl} class="w-full pt-4 md:pt-12 space-y-2 border-b-1 border-dark pb-2 bg-darkest z-30">
   <div class="flex items-start w-full space-x-2 px-4 lg:px-0 flex-row justify-between">
     <div class="flex min-w-0 flex-col self-stretch md:self-auto text-start">
-      <div>
+      <div class="header-glow">
       <span class="font-bold whitespace-nowrap text-[18px] min-[375px]:text-[21px] md:text-[20px] text-orange">nate w. brooks</span>
       <h1 class="text-pink font-bold">software engineer</h1>
       <h1 class="text-purple font-bold">@ <a href="http://www.gopanda.dev" target="_blank" rel="noopener noreferrer">gopanda</a></h1>
@@ -124,7 +124,7 @@
             target="_blank" 
             rel="noopener noreferrer"
             aria-label={label}
-            class={`w-fit sm:py-1 ${colorClass}`}
+            class={`icon-glow w-fit sm:py-1 ${colorClass}`}
             data-umami-event="social-click"
             data-umami-event-platform={label}
           >
@@ -206,7 +206,7 @@
     </button>
     <div class="flex shrink-0 gap-3.5 text-[23px]">
       {#each socialLinks as { icon: Icon, href, label, colorClass }}
-        <a {href} target="_blank" rel="noopener noreferrer" aria-label={label} class={colorClass} data-umami-event="social-click" data-umami-event-platform={label}><Icon /></a>
+        <a {href} target="_blank" rel="noopener noreferrer" aria-label={label} class={`icon-glow ${colorClass}`} data-umami-event="social-click" data-umami-event-platform={label}><Icon /></a>
       {/each}
     </div>
   </div>

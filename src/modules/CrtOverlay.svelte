@@ -19,7 +19,7 @@
 			canvas.height = h;
 			const ctx = canvas.getContext('2d');
 			if (!ctx) return;
-			const vig = parseFloat(getComputedStyle(canvas).getPropertyValue('--vig')) || 0.36;
+			const vig = parseFloat(getComputedStyle(canvas).getPropertyValue('--vig')) || 0.5;
 			const img = ctx.createImageData(w, h);
 			const px = img.data;
 			const rx = 0.8 * w;
@@ -29,14 +29,21 @@
 			// Darkening starts at 35% of the ellipse radius and peaks at 118%.
 			const from = 0.35;
 			const span = 1.18 - from;
+			// Tube shading on top: (16xy(1-x)(1-y))^0.2, the classic CRT shader term,
+			// darkens along every edge into rounded corners so the glass reads as curved.
+			const tube = (n: number) =>
+				Float32Array.from({ length: n }, (_, i) => ((4 * (i + 0.5)) / n * (1 - (i + 0.5) / n)) ** 0.2);
+			const tx = tube(w);
+			const ty = tube(h);
 			for (let y = 0; y < h; y++) {
 				const dy = (y + 0.5 - cy) / ry;
 				for (let x = 0; x < w; x++) {
 					const dx = (x + 0.5 - cx) / rx;
 					let t = (Math.sqrt(dx * dx + dy * dy) - from) / span;
-					if (t <= 0) continue;
-					if (t > 1) t = 1;
-					const a = vig * t * t * (3 - 2 * t) * 255;
+					t = t <= 0 ? 0 : t > 1 ? 1 : t;
+					const ell = vig * t * t * (3 - 2 * t);
+					const edge = vig * (1 - tx[x] * ty[y]);
+					const a = (1 - (1 - ell) * (1 - edge)) * 255;
 					// Triangular noise of about one output shade hides the 8-bit steps.
 					const n = (Math.random() + Math.random() - 1) * 8;
 					const v = Math.round(a + n);

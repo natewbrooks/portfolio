@@ -103,11 +103,11 @@
 
 		<!-- edge fades hint that there is more to scroll -->
 		<div
-			class="pointer-events-none absolute inset-y-0 -left-4 w-12 edge-fade-l transition-opacity md:left-0"
+			class="pointer-events-none absolute inset-y-0 -left-4 w-10 edge-fade-l transition-opacity md:left-0"
 			class:opacity-0={atStart}
 		></div>
 		<div
-			class="pointer-events-none absolute inset-y-0 -right-4 w-16 edge-fade-r transition-opacity md:right-0"
+			class="pointer-events-none absolute inset-y-0 -right-4 w-14 edge-fade-r transition-opacity md:right-0"
 			class:opacity-0={atEnd}
 		></div>
 	</div>

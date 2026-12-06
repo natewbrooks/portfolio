@@ -22,7 +22,7 @@
 	class="dock fixed inset-x-0 bottom-0 z-50 flex justify-center px-4 md:hidden"
 >
 	<div
-		class="relative flex items-stretch gap-1 rounded-2xl border border-white/10 bg-dark p-1.5 shadow-[0_8px_30px_rgba(0,0,0,0.35)]"
+		class="relative flex items-stretch gap-1 rounded-2xl border border-white/10 bg-dark p-1.5 shadow-[0_8px_30px_rgba(0,0,0,0.35),inset_0_1px_0_rgba(255,255,255,0.06)]"
 	>
 		{#each tabs as { activeIcon: ActiveIcon, name, colorClass, getIsActive, onClick, getAriaLabel }}
 			{@const active = getIsActive()}
@@ -33,9 +33,12 @@
 				aria-current={active ? 'page' : undefined}
 				data-umami-event="nav-click"
 				data-umami-event-tab={name}
-				class={`flex min-w-16 flex-col items-center gap-0.5 rounded-xl px-3 py-1.5 text-xs transition-colors ${colorClass} ${active ? 'bg-white/10' : ''}`}
+				class={`relative flex min-w-16 flex-col items-center gap-0.5 rounded-xl px-3 py-1.5 text-xs transition-colors ${colorClass} ${active ? 'bg-current/10' : ''}`}
 			>
-				<!-- Filled icons throughout; the active tab is marked by its background. -->
+				<!-- Filled icons throughout; the active tab gets a tint and a glowing bar in its own color. -->
+				{#if active}
+					<span class="absolute inset-x-4 top-0 h-0.5 rounded-full bg-current shadow-[0_0_8px_currentColor]" aria-hidden="true"></span>
+				{/if}
 				<ActiveIcon class="h-5 w-5" />
 				<span>{name}</span>
 			</button>

@@ -38,7 +38,8 @@
         icon: IconBrain,
         colorClass: "text-green",
         label: "currently learning:",
-        status: "español 🇲🇽"
+        status: "español",
+        emoji: "🇲🇽"
       },
       {
         icon: IconGame,
@@ -107,13 +108,14 @@
 
 <div class="status-strip overflow-hidden w-full relative border-t-1 border-dark pt-2">
   <Marquee class="[--duration:40s] [--gap:2rem]">
-    {#each statusItems as { icon, colorClass, label, status, subLabel }}
+    {#each statusItems as { icon, colorClass, label, status, emoji, subLabel }}
       {@const Icon = icon}
       <div class="flex space-x-2 items-center whitespace-nowrap">
         <Icon class={colorClass}/>
         <p class={colorClass}>
           <span class="">{label.toLowerCase()}</span>
           <span class="text-white">{status.toLowerCase()}</span>
+          {#if emoji}<span class="emoji-glow">{emoji}</span>{/if}
           {#if subLabel}
             <span class={colorClass}>{subLabel.toLowerCase()}</span>
           {/if}

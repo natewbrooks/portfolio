@@ -29,7 +29,7 @@ export const palettes: Palette[] = [
 			black: '#2a2c2d',
 			light: '#31353a',
 			white: '#e6e6e6',
-			orange: '#ffb86c',
+			orange: '#ffa24a',
 			pink: '#ff75b5',
 			purple: '#b084eb',
 			green: '#19f9d8',

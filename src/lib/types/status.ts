@@ -15,6 +15,8 @@ export type StatusItem = {
   label: string;
   // The answer
   status: string;
+  /** Emoji after the status, with a softer CRT glow than text */
+  emoji?: string;
   /** Optional sub-label or highlight (like "x12") */
   subLabel?: string;
 };
