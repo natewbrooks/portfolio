@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { tick } from 'svelte';
 	import { applyPalette } from '$lib/themes';
 	import { ui } from '$lib/ui.svelte';
 
@@ -11,13 +12,28 @@
 	// The new palette is revealed by a hard-edged circle growing out of the
 	// top-right corner (View Transitions). Browsers without them, and people who
 	// ask for less motion, get an instant swap.
-	function toggle() {
+	// The dock's dial turns (and its icon changes) before the reveal starts: the
+	// page is frozen as a picture while the circle grows, so a turn started at the
+	// same moment would only be seen once the circle reached the dock.
+	let turning = $state(false);
+	const TURN_MS = 350;
+
+	async function toggle() {
+		if (turning) return;
 		const next = dark ? 'paper' : 'midnight';
 		const swap = () => (ui.palette = applyPalette(next));
 		const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 		if (!document.startViewTransition || reduce) return swap();
+		if (variant === 'dock') {
+			turning = true;
+			await new Promise((r) => setTimeout(r, TURN_MS));
+		}
 		// The circle itself is a CSS animation (app.css), which every engine runs.
-		document.startViewTransition(swap);
+		document.startViewTransition(async () => {
+			swap();
+			turning = false;
+			await tick();
+		});
 	}
 </script>
 
@@ -29,27 +45,50 @@
 	data-umami-event="theme-toggle"
 	data-umami-event-to={dark ? 'light' : 'dark'}
 	class:theme-icon-btn={variant === 'icon'}
+	class:turning
 	class={variant === 'dock'
-		? 'flex min-w-14 flex-col items-center gap-0.5 rounded-xl px-2 py-1.5 text-xs text-blue'
+		? 'grid h-12 w-12 place-items-center'
 		: 'flex items-center gap-1.5 py-1 text-sm text-blue'}
 >
-	<svg viewBox="0 0 24 24" class="theme-icon h-5 w-5" aria-hidden="true">
-		<path class="moon" fill="currentColor" d="M21 14.3A9.2 9.2 0 1 1 9.7 3a8.6 8.6 0 0 0 11.3 11.3z" />
-		<g class="sun" fill="currentColor" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
-			<circle cx="12" cy="12" r="5" stroke="none" />
-			<line x1="12" y1="2" x2="12" y2="4" />
-			<line x1="12" y1="20" x2="12" y2="22" />
-			<line x1="2" y1="12" x2="4" y2="12" />
-			<line x1="20" y1="12" x2="22" y2="12" />
-			<line x1="4.9" y1="4.9" x2="6.3" y2="6.3" />
-			<line x1="17.7" y1="17.7" x2="19.1" y2="19.1" />
-			<line x1="4.9" y1="19.1" x2="6.3" y2="17.7" />
-			<line x1="17.7" y1="6.3" x2="19.1" y2="4.9" />
-		</g>
-	</svg>
+	{#if variant === 'dock'}
+		<!-- A remote's turn dial: the ridged ring turns on each press while the
+		     icon inside changes. -->
+		<span class="dial" aria-hidden="true">
+			<span class="dial-ring"></span>
+			<svg viewBox="0 0 24 24" class="theme-icon h-5 w-5" aria-hidden="true">
+				<path class="moon" fill="currentColor" d="M21 14.3A9.2 9.2 0 1 1 9.7 3a8.6 8.6 0 0 0 11.3 11.3z" />
+				<g class="sun" fill="currentColor" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
+					<circle cx="12" cy="12" r="5" stroke="none" />
+					<line x1="12" y1="2" x2="12" y2="4" />
+					<line x1="12" y1="20" x2="12" y2="22" />
+					<line x1="2" y1="12" x2="4" y2="12" />
+					<line x1="20" y1="12" x2="22" y2="12" />
+					<line x1="4.9" y1="4.9" x2="6.3" y2="6.3" />
+					<line x1="17.7" y1="17.7" x2="19.1" y2="19.1" />
+					<line x1="4.9" y1="19.1" x2="6.3" y2="17.7" />
+					<line x1="17.7" y1="6.3" x2="19.1" y2="4.9" />
+				</g>
+			</svg>
+		</span>
+	{:else}
+		<svg viewBox="0 0 24 24" class="theme-icon h-5 w-5" aria-hidden="true">
+			<path class="moon" fill="currentColor" d="M21 14.3A9.2 9.2 0 1 1 9.7 3a8.6 8.6 0 0 0 11.3 11.3z" />
+			<g class="sun" fill="currentColor" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
+				<circle cx="12" cy="12" r="5" stroke="none" />
+				<line x1="12" y1="2" x2="12" y2="4" />
+				<line x1="12" y1="20" x2="12" y2="22" />
+				<line x1="2" y1="12" x2="4" y2="12" />
+				<line x1="20" y1="12" x2="22" y2="12" />
+				<line x1="4.9" y1="4.9" x2="6.3" y2="6.3" />
+				<line x1="17.7" y1="17.7" x2="19.1" y2="19.1" />
+				<line x1="4.9" y1="19.1" x2="6.3" y2="17.7" />
+				<line x1="17.7" y1="6.3" x2="19.1" y2="4.9" />
+			</g>
+		</svg>
+	{/if}
 	<!-- Icon and label follow html[data-palette], which is set before first paint,
 	     so they are right on the first frame without waiting for scripts. -->
-	{#if variant !== 'icon'}
+	{#if variant === 'inline'}
 		<span class="label-dark">dark</span><span class="label-light">light</span>
 	{/if}
 </button>
@@ -57,6 +96,60 @@
 <style>
 	.theme-icon {
 		overflow: visible;
+	}
+	/* Dock dial: a round knob with a few grip ridges, holding the icon. The ring
+	   turns a sixth of a revolution between modes; the icon stays upright and
+	   morphs moon <-> sun. */
+	.dial {
+		position: relative;
+		display: grid;
+		place-items: center;
+		width: 40px;
+		height: 40px;
+		/* Shadows on the dial, not the ring, so they stay put while it turns. */
+		border-radius: 9999px;
+		box-shadow: 0 3px 0 rgb(0 0 0 / 0.5);
+	}
+	.dial-ring {
+		position: absolute;
+		inset: 0;
+		border-radius: 9999px;
+		background:
+			radial-gradient(circle, var(--key-top, #444) 0 40%, var(--key-bot, #333) 64%, transparent 67%),
+			repeating-conic-gradient(var(--key-ridge, #222) 0 10deg, var(--key-bot, #333) 10deg 30deg);
+		transition: transform 0.6s cubic-bezier(0.34, 1.3, 0.64, 1);
+	}
+	:global(html[data-palette='paper']) .dial-ring,
+	.turning .dial-ring {
+		transform: rotate(60deg);
+	}
+	:global(html[data-palette='paper']) .turning .dial-ring {
+		transform: none;
+	}
+	/* While turning, the dial already shows the mode it is turning to. */
+	.turning .moon,
+	:global(html[data-palette='paper']) .turning .sun {
+		transform: rotate(45deg) scale(0.7);
+		opacity: 0;
+	}
+	.turning .sun,
+	:global(html[data-palette='paper']) .turning .moon {
+		transform: none;
+		opacity: 1;
+	}
+	button:active .dial {
+		box-shadow: 0 1px 0 rgb(0 0 0 / 0.5);
+		translate: 0 2px;
+	}
+	.dial .theme-icon {
+		position: relative;
+		display: block;
+		width: 22px;
+		height: 22px;
+	}
+	/* The moon's shape sits right of its box's centre; nudge it to look centred. */
+	.dial .moon {
+		translate: -0.5px 0.5px;
 	}
 	/* Moon and sun swap with a short fade and a slight turn. */
 	.moon,
@@ -99,7 +192,7 @@
 		opacity: 1;
 	}
 	/* The dock's sun in light mode takes the name's colour. */
-	:global(html[data-palette='paper']) button:not(.theme-icon-btn) .sun {
+	:global(html[data-palette='paper']) button:not(.theme-icon-btn):not(:has(.dial)) .sun {
 		color: var(--color-orange);
 	}
 	:global(html[data-palette='paper']) .label-dark {
@@ -110,7 +203,8 @@
 	}
 	@media (prefers-reduced-motion: reduce) {
 		.moon,
-		.sun {
+		.sun,
+		.dial-ring {
 			transition: none;
 		}
 	}
