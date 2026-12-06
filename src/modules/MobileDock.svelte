@@ -3,6 +3,7 @@
 	import ThemeToggle from './ThemeToggle.svelte';
 	import IconHouse from '~icons/ph/house-bold';
 	import IconEnvelope from '~icons/ph/envelope-simple-bold';
+	import IconFile from '~icons/ph/file-text-bold';
 
 	type Tab = {
 		icon: Component;
@@ -16,8 +17,19 @@
 
 	let { tabs }: { tabs: Tab[] } = $props();
 
-	// The remote carves bolder Phosphor glyphs; the resume key keeps its own icon.
-	const KEY_ICON: Record<string, Component> = { home: IconHouse, email: IconEnvelope };
+	// The remote carves bolder Phosphor glyphs.
+	const KEY_ICON: Record<string, Component> = {
+		home: IconHouse,
+		resume: IconFile,
+		email: IconEnvelope
+	};
+	// The bar looks the same in both themes, so its paint keeps the dark-theme shades.
+	const PAINT: Record<string, string> = {
+		orange: '#FFB86C',
+		pink: '#FF75B5',
+		purple: '#B084EB',
+		blue: '#45A9F9'
+	};
 
 	// Always in view; the page has extra room at the bottom to scroll past it.
 </script>
@@ -46,7 +58,7 @@
 				<!-- A painted stripe in the tab's colour, out of the flow so the icon stays centred. -->
 				<span
 					class="stripe"
-					style:background={`var(--color-${colorClass.match(/text-(\w+)/)?.[1] ?? 'white'})`}
+					style:background={PAINT[colorClass.match(/text-(\w+)/)?.[1] ?? ''] ?? '#fff'}
 					aria-hidden="true"
 				></span>
 			</button>
