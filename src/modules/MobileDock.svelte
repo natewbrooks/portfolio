@@ -35,7 +35,7 @@
 				aria-current={active ? 'page' : undefined}
 				data-umami-event="nav-click"
 				data-umami-event-tab={name}
-				class="key relative grid h-12 w-14 place-items-center rounded-lg"
+				class="key relative grid h-12 w-14 place-items-center overflow-hidden rounded-lg"
 				class:on={active}
 			>
 				<ActiveIcon class="glyph h-7 w-7" />
@@ -72,11 +72,10 @@
 	}
 	.stripe {
 		position: absolute;
-		left: 30%;
-		right: 30%;
-		bottom: 5px;
+		left: 0;
+		right: 0;
+		bottom: 6px;
 		height: 3px;
-		border-radius: 1px;
 	}
 	.divider {
 		background: rgb(255 255 255 / 0.15);
