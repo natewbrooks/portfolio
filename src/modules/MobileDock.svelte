@@ -67,7 +67,8 @@
 		--carve: #2b1a10;
 		background: linear-gradient(180deg, #4a2e1f 0%, #3a2316 50%, #2a1810 100%);
 		border: 1px solid rgb(255 255 255 / 0.12);
-		box-shadow: 0 4px 0 rgb(0 0 0 / 0.45);
+		/* Solid, so it reads the same black over the light page as over the dark one. */
+		box-shadow: 0 4px 0 #0a0604;
 	}
 	.stripe {
 		position: absolute;
