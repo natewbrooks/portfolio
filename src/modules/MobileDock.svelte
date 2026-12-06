@@ -1,6 +1,8 @@
 <script lang="ts">
 	import type { Component } from 'svelte';
 	import ThemeToggle from './ThemeToggle.svelte';
+	import IconHouse from '~icons/ph/house-bold';
+	import IconEnvelope from '~icons/ph/envelope-simple-bold';
 
 	type Tab = {
 		icon: Component;
@@ -14,6 +16,9 @@
 
 	let { tabs }: { tabs: Tab[] } = $props();
 
+	// The remote carves bolder Phosphor glyphs; the resume key keeps its own icon.
+	const KEY_ICON: Record<string, Component> = { home: IconHouse, email: IconEnvelope };
+
 	// Always in view; the page has extra room at the bottom to scroll past it.
 </script>
 
@@ -26,6 +31,7 @@
 	<div class="remote relative flex items-center gap-1.5 rounded-2xl p-2">
 		{#each tabs as { activeIcon: ActiveIcon, name, colorClass, getIsActive, onClick, getAriaLabel }}
 			{@const active = getIsActive()}
+			{@const Glyph = KEY_ICON[name] ?? ActiveIcon}
 			<button
 				type="button"
 				onclick={onClick}
@@ -36,7 +42,7 @@
 				class="key relative grid h-12 w-14 place-items-center overflow-hidden rounded-lg"
 				class:on={active}
 			>
-				<ActiveIcon class="glyph h-7 w-7" />
+				<Glyph class="glyph h-7 w-7" />
 				<!-- A painted stripe in the tab's colour, out of the flow so the icon stays centred. -->
 				<span
 					class="stripe"
