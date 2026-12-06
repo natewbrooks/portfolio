@@ -87,10 +87,12 @@
 
 <div>
 	<div class="relative">
+		<!-- On desktop the track reaches 12px left of the column (padding puts the
+		     cards back), so glows on the first card are not clipped. -->
 		<ul
 			bind:this={track}
 			aria-label={label}
-			class="no-scrollbar -mx-4 flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 pb-3 md:mx-0 md:cursor-grab md:scroll-px-0 md:px-0"
+			class="no-scrollbar -mx-4 flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 pb-3 md:mr-0 md:-ml-3 md:cursor-grab md:scroll-pr-0 md:scroll-pl-3 md:pr-0 md:pl-3"
 			onscroll={update}
 			onpointerdown={down}
 			onpointermove={move}
@@ -103,11 +105,11 @@
 
 		<!-- edge fades hint that there is more to scroll -->
 		<div
-			class="pointer-events-none absolute inset-y-0 -left-4 w-10 edge-fade-l transition-opacity md:left-0"
+			class="pointer-events-none absolute inset-y-0 -left-4 w-10 edge-fade-l transition-opacity md:left-0 md:w-5"
 			class:opacity-0={atStart}
 		></div>
 		<div
-			class="pointer-events-none absolute inset-y-0 -right-4 w-14 edge-fade-r transition-opacity md:right-0"
+			class="pointer-events-none absolute inset-y-0 -right-4 w-14 edge-fade-r transition-opacity md:right-0 md:w-8"
 			class:opacity-0={atEnd}
 		></div>
 	</div>

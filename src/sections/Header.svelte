@@ -4,12 +4,9 @@
   import { onMount } from "svelte";
   import { getContext } from "svelte";
   import IconGithub from "~icons/mdi/github";
-  import IconMail from "~icons/mdi/email-outline";
   import IconMailFilled from "~icons/mdi/email";
-  import IconCV from "~icons/tabler/file-cv";
   import IconCVFilled from "~icons/tabler/file-cv-filled";
   import IconLinkedin from "../modules/IconLinkedinCircle.svelte";
-  import IconHome from "~icons/mdi/home-outline";
   import IconHomeFilled from "~icons/mdi/home";
   import StatusMarquee from "../modules/StatusMarquee.svelte";
   import ThemeToggle from "../modules/ThemeToggle.svelte";
@@ -55,7 +52,6 @@
   // Navigation tabs (internal)
   const navTabs = [
     {
-      icon: IconHome,
       activeIcon: IconHomeFilled,
       name: "home",
       colorClass: "text-orange border-orange",
@@ -64,7 +60,6 @@
       getAriaLabel: () => isOnHomePage ? "home page (active)" : "home page"
     },
     {
-      icon: IconCV,
       activeIcon: IconCVFilled,
       name: "resume",
       colorClass: "text-pink border-pink",
@@ -73,7 +68,6 @@
       getAriaLabel: () => isOnCvPage ? "home page" : "resume page"
     },
     {
-      icon: IconMail,
       activeIcon: IconMailFilled,
       name: "email",
       colorClass: "text-purple border-purple",
@@ -83,6 +77,30 @@
     },
   ];
   
+  // Desktop nav: one underline slides between the tabs' labels.
+  let navEl: HTMLElement;
+  let labels: HTMLElement[] = $state([]);
+  let bar = $state<{ left: number; top: number; width: number } | null>(null);
+  // Off for the first placement, so the bar appears in place instead of sliding in.
+  let slide = $state(false);
+  const activeTab = $derived(navTabs.findIndex((t) => t.getIsActive()));
+
+  /** Moves the underline under the active tab's label. */
+  function placeBar() {
+    const el = labels[activeTab];
+    if (el) bar = { left: el.offsetLeft, top: el.offsetTop + el.offsetHeight - 1, width: el.offsetWidth };
+  }
+  $effect(() => {
+    placeBar();
+    requestAnimationFrame(() => (slide = true));
+  });
+  onMount(() => {
+    // Fonts and resizes move the labels.
+    const ro = new ResizeObserver(placeBar);
+    ro.observe(navEl);
+    return () => ro.disconnect();
+  });
+
   // Mobile: once the full header has scrolled away, a compact copy pins to the
   // top. It overlays the page (fixed), so showing it never moves the content.
   let headerEl: HTMLElement;
@@ -108,10 +126,10 @@
   }
 </script>
 
-<header bind:this={headerEl} class="w-full pt-4 md:pt-12 space-y-2 border-b-1 border-dark pb-2 bg-darkest z-30">
+<header bind:this={headerEl} class="w-full pt-4 md:pt-12 space-y-2 pb-2 bg-darkest z-30">
   <div class="flex items-start w-full space-x-2 px-4 lg:px-0 flex-row justify-between">
     <div class="flex min-w-0 flex-col self-stretch md:self-auto text-start">
-      <div class="header-glow">
+      <div>
       <span class="font-bold whitespace-nowrap text-[18px] min-[375px]:text-[21px] md:text-[20px] text-orange">nate w. brooks</span>
       <h1 class="text-pink font-bold">software engineer</h1>
       <h1 class="text-purple font-bold">@ <a href="http://www.gopanda.dev" target="_blank" rel="noopener noreferrer">gopanda</a></h1>
@@ -132,8 +150,8 @@
           </a>
         {/each}
       </div>
-      <nav aria-label="Main navigation" class="mt-3 hidden flex-wrap items-center gap-x-4 gap-y-1 md:flex">
-        {#each navTabs as { icon: Icon, activeIcon: ActiveIcon, name, colorClass, getIsActive, onClick, getAriaLabel }}
+      <nav bind:this={navEl} aria-label="Main navigation" class="icon-glow relative mt-3 hidden flex-wrap items-center gap-x-4 gap-y-1 md:flex">
+        {#each navTabs as { activeIcon: ActiveIcon, name, colorClass, getIsActive, onClick, getAriaLabel }, i}
           <button
             onclick={onClick}
             aria-label={getAriaLabel()}
@@ -142,14 +160,21 @@
             data-umami-event-tab={name}
             class={`flex items-center gap-1 md:py-1 text-sm transition-colors ${colorClass}`}
           >
-            {#if getIsActive()}
-              <ActiveIcon class="h-4 w-4" />
-            {:else}
-              <Icon class="h-4 w-4" />
-            {/if}
-            <span class:underline={getIsActive()} class="underline-offset-4">{name}</span>
+            <!-- Filled icons throughout, like the dock; the active tab is underlined. -->
+            <ActiveIcon class="h-4 w-4" />
+            <!-- Server-rendered stand-in for the sliding bar, so the underline is there on first paint. -->
+            <span bind:this={labels[i]} class={!bar && getIsActive() ? 'shadow-[inset_0_-1px_0_currentColor]' : ''}>{name}</span>
           </button>
         {/each}
+        {#if bar}
+          <span
+            aria-hidden="true"
+            class="pointer-events-none absolute h-px bg-current {navTabs[activeTab]?.colorClass.split(' ')[0] ?? ''} {slide ? 'transition-[left,width,color] duration-500 ease-[var(--ease-out-quint)]' : ''}"
+            style:left="{bar.left}px"
+            style:top="{bar.top}px"
+            style:width="{bar.width}px"
+          ></span>
+        {/if}
       </nav>
     </div>
 

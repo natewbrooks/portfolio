@@ -125,9 +125,14 @@ button {
    gradient background and text-shadow, which Chromium, Firefox and Safari
    (desktop and iOS) all render identically and cheaply: no SVG filters,
    blend modes, backdrop-filter or animation. Enabled by html.crt. */
+/* Registered so a theme switch eases the CRT between palettes over the reveal
+   instead of snapping the whole screen darker or lighter at its start. */
+@property --scan { syntax: '<number>'; inherits: true; initial-value: 0.11; }
+@property --vig { syntax: '<number>'; inherits: true; initial-value: 0.56; }
 .crt-fx {
   --scan: 0.11;
   --vig: 0.56;
+  transition: --scan 1.4s, --vig 1.4s;
   position: fixed;
   top: 0;
   left: 0;
@@ -139,51 +144,27 @@ button {
   height: 100lvh;
   z-index: 45;
   pointer-events: none;
-  /* Scanlines, plus a CSS copy of the vignette so it is there on the first
-     paint. Once scripts run, the dithered canvas (CrtOverlay) takes over and
-     this copy is dropped: the canvas has no banding in Firefox. Stops follow
-     the canvas curve (smoothstep from 35% to 118% of the radius), and the two
-     linear gradients roughly follow its tube shading along the edges. */
-  background:
-    repeating-linear-gradient(
-      to bottom,
-      transparent 0,
-      transparent 2px,
-      rgba(0, 0, 0, var(--scan)) 2px,
-      rgba(0, 0, 0, var(--scan)) 3px
-    ),
-    radial-gradient(
-      ellipse 80% 80% at 50% 50%,
-      transparent 35%,
-      rgb(0 0 0 / calc(var(--vig) * 0.156)) 55.75%,
-      rgb(0 0 0 / calc(var(--vig) * 0.5)) 76.5%,
-      rgb(0 0 0 / calc(var(--vig) * 0.844)) 97.25%,
-      rgb(0 0 0 / var(--vig)) 118%
-    ),
-    linear-gradient(to right, var(--tube-stops)),
-    linear-gradient(to bottom, var(--tube-stops));
-  --tube-stops: rgb(0 0 0 / var(--vig)) 0%, rgb(0 0 0 / calc(var(--vig) * 0.35)) 3%,
-    rgb(0 0 0 / calc(var(--vig) * 0.22)) 8%, rgb(0 0 0 / calc(var(--vig) * 0.085)) 20%, transparent 50%,
-    rgb(0 0 0 / calc(var(--vig) * 0.085)) 80%, rgb(0 0 0 / calc(var(--vig) * 0.22)) 92%,
-    rgb(0 0 0 / calc(var(--vig) * 0.35)) 97%, rgb(0 0 0 / var(--vig)) 100%;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 2px,
+    rgba(0, 0, 0, var(--scan)) 2px,
+    rgba(0, 0, 0, var(--scan)) 3px
+  );
 }
-.crt-fx.drawn {
-  background:
-    repeating-linear-gradient(
-      to bottom,
-      transparent 0,
-      transparent 2px,
-      rgba(0, 0, 0, var(--scan)) 2px,
-      rgba(0, 0, 0, var(--scan)) 3px
-    );
-}
+/* The vignette is a canvas, drawn by an inline script before the first paint
+   (CrtOverlay) at dark mode's full strength, 0.56; --vig scales it from there. */
 .crt-vignette {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
+  opacity: calc(var(--vig) / 0.56);
 }
-html[data-palette="paper"] .crt-fx { --scan: 0.055; --vig: 0.16; }
+@media (prefers-reduced-motion: reduce) { .crt-fx { transition: none; } }
+/* .theme-swap: a reveal running back (ThemeToggle) heads for the other palette. */
+html[data-palette="paper"]:not(.theme-swap) .crt-fx,
+html.theme-swap:not([data-palette="paper"]) .crt-fx { --scan: 0.025; --vig: 0.1; }
 /* A cut-out in the CRT layer over the resume PDF, tracked by CvView. */
 /* Not while the page fades out or in: the resume is hidden, and the hole would show. */
 html.crt-hole:not(:has(.content-hidden, .content-fade-out)) .crt-fx {
@@ -194,6 +175,8 @@ html.crt-hole:not(:has(.content-hidden, .content-fade-out)) .crt-fx {
 html.crt body {
   text-shadow: 0 0 4px color-mix(in srgb, currentColor 55%, transparent);
 }
+/* Solid shapes (timeline dots) glow like the text around them. */
+html.crt:not([data-palette="paper"]) .crt-glow { box-shadow: 0 0 4px color-mix(in srgb, currentColor 55%, transparent); }
 /* text-shadow skips SVG, so icons glow with drop-shadow. */
 html.crt .icon-glow svg {
   filter: drop-shadow(0 0 4px color-mix(in srgb, currentColor 50%, transparent));
@@ -206,7 +189,7 @@ html.crt .send-glow:enabled {
    never glows. So text and icons get a halo in the page color instead, and the
    send button's glow goes. */
 html.crt[data-palette="paper"] { --bloom: color-mix(in srgb, var(--color-darkest) 75%, transparent); }
-html.crt[data-palette="paper"] :is(body, .header-glow, .emoji-glow) { text-shadow: 0 0 2px var(--bloom); }
+html.crt[data-palette="paper"] :is(body, .emoji-glow) { text-shadow: 0 0 2px var(--bloom); }
 html.crt[data-palette="paper"] .icon-glow svg { filter: drop-shadow(0 0 2px var(--bloom)); }
 html.crt[data-palette="paper"] .send-glow:enabled { box-shadow: none; }
 /* Browsers reset text-shadow on form controls; let tabs and buttons glow too. */
@@ -225,12 +208,6 @@ html.crt .emoji-glow { text-shadow: 0 0 3px color-mix(in srgb, currentColor 15%,
   pointer-events: none;
   background: var(--color-darkest);
   color: var(--color-white);
-  /* From the center, a radius of 71% of the box's reference size reaches the corners. */
-  animation: theme-reveal 1.4s cubic-bezier(0.33, 1, 0.68, 1) both;
-}
-@keyframes theme-reveal {
-  from { clip-path: circle(71% at 50% 50%); }
-  to { clip-path: circle(0% at 50% 50%); }
 }
 
 html { scroll-behavior: smooth; }
@@ -316,15 +293,12 @@ html.text-bright:not([data-palette="paper"]) .key-title { color: color-mix(in sr
 .avatar { filter: brightness(0.9) contrast(1.04); }
 /* The CRT vignette darkens the top edge, so lift the header back up. Filters go on
    the children, not the header itself, so the page background stays untouched. */
-html.crt:not([data-palette="paper"]) :is(header > *, .pinned-bar > div > *) { filter: brightness(1.15); }
+/* Not the marquee row: its edge fades must match the page, and brightened they glow. */
+html.crt:not([data-palette="paper"]) :is(header > :first-child, .pinned-bar > div > *) { filter: brightness(1.15); }
 /* The photo gets the same lift in both themes: in dark mode the header filter
    above supplies the 1.15, in light mode it is set here. */
 html.crt .avatar { filter: contrast(1.04); }
 html.crt[data-palette="paper"] .avatar { filter: brightness(1.15) contrast(1.04); }
-/* Name and titles: a stronger glow than body text so they stand out. */
-html.crt .header-glow {
-  text-shadow: 0 0 2px color-mix(in srgb, currentColor 50%, transparent), 0 0 8px color-mix(in srgb, currentColor 70%, transparent);
-}
 
 /* Dark mode keeps the portrait's studio backdrop, redrawn as a gradient behind
    the cut-out (no second image); light mode shows the cut-out on the page. */
@@ -350,8 +324,8 @@ html[data-palette="paper"] .text-white\/70 { color: color-mix(in oklab, var(--co
    background rather than meeting a band. */
 .edge-fade-l, .edge-fade-r {
   --edge: var(--color-darkest);
-  --edge-stops: color-mix(in srgb, var(--edge) 90%, transparent) 0%, color-mix(in srgb, var(--edge) 65%, transparent) 30%,
-    color-mix(in srgb, var(--edge) 25%, transparent) 65%, transparent 100%;
+  --edge-stops: color-mix(in srgb, var(--edge) 75%, transparent) 0%, color-mix(in srgb, var(--edge) 45%, transparent) 30%,
+    color-mix(in srgb, var(--edge) 15%, transparent) 65%, transparent 100%;
 }
 .edge-fade-l { background: linear-gradient(to right, var(--edge-stops)); }
 .edge-fade-r { background: linear-gradient(to left, var(--edge-stops)); }

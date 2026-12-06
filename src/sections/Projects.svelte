@@ -69,7 +69,7 @@
 	<!-- The whole card opens the preview (the image button is its keyboard route). -->
 	<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_noninteractive_element_interactions -->
 	<article
-		class="group flex h-full cursor-pointer flex-col overflow-hidden rounded-md bg-dark [html[data-palette=paper]_&]:bg-[color-mix(in_srgb,var(--color-light)_92%,black)]"
+		class="group flex h-full cursor-pointer flex-col overflow-hidden rounded-md bg-dark"
 		onclick={() => (open = i)}
 	>
 		<button
@@ -133,7 +133,7 @@
 					type="button"
 					aria-pressed={year === y}
 					onclick={() => (year = y)}
-					class="shrink-0 rounded px-2 py-0.5 text-xs transition-colors {year === y
+					class="shrink-0 rounded px-2 pt-[3px] pb-px text-xs transition-colors {year === y
 						? 'bg-pink text-darkest'
 						: 'text-white/65 hover:text-white'}">{y}</button
 				>

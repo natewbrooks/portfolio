@@ -13,7 +13,7 @@
 {#snippet axis(c: Company, start: string, end: string, current: boolean, last = true)}
 	<div class="relative mt-auto h-3" aria-hidden="true">
 		<span class="absolute top-[5px] left-0 h-0.5 {c.color.bg} opacity-60 {last ? '-right-3' : '-right-3'}"></span>
-		<span class="absolute top-0 left-0 h-3 w-3 rounded-full border-2 {c.color.border} {current ? 'bg-darkest' : c.color.bg}"></span>
+		<span class="absolute top-0 left-0 h-3 w-3 rounded-full border-2 {c.color.border} {c.color.text} {current ? 'bg-darkest shadow-[0_0_8px_currentColor]' : `crt-glow ${c.color.bg}`}"></span>
 	</div>
 	<div class="mt-2 flex flex-col text-xs tabular-nums">
 		<span class={c.color.text}>{fmt(start)} – {fmt(end)}</span>
@@ -39,7 +39,7 @@
 					<div class="flex flex-1 flex-col gap-1 pr-4 pb-4">
 						{@render companyName(c)}
 						<span class="key-title text-balance text-white" style:--key={c.color.css}>{r.title}</span>
-						<ClampText id="role-{i}" text={r.description} bind:open={expanded} class="text-white" />
+						<ClampText id="role-{i}" text={r.description} bind:open={expanded} class="text-white [html[data-palette=paper]_&]:text-white/80" />
 					</div>
 					{@render axis(c, r.start, r.end, r.current)}
 				</li>

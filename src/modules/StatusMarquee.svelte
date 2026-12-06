@@ -106,8 +106,9 @@
 
 </script>
 
-<div class="status-strip overflow-hidden w-full relative border-t-1 border-dark pt-2">
-  <Marquee class="[--duration:40s] [--gap:2rem]">
+<div class="status-strip overflow-hidden w-full relative rounded-md bg-dark py-2">
+  <!-- Edges fade by mask, fully clear in the outer 1rem: overlays let glyphs show through. -->
+  <Marquee class="[--duration:40s] [--gap:2rem] [mask-image:linear-gradient(to_right,transparent_1rem,#000_25%,#000_75%,transparent_calc(100%-1rem))]">
     {#each statusItems as { icon, colorClass, label, status, emoji, subLabel }}
       {@const Icon = icon}
       <div class="flex space-x-2 items-center whitespace-nowrap">
@@ -123,6 +124,4 @@
       </div>
     {/each}
   </Marquee>
-  <div class="pointer-events-none absolute inset-y-0 left-0 w-1/4 bg-gradient-to-r from-darkest"></div>
-  <div class="pointer-events-none absolute inset-y-0 right-0 w-1/4 bg-gradient-to-l from-darkest"></div>
 </div>

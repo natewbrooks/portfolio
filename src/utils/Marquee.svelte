@@ -40,7 +40,14 @@
       previousExtent = nextExtent;
     });
     observer.observe(copies[0]);
+    // The loop's clock keeps running in a background tab, so it would jump ahead
+    // on return: hold it while the page is hidden instead.
+    const hold = () => {
+      for (const copy of copies) copy.getAnimations()[0]?.[document.hidden ? "pause" : "play"]();
+    };
+    document.addEventListener("visibilitychange", hold);
     return () => {
+      document.removeEventListener("visibilitychange", hold);
       observer.disconnect();
       resumeAt = Number(copies[0].getAnimations()[0]?.currentTime ?? 0);
     };

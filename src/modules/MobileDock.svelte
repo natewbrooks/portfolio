@@ -4,7 +4,6 @@
 	import { palettes } from '$lib/themes';
 
 	type Tab = {
-		icon: Component;
 		activeIcon: Component;
 		name: string;
 		colorClass: string;
@@ -73,10 +72,10 @@
 		   over the base color. Coarse on the tray, finer on the keys. */
 		--grain-tray: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='160'%3E%3Cfilter id='g' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.006 0.22' numOctaves='3' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.1  0 0 0 0 0.05  0 0 0 0 0.02  0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23g)'/%3E%3C/svg%3E");
 		--grain-key: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='96'%3E%3Cfilter id='g' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.012 0.3' numOctaves='3' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.16  0 0 0 0 0.09  0 0 0 0 0.05  0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23g)'/%3E%3C/svg%3E");
-		background:
-			var(--grain-tray),
-			linear-gradient(180deg, #4a2e1f 0%, #3a2316 50%, #2a1810 100%);
-		background-size: 400px 160px, auto;
+		background: var(--grain-tray), linear-gradient(180deg, #4a2e1f 0%, #3a2316 50%, #2a1810 100%);
+		background-size:
+			400px 160px,
+			auto;
 		border: 1px solid rgb(255 255 255 / 0.12);
 		/* Solid, so it reads the same black over the light page as over the dark one. */
 		box-shadow: 0 4px 0 #0a0604;
@@ -96,10 +95,10 @@
 		--spring: cubic-bezier(0.25, 2.2, 0.5, 1);
 	}
 	.remote :global(.key) {
-		background:
-			var(--grain-key),
-			linear-gradient(180deg, var(--key-top), var(--key-bot));
-		background-size: 160px 96px, auto;
+		background: var(--grain-key), linear-gradient(180deg, var(--key-top), var(--key-bot));
+		background-size:
+			160px 96px,
+			auto;
 		box-shadow:
 			inset 0 1px 0 rgb(255 255 255 / 0.18),
 			0 3px 0 rgb(0 0 0 / 0.5);
@@ -111,14 +110,14 @@
 	   html[data-palette], so it is right on first paint. */
 	.remote :global(.key:active),
 	.remote :global(.key.on),
-	:global(html:not([data-palette='paper'])) .remote :global(.key.latch) {
+	:global(html:is(:not([data-palette='paper']):not(.theme-swap), .theme-swap[data-palette='paper'])) .remote :global(.key.latch) {
 		transition-duration: 0.06s;
 		transition-timing-function: ease-in;
 		transform: translateY(2px);
-		background:
-			var(--grain-key),
-			var(--key-down);
-		background-size: 160px 96px, auto;
+		background: var(--grain-key), var(--key-down);
+		background-size:
+			160px 96px,
+			auto;
 		box-shadow:
 			inset 0 1px 0 rgb(0 0 0 / 0.15),
 			0 1px 0 rgb(0 0 0 / 0.5);
