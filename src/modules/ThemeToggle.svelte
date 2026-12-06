@@ -114,7 +114,9 @@
 		position: absolute;
 		inset: 0;
 		border-radius: 9999px;
+		/* The dock's wood grain (MobileDock) over the whole knob. */
 		background:
+			var(--grain-key, none) center / 160px 96px,
 			radial-gradient(circle, var(--key-top, #444) 0 40%, var(--key-bot, #333) 64%, transparent 67%),
 			repeating-conic-gradient(var(--key-ridge, #222) 0 10deg, var(--key-bot, #333) 10deg 30deg);
 		transition: transform 0.6s cubic-bezier(0.34, 1.3, 0.64, 1);
