@@ -10,7 +10,9 @@
 				var root = document.documentElement;
 				root.classList.add('js');
 				// CRT level must match ui.svelte.ts defaults to avoid a flash of the wrong look.
-				if (new URLSearchParams(location.search).get('crt') !== 'off') root.classList.add('crt');
+				var q = new URLSearchParams(location.search);
+				if (q.get('crt') !== 'off') root.classList.add('crt');
+				if (q.get('text') !== 'classic') root.classList.add('text-bright');
 				// Saved choice first; otherwise follow the device's light/dark setting.
 				var saved = null;
 				try { saved = localStorage.getItem('nwb-palette'); } catch (e) {}

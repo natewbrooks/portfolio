@@ -38,7 +38,8 @@
         icon: IconBrain,
         colorClass: "text-green",
         label: "currently learning:",
-        status: "español 🇲🇽"
+        status: "español",
+        emoji: "🇲🇽"
       },
       {
         icon: IconGame,
@@ -105,15 +106,17 @@
 
 </script>
 
-<div class="status-strip overflow-hidden w-full relative border-t-1 border-dark pt-2">
-  <Marquee class="[--duration:40s] [--gap:2rem]">
-    {#each statusItems as { icon, colorClass, label, status, subLabel }}
+<div class="status-strip overflow-hidden w-full relative rounded-md bg-dark py-2">
+  <!-- Edges fade by mask, fully clear in the outer 1rem: overlays let glyphs show through. -->
+  <Marquee class="[--duration:40s] [--gap:2rem] [mask-image:linear-gradient(to_right,transparent_1rem,#000_25%,#000_75%,transparent_calc(100%-1rem))]">
+    {#each statusItems as { icon, colorClass, label, status, emoji, subLabel }}
       {@const Icon = icon}
       <div class="flex space-x-2 items-center whitespace-nowrap">
         <Icon class={colorClass}/>
         <p class={colorClass}>
           <span class="">{label.toLowerCase()}</span>
           <span class="text-white">{status.toLowerCase()}</span>
+          {#if emoji}<span class="emoji-glow">{emoji}</span>{/if}
           {#if subLabel}
             <span class={colorClass}>{subLabel.toLowerCase()}</span>
           {/if}
@@ -121,6 +124,4 @@
       </div>
     {/each}
   </Marquee>
-  <div class="pointer-events-none absolute inset-y-0 left-0 w-1/4 bg-gradient-to-r from-darkest"></div>
-  <div class="pointer-events-none absolute inset-y-0 right-0 w-1/4 bg-gradient-to-l from-darkest"></div>
 </div>

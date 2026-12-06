@@ -130,7 +130,7 @@
       <button 
         type="submit"
         disabled={sending}
-        class="flex items-center justify-center space-x-2 px-4 py-3 bg-purple text-darkest font-bold rounded hover:bg-purple/80 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+        class="send-glow flex items-center justify-center space-x-2 px-4 py-3 bg-purple text-darkest font-bold rounded hover:bg-purple/80 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
       >
         {#if sending}
           <span>Sending...</span>

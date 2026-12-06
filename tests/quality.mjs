@@ -43,6 +43,19 @@ await check('Person structured data', () => {
 	assert.ok(ld, 'no JSON-LD');
 	assert.equal(JSON.parse(ld[1])['@type'], 'Person');
 });
+await check('current roles count months up to today', () => {
+	const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
+	const now = new Date();
+	const found = [...html.matchAll(/([a-z]{3}) (\d{4}) – present<\/span>\s*<span[^>]*>([^<]+)<\/span>/g)];
+	assert.ok(found.length, 'no current role in the timeline');
+	for (const [, mon, year, label] of found) {
+		const months = (now.getFullYear() - Number(year)) * 12 + now.getMonth() - MONTHS.indexOf(mon) + 1;
+		const y = Math.floor(months / 12);
+		const m = months % 12;
+		const want = [y && `${y} yr${y > 1 ? 's' : ''}`, m && `${m} mo${m > 1 ? 's' : ''}`].filter(Boolean).join(' ');
+		assert.equal(label, want, `${mon} ${year}`);
+	}
+});
 await check('robots.txt and sitemap.xml', async () => {
 	const robots = await fetch(origin + '/robots.txt').then((r) => r.text());
 	assert.match(robots, /Sitemap: http/);

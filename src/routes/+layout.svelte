@@ -260,7 +260,7 @@
 
 <svelte:window bind:innerWidth={windowWidth} bind:scrollY={scrollY} />
 
-<main class="mx-auto max-w-3xl font-sans h-full w-full text-sm md:text-md pb-40 md:pb-16">
+<main class="mx-auto max-w-3xl font-sans h-full w-full text-sm md:text-md pb-28 md:pb-16">
 	<Header />
     
 	<div class="relative">
@@ -319,6 +319,11 @@
 <style>
 	.icon-animate {
 		animation: iconFadeIn 0.6s ease-out forwards;
+	}
+	/* Bigger than other icons, so a wider, brighter CRT glow. */
+	:global(html.crt:not([data-palette='paper'])) .icon-animate {
+		filter: drop-shadow(0 0 3px color-mix(in srgb, currentColor 70%, transparent))
+			drop-shadow(0 0 14px color-mix(in srgb, currentColor 60%, transparent));
 	}
 
 	@keyframes iconFadeIn {

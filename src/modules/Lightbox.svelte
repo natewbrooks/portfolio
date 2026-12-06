@@ -70,7 +70,7 @@
 		if (Math.abs(dx) > 50) go(dx < 0 ? 1 : -1);
 	}}
 >
-	<div class="panel relative flex h-full w-full max-w-4xl flex-col overflow-hidden bg-darkest md:h-auto md:max-h-full md:rounded-md md:border md:border-white/10">
+	<div class="panel relative flex h-full w-full max-w-4xl flex-col overflow-hidden bg-dark md:h-auto md:max-h-full md:rounded-md">
 		<!-- Phones: the panel fills the screen, so the whole description shows
 		     without scrolling. Old and new slides share one grid cell, so they cross over without
 		     the panel jumping. The image frame is a fixed 16:10 box it fills. -->
