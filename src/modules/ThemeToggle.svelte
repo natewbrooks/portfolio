@@ -51,10 +51,10 @@
 		: 'flex items-center gap-1.5 py-1 text-sm text-blue'}
 >
 	{#if variant === 'dock'}
-		<!-- A remote's turn dial: the ridged ring and its pointer turn half a
-		     revolution on each press while the icon inside changes. -->
+		<!-- A remote's turn dial: the ridged ring turns on each press while the
+		     icon inside changes. -->
 		<span class="dial" aria-hidden="true">
-			<span class="ring"></span>
+			<span class="dial-ring"></span>
 			<svg viewBox="0 0 24 24" class="theme-icon h-5 w-5" aria-hidden="true">
 				<path class="moon" fill="currentColor" d="M21 14.3A9.2 9.2 0 1 1 9.7 3a8.6 8.6 0 0 0 11.3 11.3z" />
 				<g class="sun" fill="currentColor" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
@@ -97,8 +97,8 @@
 	.theme-icon {
 		overflow: visible;
 	}
-	/* Dock dial: a round, ridged knob holding the icon. The ring (with its
-	   pointer) turns half a revolution between modes; the icon stays upright and
+	/* Dock dial: a round knob with a few grip ridges, holding the icon. The ring
+	   turns a sixth of a revolution between modes; the icon stays upright and
 	   morphs moon <-> sun. */
 	.dial {
 		position: relative;
@@ -106,37 +106,26 @@
 		place-items: center;
 		width: 30px;
 		height: 30px;
+		/* Shadows on the dial, not the ring, so they stay put while it turns. */
+		border-radius: 9999px;
+		box-shadow:
+			0 2px 0 rgb(0 0 0 / 0.35),
+			0 3px 6px rgb(0 0 0 / 0.25);
 	}
-	.ring {
+	.dial-ring {
 		position: absolute;
 		inset: 0;
 		border-radius: 9999px;
 		background:
-			radial-gradient(circle at 50% 38%, color-mix(in srgb, var(--color-white) 12%, var(--color-dark)) 0 58%, transparent 61%),
-			repeating-conic-gradient(color-mix(in srgb, #000 30%, var(--color-dark)) 0 5deg, color-mix(in srgb, var(--color-white) 12%, var(--color-dark)) 5deg 10deg);
-		box-shadow:
-			0 2px 0 rgb(0 0 0 / 0.35),
-			0 3px 6px rgb(0 0 0 / 0.25),
-			inset 0 1px 0 rgb(255 255 255 / 0.1);
+			radial-gradient(circle, color-mix(in srgb, var(--color-white) 12%, var(--color-dark)) 0 64%, transparent 67%),
+			repeating-conic-gradient(color-mix(in srgb, #000 30%, var(--color-dark)) 0 10deg, color-mix(in srgb, var(--color-white) 12%, var(--color-dark)) 10deg 30deg);
 		transition: transform 0.6s cubic-bezier(0.34, 1.3, 0.64, 1);
 	}
-	.ring::after {
-		content: '';
-		position: absolute;
-		top: 3px;
-		left: 50%;
-		width: 2px;
-		height: 4px;
-		margin-left: -1px;
-		border-radius: 1px;
-		background: currentColor;
-		box-shadow: 0 0 3px currentColor;
+	:global(html[data-palette='paper']) .dial-ring,
+	.turning .dial-ring {
+		transform: rotate(60deg);
 	}
-	:global(html[data-palette='paper']) .ring,
-	.turning .ring {
-		transform: rotate(180deg);
-	}
-	:global(html[data-palette='paper']) .turning .ring {
+	:global(html[data-palette='paper']) .turning .dial-ring {
 		transform: none;
 	}
 	/* While turning, the dial already shows the mode it is turning to. */
@@ -150,13 +139,19 @@
 		transform: none;
 		opacity: 1;
 	}
-	button:active .ring {
-		box-shadow: inset 0 2px 4px rgb(0 0 0 / 0.4);
+	button:active .dial {
+		box-shadow: 0 1px 0 rgb(0 0 0 / 0.35);
+		translate: 0 1px;
 	}
 	.dial .theme-icon {
 		position: relative;
+		display: block;
 		width: 16px;
 		height: 16px;
+	}
+	/* The moon's shape sits right of its box's centre; nudge it to look centred. */
+	.dial .moon {
+		translate: -0.5px 0.5px;
 	}
 	/* Moon and sun swap with a short fade and a slight turn. */
 	.moon,
@@ -211,7 +206,7 @@
 	@media (prefers-reduced-motion: reduce) {
 		.moon,
 		.sun,
-		.ring {
+		.dial-ring {
 			transition: none;
 		}
 	}
