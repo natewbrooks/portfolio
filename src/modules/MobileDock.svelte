@@ -53,9 +53,25 @@
 	}
 	/* The tray is a rich dark brown in both themes, like a wood-grain set. */
 	.remote {
+		/* Key and dial faces: lighter wood than the tray, like the manual controls
+		   on an old CRT set (light walnut here, cream in light mode). */
+		--key-top: #6b4e3a;
+		--key-bot: #563e2e;
+		--key-down: #432f22;
+		--key-ridge: #34241a;
 		background: linear-gradient(180deg, #4a2e1f 0%, #3a2316 50%, #2a1810 100%);
 		border: 1px solid rgb(255 255 255 / 0.12);
 		box-shadow: 0 4px 0 rgb(0 0 0 / 0.45);
+	}
+	:global(html[data-palette='paper']) .remote {
+		--key-top: #faf5ec;
+		--key-bot: #ebe2d2;
+		--key-down: #ddd2bf;
+		--key-ridge: #b9ab93;
+	}
+	/* On the walnut keys, labels are lifted toward white so they stay readable. */
+	:global(html:not([data-palette='paper'])) .remote :global(.key) > span:last-child {
+		color: color-mix(in srgb, currentColor 65%, #fff);
 	}
 	.divider {
 		background: rgb(255 255 255 / 0.15);
@@ -85,19 +101,19 @@
 	/* Rubber keys with hard, cartoon-style shadows (no blur): raised, and pushed
 	   down onto their shadow while held or for the current page. */
 	.remote :global(.key) {
-		background: linear-gradient(
-			180deg,
-			color-mix(in srgb, var(--color-white) 9%, var(--color-dark)),
-			color-mix(in srgb, var(--color-white) 3%, var(--color-dark))
-		);
-		box-shadow: 0 3px 0 rgb(0 0 0 / 0.5);
+		background: linear-gradient(180deg, var(--key-top), var(--key-bot));
+		box-shadow:
+			inset 0 1px 0 rgb(255 255 255 / 0.18),
+			0 3px 0 rgb(0 0 0 / 0.5);
 		transition: transform 0.1s ease, box-shadow 0.1s ease;
 	}
 	.remote :global(.key:active),
 	.remote :global(.key.on) {
 		transform: translateY(2px);
-		background: color-mix(in srgb, #000 12%, var(--color-dark));
-		box-shadow: 0 1px 0 rgb(0 0 0 / 0.5);
+		background: var(--key-down);
+		box-shadow:
+			inset 0 1px 0 rgb(0 0 0 / 0.15),
+			0 1px 0 rgb(0 0 0 / 0.5);
 	}
 	.key.on :global(.glyph) {
 		filter: drop-shadow(0 0 4px currentColor);

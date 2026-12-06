@@ -115,8 +115,8 @@
 		inset: 0;
 		border-radius: 9999px;
 		background:
-			radial-gradient(circle, color-mix(in srgb, var(--color-white) 12%, var(--color-dark)) 0 64%, transparent 67%),
-			repeating-conic-gradient(color-mix(in srgb, #000 30%, var(--color-dark)) 0 10deg, color-mix(in srgb, var(--color-white) 12%, var(--color-dark)) 10deg 30deg);
+			radial-gradient(circle, var(--key-top, #444) 0 40%, var(--key-bot, #333) 64%, transparent 67%),
+			repeating-conic-gradient(var(--key-ridge, #222) 0 10deg, var(--key-bot, #333) 10deg 30deg);
 		transition: transform 0.6s cubic-bezier(0.34, 1.3, 0.64, 1);
 	}
 	:global(html[data-palette='paper']) .dial-ring,
