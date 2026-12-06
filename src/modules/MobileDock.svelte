@@ -76,6 +76,12 @@
 		right: 0;
 		bottom: 6px;
 		height: 3px;
+		transition: filter 0.1s ease;
+	}
+	/* A held or current key sits pushed down in shadow, and its paint with it. */
+	:global(.key:active) > .stripe,
+	:global(.key.on) > .stripe {
+		filter: brightness(0.72) saturate(0.9);
 	}
 	.divider {
 		background: rgb(255 255 255 / 0.15);
