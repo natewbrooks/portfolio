@@ -136,7 +136,9 @@
 		: 'flex items-center gap-1.5 py-1 text-sm text-blue'}
 >
 	<svg viewBox="0 0 24 24" class="theme-icon {variant === 'dock' ? 'h-[22px] w-[22px]' : 'h-5 w-5'}" aria-hidden="true">
-		<path class="moon" fill="currentColor" d="M22.2 13.1A9.2 9.2 0 1 1 10.9 1.8a8.6 8.6 0 0 0 11.3 11.3z" />
+		<!-- The dock's key always shows a still moon: pushed in means dark mode. -->
+		<path class={variant === 'dock' ? '' : 'moon'} fill="currentColor" d="M22.2 13.1A9.2 9.2 0 1 1 10.9 1.8a8.6 8.6 0 0 0 11.3 11.3z" />
+		{#if variant !== 'dock'}
 		<g class="sun" fill="currentColor" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
 			<circle cx="12" cy="12" r="5" stroke="none" />
 			<line x1="12" y1="2" x2="12" y2="4" />
@@ -148,6 +150,7 @@
 			<line x1="4.9" y1="19.1" x2="6.3" y2="17.7" />
 			<line x1="17.7" y1="6.3" x2="19.1" y2="4.9" />
 		</g>
+		{/if}
 	</svg>
 	<!-- Icon and label follow html[data-palette], which is set before first paint,
 	     so they are right on the first frame without waiting for scripts.
@@ -208,14 +211,6 @@
 	}
 	:global(html:is([data-palette='paper']:not(.theme-swap), .theme-swap:not([data-palette='paper']))) .label-light {
 		display: inline;
-	}
-	/* The dock's key always shows the moon: pushed in means dark mode. */
-	:global(html) .latch .moon {
-		transform: none;
-		opacity: 1;
-	}
-	:global(html) .latch .sun {
-		opacity: 0;
 	}
 	@media (prefers-reduced-motion: reduce) {
 		.moon,
