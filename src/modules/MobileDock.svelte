@@ -21,20 +21,9 @@
 	aria-label="Main navigation"
 	class="dock fixed inset-x-0 bottom-0 z-50 flex justify-center px-4 md:hidden"
 >
-	<!-- Styled as a TV remote: a bevelled body with rabbit-ear antenna, wooden keys with carved icons and hard shadows, and the current
-	     page's key held down. -->
+	<!-- Styled as a TV remote: a wooden body, keys with carved icons and hard
+	     shadows, and the current page's key held down. -->
 	<div class="remote relative flex items-center gap-1.5 rounded-2xl p-2">
-		<!-- A telescoping antenna off the top-right corner, drawn flat: plain
-		     silver fills, no outlines or highlights. -->
-		<svg class="antenna" viewBox="0 0 40 44" aria-hidden="true">
-			<g transform="rotate(32 6 40)">
-				<rect x="3" y="36" width="6" height="6" rx="1" fill="#7f868d" />
-				<rect x="4.25" y="20" width="3.5" height="17" fill="#aeb4ba" />
-				<rect x="4.75" y="8" width="2.5" height="13" fill="#bfc5ca" />
-				<rect x="5.25" y="1" width="1.5" height="8" fill="#cdd2d6" />
-				<circle cx="6" cy="1.5" r="2" fill="#cdd2d6" />
-			</g>
-		</svg>
 		{#each tabs as { activeIcon: ActiveIcon, name, colorClass, getIsActive, onClick, getAriaLabel }}
 			{@const active = getIsActive()}
 			<button
@@ -91,15 +80,6 @@
 	:global(.key:active) > .stripe,
 	:global(.key.on) > .stripe {
 		filter: brightness(0.72) saturate(0.9);
-	}
-	/* The antenna is mounted on the right side, near the top, and leans outward. */
-	.antenna {
-		position: absolute;
-		bottom: calc(100% - 16px);
-		right: -27px;
-		width: 40px;
-		height: 44px;
-		pointer-events: none;
 	}
 	/* Rubber keys with hard, cartoon-style shadows (no blur): raised, and pushed
 	   down onto their shadow while held or for the current page. */
