@@ -87,6 +87,9 @@
     </div>
   {/each}
 </div>
+<!-- Runs during parse, before first paint: the loop follows the wall clock, so a
+     reload picks up where the strip would be instead of restarting it. -->
+{@html `<script>for(const c of document.currentScript.previousElementSibling.querySelectorAll('.marquee-copy')){const a=c.getAnimations()[0];if(a)a.currentTime=Date.now()%a.effect.getComputedTiming().duration}<\/script>`}
 <style>
   @media (prefers-reduced-motion: reduce) {
     .marquee { overflow: auto; }

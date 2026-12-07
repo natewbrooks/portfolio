@@ -74,7 +74,13 @@ export function paletteCss(): string {
 
 export function applyPalette(id: string) {
 	const palette = palettes.find((p) => p.id === id) ?? palettes[0];
-	document.documentElement.dataset.palette = palette.id;
+	const root = document.documentElement;
+	// Swap colors at once: Firefox can play a color transition at the end of the
+	// reveal, blinking the old palette (.palette-snap in app.css).
+	root.classList.add('palette-snap');
+	root.dataset.palette = palette.id;
+	getComputedStyle(root).color;
+	root.classList.remove('palette-snap');
 	try {
 		localStorage.setItem(PALETTE_STORAGE_KEY, palette.id);
 	} catch {
