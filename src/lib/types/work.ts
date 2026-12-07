@@ -28,7 +28,7 @@ const gopandaInternRole: Role = {
 const gopandaSweRole: Role = {
   title: "Software Engineer",
   date: { start: "Jun 2026", end: "Present" },
-  description: "Build features end to end for a live auction marketplace with 25,000+ users and six-figure revenue, across web, iOS, and Android. Contribute across the stack, from payments and real-time bidding over WebSockets to SMS notifications, VIP auction gating, and the admin tools the operations team runs the platform from. Review pull requests, perform QA, support deployments, and help onboard interns."
+  description: "Build features end to end for a live platform with 25,000+ users, across web, iOS, and Android. Contribute across the stack, from payments and live interactions over WebSockets and Redis pub/sub to SMS notifications, tiered access, and the admin tools the operations team runs the platform from. Review pull requests, perform QA, support deployments, and help onboard interns."
 };
 
 const gopandaRoles: Role[] = isPromoted
