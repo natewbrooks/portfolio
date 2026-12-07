@@ -37,8 +37,8 @@
 	<p>
 		I'm a software engineer with a background in full-stack development, cybersecurity, cloud infrastructure, and
 		systems architecture. At <a href="#work" class="text-green link-dots">GoPanda</a>, I
-		build features for a live auction marketplace with 25,000+ users and six-figure revenue, review
-		pull requests, and perform QA. My work includes real-time bidding, payment integrations, administrative tools, and
+		build features for a live platform with 25,000+ users, review
+		pull requests, and perform QA. My work includes real-time interactions, payment integrations, administrative tools, and
 		customer-facing features.
 	</p>
 {/snippet}
