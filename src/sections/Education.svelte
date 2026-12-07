@@ -4,7 +4,7 @@
 </script>
 
 <section id="school">
-	<SectionHeader title="education" color="text-orange" count={education.length} />
+	<SectionHeader title="education" color="text-blue" count={education.length} />
 	<ul class="flex flex-col gap-3">
 		{#each education as edu, i}
 			<li class="border-l-2 border-blue pl-4">
