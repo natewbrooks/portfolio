@@ -28,7 +28,7 @@ const gopandaInternRole: Role = {
 const gopandaSweRole: Role = {
   title: "Software Engineer",
   date: { start: "Jun 2026", end: "Present" },
-  description: "Build features end to end for a live platform with 25,000+ users, across web, iOS, and Android. Contribute across the stack, from payments and live interactions over WebSockets and Redis pub/sub to SMS notifications, tiered access, and the admin tools the operations team runs the platform from. Review pull requests, perform QA, support deployments, and help onboard interns."
+  description: "First employee, helping build the platform from scratch through launch to 25,000+ users across web, iOS, and Android. Plan and collaborate across the React web and mobile apps, backend architecture, and third-party integrations, plus code review, QA, and onboarding interns."
 };
 
 const gopandaRoles: Role[] = isPromoted
@@ -53,7 +53,7 @@ export const workExperience: WorkItem[] = [
         title: "Product Management & Cloud Intern",
         date: { start: "Jun 2025", end: "Aug 2025" },
         description:
-          "Architected and built a proprietary, policy compliant full-stack automation platform for FortiGate configuration and isolated network provisioning."
+          "Owned an end-to-end project, architecting and building a policy-compliant full-stack platform that automates firewall configuration and isolated network provisioning with Terraform, FastAPI, and Svelte."
       }
     ]
   },
@@ -67,7 +67,7 @@ export const workExperience: WorkItem[] = [
         title: "Security & Operations Intern",
         date: { start: "May 2024", end: "May 2025" },
         description:
-          "Oversaw the Network Operations Center (NOC) board by proactively and reactively addressing automated cybersecurity alerts from clients, ensuring the integrity and security of their networks."
+          "Monitored client infrastructure in the NOC, handling 250+ tickets a week, and supported security audits and Microsoft 365 administration."
       }
     ]
   },

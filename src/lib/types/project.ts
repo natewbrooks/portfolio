@@ -99,7 +99,7 @@ export const projects: Project[] = [
   },
   {
     name: 'Houvra',
-    description: 'Cross-platform shared timesheets for teams: weekly sheets with a running timer, live progress toward target hours and pay, threaded comments with GitHub issue and PR links, and full-markdown notes. Fastify/TypeScript API on PostgreSQL and Redis with BullMQ workers and WebSocket realtime, one SvelteKit codebase shipping as a web PWA and native Tauri desktop app for Linux, Windows, and macOS.',
+    description: 'Timesheet platform for contractors and organizations tracking work across multiple clients and projects, with live timers and progress toward target hours and pay. Ships as a web PWA and Tauri desktop app.',
     year: 2026,
     link: 'https://www.houvra.com',
     technologies: [TECH.Svelte, TECH.Typescript, TECH.Node, TECH.PostgreSQL, TECH.Docker],
@@ -117,7 +117,7 @@ export const projects: Project[] = [
   },
   {
     name: 'GrubGuessr',
-    description: 'An IOS game where you guess which FDC branded food item has higher calories. Similar to the gameplay of The Higher Lower Game.',
+    description: 'iOS game for guessing and comparing foods\' nutritional values, built in Swift and SwiftUI with a FastAPI backend on USDA data.',
     year: 2025,
     link: 'https://github.com/natewbrooks/grubguesser-backend',
     technologies: [TECH.Swift, TECH.Python, TECH.FastAPI],
@@ -153,7 +153,7 @@ export const projects: Project[] = [
   },
   {
     name: 'JOUST',
-    description: '3D jousting game with side-scroll and perspective combat.',
+    description: 'Physics-based, pixel-styled jousting game in Three.js with custom GLSL shaders.',
     year: 2025,
     link: 'https://github.com/natewbrooks/JOUST',
     technologies: [TECH.React, TECH.Threejs, TECH.Tailwind],

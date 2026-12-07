@@ -57,7 +57,7 @@
         icon: IconMusic,
         colorClass: "text-green",
         label: "favorite song:",
-        status: "nuestra canción"
+        status: "shabadabada - ov7"
       }
     );
 
