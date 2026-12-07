@@ -116,14 +116,6 @@
     io.observe(headerEl);
     return () => io.disconnect();
   });
-
-  function handleProfileClick() {
-    if (isOnCvPage || isOnMailPage) {
-      navigateToHome?.();
-    } else {
-      navigateToCv?.();
-    }
-  }
 </script>
 
 <header bind:this={headerEl} class="w-full pt-4 md:pt-12 space-y-2 pb-2 bg-darkest z-30">
@@ -186,21 +178,15 @@
            the page column on its right; where the margin is too narrow for that
            (under lg), it sits on the photo's left instead. -->
       <div class="absolute top-0 right-full mr-1 hidden md:block lg:right-auto lg:left-full lg:mr-0 lg:ml-2"><ThemeToggle variant="icon" /></div>
-      <button
-        onclick={handleProfileClick}
-        data-umami-event="profile-pic-click"
-        class="relative z-10 cursor-pointer"
-      >
-        <img
-          src={avatar}
-          class="avatar block w-[133px] h-[166px] min-[375px]:w-[163px] min-[375px]:h-[204px] md:w-[125px] md:h-[156px] select-none"
-          draggable="false"
-          alt="profile pic"
-          width="163"
-          height="204"
-          loading="eager"
-        />
-      </button>
+      <img
+        src={avatar}
+        class="avatar relative z-10 block w-[133px] h-[166px] min-[375px]:w-[163px] min-[375px]:h-[204px] md:w-[125px] md:h-[156px] select-none"
+        draggable="false"
+        alt="profile pic"
+        width="163"
+        height="204"
+        loading="eager"
+      />
     </div>
   </div>
 

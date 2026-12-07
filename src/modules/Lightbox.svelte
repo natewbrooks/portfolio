@@ -56,6 +56,24 @@
 	});
 </script>
 
+{#snippet info(p: Project)}
+	<div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+		<span class="font-bold {yearColor(p.year)}">{p.year}</span>
+		<span class="font-bold text-white">{p.name}</span>
+		<span class="flex gap-1.5 text-white/65">
+			{#each p.technologies as t}
+				<TechIcon tech={t} class="h-4 w-4" />
+			{/each}
+		</span>
+	</div>
+	<p class="text-white/65">{p.description}</p>
+	{#if p.link}
+		<a href={p.link} target="_blank" rel="noopener noreferrer" class="flex w-fit items-center gap-1 text-sm {yearColor(p.year)} hover:underline"
+			>visit <IconOpen class="h-3.5 w-3.5" /></a
+		>
+	{/if}
+{/snippet}
+
 <div
 	class="lightbox fixed inset-0 z-[100] flex items-center justify-center bg-[rgb(0_0_0/0.85)] md:p-8 md:backdrop-blur-sm"
 	role="dialog"
@@ -75,6 +93,14 @@
 		     without scrolling. Old and new slides share one grid cell, so they cross over without
 		     the panel jumping. The image frame is a fixed 16:10 box it fills. -->
 		<div class="grid min-h-0 flex-1 overflow-hidden [&>*]:[grid-area:1/1] md:flex-none">
+			<!-- Desktop: every project stacked invisibly in the same cell, so the panel
+			     is always as tall as the longest description and never resizes. -->
+			{#each items as p}
+				<div class="invisible hidden flex-col md:flex" aria-hidden="true">
+					<div class="aspect-[16/10] max-h-[60vh] w-full shrink-0"></div>
+					<div class="flex min-h-36 flex-col gap-2 p-4">{@render info(p)}</div>
+				</div>
+			{/each}
 			{#key index}
 				<div class="flex min-h-0 flex-col pt-[env(safe-area-inset-top)] md:pt-0" in:slide={{ from: dir }} out:slide={{ from: -dir }}>
 					<div class="img-skeleton relative aspect-[16/10] max-h-[60vh] w-full shrink-0 overflow-hidden bg-dark">
@@ -88,21 +114,7 @@
 						/>
 					</div>
 					<div class="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto p-4 md:min-h-36 md:flex-none">
-						<div class="flex flex-wrap items-center gap-x-3 gap-y-1">
-							<span class="font-bold {yearColor(project.year)}">{project.year}</span>
-							<span class="font-bold text-white">{project.name}</span>
-							<span class="flex gap-1.5 text-white/65">
-								{#each project.technologies as t}
-									<TechIcon tech={t} class="h-4 w-4" />
-								{/each}
-							</span>
-						</div>
-						<p class="text-white/65">{project.description}</p>
-						{#if project.link}
-							<a href={project.link} target="_blank" rel="noopener noreferrer" class="flex w-fit items-center gap-1 text-sm {yearColor(project.year)} hover:underline"
-								>visit <IconOpen class="h-3.5 w-3.5" /></a
-							>
-						{/if}
+						{@render info(project)}
 					</div>
 				</div>
 			{/key}

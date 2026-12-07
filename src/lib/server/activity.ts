@@ -1,4 +1,4 @@
-import { currentListening, favoritePodcastProxy, topTrackWeekBestEffort } from '$lib/server/spotify';
+import { currentListening, topTrackWeekBestEffort } from '$lib/server/spotify';
 import { getCommitsThisMonth, getCurrentStreakDays } from '$lib/server/github';
 
 // Live activity for the status strip, served from memory so pages never wait on
@@ -6,7 +6,7 @@ import { getCommitsThisMonth, getCurrentStreakDays } from '$lib/server/github';
 // (briefly) when the server has nothing yet, e.g. right after a cold start.
 
 export type Activity = {
-	spotify: { listening?: unknown; topWeek?: unknown; podcast?: unknown };
+	spotify: { listening?: unknown; topWeek?: unknown };
 	github: { commitsThisMonth?: number; currentStreak?: number };
 };
 
@@ -15,7 +15,6 @@ type Source = { key: string; ttl: number; load: () => Promise<unknown> };
 const SOURCES: Source[] = [
 	{ key: 'listening', ttl: 20_000, load: currentListening },
 	{ key: 'topWeek', ttl: 300_000, load: topTrackWeekBestEffort },
-	{ key: 'podcast', ttl: 1_800_000, load: favoritePodcastProxy },
 	{ key: 'commitsThisMonth', ttl: 300_000, load: getCommitsThisMonth },
 	{ key: 'currentStreak', ttl: 300_000, load: getCurrentStreakDays }
 ];
@@ -64,7 +63,7 @@ export async function getActivity(budgetMs = 150): Promise<Activity> {
 	const value = (key: string) => store.get(key)?.value;
 	const spotify: Activity['spotify'] = {};
 	const github: Activity['github'] = {};
-	for (const key of ['listening', 'topWeek', 'podcast'] as const) {
+	for (const key of ['listening', 'topWeek'] as const) {
 		if (store.has(key)) spotify[key] = value(key);
 	}
 	if (store.has('commitsThisMonth')) github.commitsThisMonth = value('commitsThisMonth') as number;

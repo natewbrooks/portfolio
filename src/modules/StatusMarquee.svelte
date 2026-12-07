@@ -10,6 +10,7 @@
   import IconFire from "~icons/mdi/fire";
   import IconBrain from "~icons/mdi/brain";
   import IconGame from "~icons/solar/gamepad-bold";
+  import IconMusic from "~icons/mdi/music";
 
   type SpotifySummary = {
     listening?: {
@@ -18,7 +19,6 @@
       artists: string[];
       source: "now-playing" | "last-played";
     };
-    podcast?: any;
     topWeek?: any;
   };
 
@@ -46,6 +46,18 @@
         colorClass: "text-purple",
         label: "favorite game:",
         status: "super smash bros. melee"
+      },
+      {
+        icon: IconPodcast,
+        colorClass: "text-purple",
+        label: "favorite podcast:",
+        status: "the yard"
+      },
+      {
+        icon: IconMusic,
+        colorClass: "text-orange",
+        label: "favorite song:",
+        status: "nuestra canción"
       }
     );
 
@@ -57,15 +69,6 @@
         label: spotify.listening.isPlaying ? "listening to:" : "last played:",
         status: spotify.listening.name,
         subLabel: artists.length ? `- ${artists.join(", ")}` : undefined
-      });
-    }
-
-    if (spotify?.podcast?.name) {
-      items.push({
-        icon: IconPodcast,
-        colorClass: "text-purple",
-        label: "favorite podcast:",
-        status: spotify.podcast.name
       });
     }
 
