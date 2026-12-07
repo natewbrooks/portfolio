@@ -33,7 +33,7 @@
 
 	onMount(() => {
 		const missing =
-			['listening', 'topWeek', 'podcast'].some((k) => spotify[k] == null) ||
+			['listening', 'topWeek'].some((k) => spotify[k] == null) ||
 			['commitsThisMonth', 'currentStreak'].some((k) => github[k] == null);
 		if (!missing) return;
 		const controller = new AbortController();

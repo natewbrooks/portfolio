@@ -9,7 +9,6 @@
   type SpotifyData = {
     listening?: any;
     topWeek?: any;
-    podcast?: any;
   };
 
   type GitHubData = {

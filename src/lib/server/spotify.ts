@@ -223,22 +223,3 @@ async function _topTrackWeekBestEffort() {
 export function topTrackWeekBestEffort() {
   return cached("top-week", 300_000, _topTrackWeekBestEffort);
 }
-
-async function _favoritePodcastProxy() {
-  const data = await spotifyFetch<any>(`/me/shows?limit=1`);
-  const show = data?.items?.[0]?.show;
-  if (!show) return null;
-
-  return {
-    name: show.name,
-    url: show.external_urls?.spotify ?? "",
-    publisher: show.publisher,
-    image: show.images?.[0]?.url,
-    note: "Spotify does not expose 'most listened podcast' via Web API. This is your first saved show."
-  };
-}
-
-/** Cached 30min; serves stale data on Spotify rate limits. */
-export function favoritePodcastProxy() {
-  return cached("podcast", 1_800_000, _favoritePodcastProxy);
-}
