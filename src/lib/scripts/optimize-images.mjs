@@ -63,14 +63,10 @@ await Promise.all(
   })
 );
 // The header photo: the portrait with its background removed (the cut-out in
-// src/lib/assets was made once with a segmentation model from nate.jpg). It
-// renders up to 150px wide on mobile; keep 2x resolution. Cropped at the
-// bottom just above where the jacket closes over the tie.
-const cutout = "src/lib/assets/nate-cutout.png";
-const { width: cutW = 0, height: cutH = 0 } = await sharp(cutout).metadata();
-await sharp(cutout)
-  .extract({ left: 0, top: 0, width: cutW, height: Math.round(cutH * 0.845) })
-  .resize({ width: 300, withoutEnlargement: true })
+// src/lib/assets was made once with a segmentation model). It renders up to
+// 189px wide on mobile; keep 2x resolution.
+await sharp("src/lib/assets/nate-cutout.png")
+  .resize({ width: 380, withoutEnlargement: true })
   .webp({ quality: 80, alphaQuality: 90 })
   .toFile(path.join(OUT_DIR, "nate-avatar.webp"));
 // The same avatar, inlined into the page (Header imports it with ?inline) so it
