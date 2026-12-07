@@ -43,7 +43,7 @@
       },
       {
         icon: IconGame,
-        colorClass: "text-purple",
+        colorClass: "text-pink",
         label: "favorite game:",
         status: "super smash bros. melee"
       },
@@ -55,7 +55,7 @@
       },
       {
         icon: IconMusic,
-        colorClass: "text-orange",
+        colorClass: "text-blue",
         label: "favorite song:",
         status: "nuestra canción"
       }
@@ -76,7 +76,7 @@
       const artists = Array.isArray(spotify.topWeek.artists) ? spotify.topWeek.artists : [];
       items.push({
         icon: IconTrophy,
-        colorClass: "text-blue",
+        colorClass: "text-pink",
         label: "song of the week:",
         status: spotify.topWeek.name,
         subLabel: artists.length ? `- ${artists.join(", ")}` : undefined
