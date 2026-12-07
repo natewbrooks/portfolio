@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Nathaniel Brooks Resume</title>
+<!-- Print: chromium --headless --no-pdf-header-footer --print-to-pdf=resume.pdf resume.html -->
+<style>
+  @font-face {
+    font-family: "Lexend";
+    src: url("Lexend.ttf") format("truetype");
+    font-weight: 100 900;
+  }
+  @page { size: letter; margin: 0; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { background: #fffefb; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    width: 8.5in;
+    height: 11in;
+    padding: 0.45in 0.65in;
+    font-family: "Lexend", sans-serif;
+    font-weight: 300;
+    font-size: 9.4pt;
+    line-height: 1.38;
+    color: #1c1c1c;
+  }
+  a { color: inherit; text-decoration: none; }
+
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding-bottom: 8pt;
+    border-bottom: 1pt solid #1c1c1c;
+  }
+  h1 { font-size: 21pt; font-weight: 500; letter-spacing: 0.14em; line-height: 1.1; }
+  .title { margin-top: 5pt; font-size: 7.6pt; font-weight: 600; letter-spacing: 0.3em; color: #7a7a7a; }
+  .contact { text-align: right; font-size: 8.6pt; line-height: 1.65; color: #444; }
+
+  h2 {
+    margin: 12pt 0 6pt;
+    padding-bottom: 4pt;
+    border-bottom: 0.5pt solid #ddd;
+    font-size: 7.5pt;
+    font-weight: 700;
+    letter-spacing: 0.3em;
+  }
+  .row { display: flex; justify-content: space-between; align-items: baseline; }
+  .row + ul, .row + p { margin-top: 2pt; }
+  .job + .job { margin-top: 6pt; }
+  .name { font-weight: 600; font-size: 10.6pt; }
+  .role { font-size: 10.6pt; color: #444; }
+  .date { font-size: 7.6pt; letter-spacing: 0.12em; color: #888; }
+
+  .context { margin-top: 2pt; color: #555; }
+  .context + ul { margin-top: 3pt; }
+  ul { list-style: none; }
+  li { position: relative; padding-left: 11pt; }
+  li + li { margin-top: 1.5pt; }
+  li::before { content: "•"; position: absolute; left: 1pt; }
+
+  .project + .project { margin-top: 3.5pt; }
+  .project b, .skills b { font-weight: 600; }
+
+  .edu .name, .edu .role { font-size: 9.6pt; }
+  .skills { display: grid; grid-template-columns: 1.15in 1fr; row-gap: 3pt; }
+</style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>NATHANIEL W. BROOKS</h1>
+      <div class="title">SOFTWARE ENGINEER</div>
+    </div>
+    <div class="contact">
+      <a href="https://natewbrooks.com">natewbrooks.com</a><br />
+      <a href="https://github.com/natewbrooks">github.com/natewbrooks</a><br />
+      <a href="mailto:natewbrooks@gmail.com">natewbrooks@gmail.com</a>
+    </div>
+  </header>
+
+  <h2>EXPERIENCE</h2>
+  <div class="job">
+    <div class="row">
+      <div><span class="name">GoPanda</span> <span class="role">- Full Stack Engineer</span></div>
+      <span class="date">NOV 2025 - PRESENT</span>
+    </div>
+    <p class="context">Early engineer on a live auction marketplace with 25,000+ users and six-figure revenue.</p>
+    <ul>
+      <li>Ship production full-stack features across React/TypeScript web and React Native mobile clients, maintaining both builds in tandem on a Node/Express/Sequelize backend with PostgreSQL.</li>
+      <li>Architect real-time features on WebSockets with Redis pub/sub for horizontal scaling, and offload heavy processing to Redis-backed job queues to keep API responses fast.</li>
+      <li>Build and maintain bespoke internal admin tooling with live-updating operational views, providing real-time visibility into platform activity.</li>
+      <li>Expand unit and containerized integration test coverage, and review teammates' pull requests to keep releases stable.</li>
+    </ul>
+  </div>
+  <div class="job">
+    <div class="row">
+      <div><span class="name">Fortinet Federal</span> <span class="role">- Product Management &amp; Cloud Intern</span></div>
+      <span class="date">JUN - AUG 2025</span>
+    </div>
+    <ul>
+      <li>Owned one end-to-end project: architected and built a policy-compliant full-stack automation platform for firewall configuration and isolated network provisioning.</li>
+      <li>Implemented infrastructure-as-code with Terraform, backed by FastAPI services and a Svelte frontend.</li>
+      <li>Led system design and UI/UX within federal compliance frameworks including FedRAMP, ZTNA, SASE, CMMC, and NIST.</li>
+    </ul>
+  </div>
+  <div class="job">
+    <div class="row">
+      <div><span class="name">Kite Technology Group</span> <span class="role">- Security &amp; Operations Intern</span></div>
+      <span class="date">MAY 2024 - MAY 2025</span>
+    </div>
+    <ul>
+      <li>Monitored client infrastructure in NOC operations, handling 250+ tickets a week and proactively addressing issues such as low disk space, UPS battery failures, and internet outages to keep clients online.</li>
+      <li>Supported security and compliance audits through internal cybersecurity training campaign deployment and documentation.</li>
+      <li>Maintained clients' Microsoft 365 environments using Azure, Intune, and Entra.</li>
+    </ul>
+  </div>
+
+  <h2>PERSONAL PROJECTS</h2>
+  <p class="project"><b><a href="https://www.houvra.com">Houvra</a></b> - Shared team timesheets with a running timer, live progress toward target hours and pay, threaded comments linking GitHub issues and PRs, and markdown notes. Fastify/TypeScript API on PostgreSQL and Redis with BullMQ workers and WebSocket realtime, one SvelteKit codebase shipping as a PWA and Tauri desktop app.</p>
+  <p class="project"><b>Spark</b> - Real-time matchmaking with live user queues, session orchestration, and WebSocket messaging on a FastAPI and PostgreSQL backend with a React frontend.</p>
+  <p class="project"><b>Joust</b> - Physics-based, pixel-styled jousting game in Three.js with custom GLSL/WebGL shaders, dynamic camera transitions, and real-time collision.</p>
+  <p class="project"><b>Caption Creators</b> - Round-based multiplayer captioning game using AI-generated prompts and the YouTube API to serve videos, built with Next.js and MySQL.</p>
+  <p class="project"><b>GrubGuesser</b> - SwiftUI game for guessing and comparing foods' nutritional values, built in MVVM with a FastAPI backend serving USDA FoodData Central data.</p>
+
+  <h2>TECHNICAL SKILLS</h2>
+  <div class="skills">
+    <b>Languages</b><span>TypeScript, JavaScript, Java, Python, Swift, SQL</span>
+    <b>Frontend</b><span>React, React Native, Svelte 5 / SvelteKit, Next.js, TailwindCSS, Three.js, SwiftUI</span>
+    <b>Backend</b><span>Node.js, Express, Fastify, FastAPI, WebSockets, Redis queues</span>
+    <b>Data &amp; Infra</b><span>PostgreSQL, MySQL, Redis, Sequelize, Drizzle, AWS, Docker, Terraform, Tauri</span>
+  </div>
+
+  <h2>EDUCATION</h2>
+  <div class="row edu">
+    <div><span class="name">Towson University</span> <span class="role">- B.S. in Computer Science</span></div>
+    <span class="date">3.82 GPA</span>
+  </div>
+</body>
+</html>

@@ -80,14 +80,16 @@
             </a>
         </div>
     </div>
-    <!-- No viewer toolbar: it slid the document down 56px after load (a layout
-         shift), and the download / new-tab buttons above already cover it. -->
+    <!-- Desktop: the viewer has the page's own shape and fits it whole (view=Fit),
+         so the resume never scrolls inside it. No viewer toolbar: it slid the
+         document down 56px after load (a layout shift), and the download /
+         new-tab buttons above already cover it. -->
     <div
       bind:this={pdf}
-      class="flex w-full flex-col {mode === 'embed' ? 'min-h-[80vh] flex-1' : mode === 'auto' ? 'md:min-h-[80vh]' : ''}"
+      class="flex flex-col {mode === 'embed' ? 'w-full aspect-[8.5/11]' : mode === 'auto' ? 'w-full md:min-h-[80vh]' : 'w-full'}"
     >
       {#if mode === "embed"}
-        <embed src={`${pdfUrl}#toolbar=0&navpanes=0&view=FitH`} type="application/pdf" class="w-full flex-1 rounded-sm" style="min-height: 80vh;">
+        <embed src={`${pdfUrl}#toolbar=0&navpanes=0&view=Fit`} type="application/pdf" class="w-full flex-1 rounded-sm">
       {:else}
         <a
           href={pdfUrl}
