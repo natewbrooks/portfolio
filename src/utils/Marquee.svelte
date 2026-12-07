@@ -17,9 +17,12 @@
 
   onMount(() => {
     const copies = [...container.querySelectorAll<HTMLElement>('.marquee-copy')];
-    for (const copy of copies) {
-      const running = copy.getAnimations()[0];
-      if (running) running.currentTime = resumeAt;
+    // First load keeps the clock the server-rendered strip already started.
+    if (resumeAt) {
+      for (const copy of copies) {
+        const running = copy.getAnimations()[0];
+        if (running) running.currentTime = resumeAt;
+      }
     }
     const extent = () => vertical ? copies[0].offsetHeight : copies[0].offsetWidth;
     let previousExtent = extent();
