@@ -112,11 +112,11 @@
 			transform 0.4s var(--spring),
 			box-shadow 0.4s var(--spring);
 	}
-	/* The theme key latches: it stays pushed in while dark mode is on. Driven by
+	/* The theme key latches: it stays pushed in while light mode is on. Driven by
 	   html[data-palette], so it is right on first paint. */
 	.remote :global(.key:active),
 	.remote :global(.key.on),
-	:global(html:is(:not([data-palette='paper']):not(.theme-swap), .theme-swap[data-palette='paper'])) .remote :global(.key.latch) {
+	:global(html:is([data-palette='paper']:not(.theme-swap), .theme-swap:not([data-palette='paper']))) .remote :global(.key.latch) {
 		transition-duration: 0.06s;
 		transition-timing-function: ease-in;
 		transform: translateY(2px);
