@@ -180,10 +180,10 @@
       <div class="absolute top-0 right-full mr-1 hidden md:block lg:right-auto lg:left-full lg:mr-0 lg:ml-2"><ThemeToggle variant="icon" /></div>
       <img
         src={avatar}
-        class="avatar relative z-10 block w-[133px] h-[166px] min-[375px]:w-[163px] min-[375px]:h-[204px] md:w-[125px] md:h-[156px] select-none"
+        class="avatar relative z-10 block w-[146px] h-[158px] min-[375px]:w-[172px] min-[375px]:h-[186px] min-[390px]:w-[189px] min-[390px]:h-[204px] md:w-[144px] md:h-[156px] select-none"
         draggable="false"
         alt="profile pic"
-        width="163"
+        width="189"
         height="204"
         loading="eager"
       />

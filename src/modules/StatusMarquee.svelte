@@ -43,7 +43,7 @@
       },
       {
         icon: IconGame,
-        colorClass: "text-purple",
+        colorClass: "text-pink",
         label: "favorite game:",
         status: "super smash bros. melee"
       },
@@ -55,7 +55,7 @@
       },
       {
         icon: IconMusic,
-        colorClass: "text-orange",
+        colorClass: "text-green",
         label: "favorite song:",
         status: "nuestra canción"
       }
@@ -65,7 +65,7 @@
       const artists = Array.isArray(spotify.listening.artists) ? spotify.listening.artists : [];
       items.push({
         icon: IconSpotify,
-        colorClass: "text-green",
+        colorClass: "text-blue",
         label: spotify.listening.isPlaying ? "listening to:" : "last played:",
         status: spotify.listening.name,
         subLabel: artists.length ? `- ${artists.join(", ")}` : undefined
@@ -76,7 +76,7 @@
       const artists = Array.isArray(spotify.topWeek.artists) ? spotify.topWeek.artists : [];
       items.push({
         icon: IconTrophy,
-        colorClass: "text-blue",
+        colorClass: "text-pink",
         label: "song of the week:",
         status: spotify.topWeek.name,
         subLabel: artists.length ? `- ${artists.join(", ")}` : undefined
@@ -86,7 +86,7 @@
     if (github?.commitsThisMonth) {
       items.push({
         icon: IconCommit,
-        colorClass: "text-purple",
+        colorClass: "text-orange",
         label: "commits this month:",
         status: String(github.commitsThisMonth)
       });
@@ -95,7 +95,7 @@
     if (github?.currentStreak) {
       items.push({
         icon: IconFire,
-        colorClass: "text-orange",
+        colorClass: "text-pink",
         label: "current commit streak:",
         status: `${github.currentStreak} days`
       });
