@@ -158,7 +158,7 @@ export const projects: Project[] = [
     imgFull: 'images/lexicalanalyzer.webp',
   },
   {
-    name: 'Updated Porfolio Website',
+    name: 'Updated Portfolio Website',
     description: 'Minimal portfolio with resume and stats tracked via API',
     year: 2025,
     link: 'https://github.com/natewbrooks/portfolio',
