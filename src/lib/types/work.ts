@@ -53,7 +53,7 @@ export const workExperience: WorkItem[] = [
         title: "Product Management & Cloud Intern",
         date: { start: "Jun 2025", end: "Aug 2025" },
         description:
-          "Owned an end-to-end project, architecting and building a policy-compliant full-stack platform that automates firewall configuration and isolated network provisioning with Terraform, FastAPI, and Svelte."
+          "Owned an end-to-end project, architecting and building a policy-compliant full-stack platform with FastAPI and Svelte that uses Terraform to orchestrate cloud infrastructure, automating firewall configuration and isolated network provisioning."
       }
     ]
   },
