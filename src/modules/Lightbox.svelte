@@ -4,6 +4,7 @@
 	import { quintOut } from 'svelte/easing';
 	import { pushState } from '$app/navigation';
 	import { imgLoaded } from '$lib/imgLoaded';
+	import { playInView } from '$lib/playInView';
 	import type { Project } from '$lib/types/project';
 	import TechIcon from './TechIcon.svelte';
 	import IconClose from '~icons/mdi/close';
@@ -112,6 +113,19 @@
 							draggable="false"
 							use:imgLoaded
 						/>
+						{#if project.clip}
+							<video
+								data-src="/clips/lg/{project.clip}.mp4"
+								use:playInView
+								muted
+								loop
+								playsinline
+								preload="none"
+								aria-hidden="true"
+								tabindex="-1"
+								class="fade-img absolute inset-0 h-full w-full object-contain"
+							></video>
+						{/if}
 					</div>
 					<div class="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto p-4 md:min-h-36 md:flex-none">
 						{@render info(project)}

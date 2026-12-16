@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { imgLoaded } from '$lib/imgLoaded';
+	import { playInView } from '$lib/playInView';
 	import { projects } from '$lib/types/project';
 	import TechIcon from '../modules/TechIcon.svelte';
 	import TechSprite from '../modules/TechSprite.svelte';
@@ -93,6 +94,19 @@
 				use:imgLoaded
 				class="fade-img relative h-full w-full object-contain group-hover:scale-[1.04]"
 			/>
+			{#if p.clip}
+				<video
+					data-src="/clips/{p.clip}.mp4"
+					use:playInView
+					muted
+					loop
+					playsinline
+					preload="none"
+					aria-hidden="true"
+					tabindex="-1"
+					class="fade-img absolute inset-0 h-full w-full object-cover group-hover:scale-[1.04]"
+				></video>
+			{/if}
 			<span
 				class="absolute right-1.5 bottom-1.5 rounded bg-black/60 p-1 text-white opacity-0 transition-opacity group-hover:opacity-100"
 			>

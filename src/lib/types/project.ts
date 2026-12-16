@@ -85,6 +85,8 @@ export type Project = {
   technologies: TECH[]
   imgThumb: string,
   imgFull: string
+  /** Name of the preview video in `static/clips`, 640px wide, with a 1280px one in `lg` */
+  clip?: string
 }
 
 export const projects: Project[] = [
@@ -96,6 +98,7 @@ export const projects: Project[] = [
     technologies: [TECH.Node, TECH.JavaScript, TECH.HTML, TECH.CSS],
     imgThumb: 'images/optimized/theystill-live.webp',
     imgFull: 'images/theystill-live.webp',
+    clip: 'theystill-live',
   },
   {
     name: 'Houvra',
@@ -107,6 +110,16 @@ export const projects: Project[] = [
     imgFull: 'images/houvra.webp',
   },
   {
+    name: 'Painkillers',
+    description: 'Website for an AI automation business that builds and maintains internal systems for small and mid-size companies, with a symptom checklist that feeds the booking form.',
+    year: 2026,
+    link: 'https://painkillers.dev',
+    technologies: [TECH.Svelte, TECH.Tailwind, TECH.JavaScript],
+    imgThumb: 'images/optimized/painkillers.webp',
+    imgFull: 'images/painkillers.webp',
+    clip: 'painkillers',
+  },
+  {
     name: 'Spark Dating App',
     description: 'A synchronous dating platform built for real-time, one-to-one engagement where users connect through live conversations to see if sparks fly.',
     year: 2025,
@@ -114,6 +127,7 @@ export const projects: Project[] = [
     technologies: [TECH.React, TECH.Socketio, TECH.Tailwind, TECH.PostgreSQL, TECH.Python, TECH.FastAPI],
     imgThumb: 'images/optimized/spark-dating.webp',
     imgFull: 'images/spark-dating.webp',
+    clip: 'spark-dating',
   },
   {
     name: 'GrubGuessr',
@@ -141,6 +155,7 @@ export const projects: Project[] = [
     technologies: [TECH.Svelte, TECH.Typescript],
     imgThumb: 'images/optimized/updatedPortfolio.webp',
     imgFull: 'images/updatedPortfolio.webp',
+    clip: 'updatedPortfolio',
   },
   {
     name: 'Automated Isolated Network Provisioner',
@@ -159,6 +174,7 @@ export const projects: Project[] = [
     technologies: [TECH.React, TECH.Threejs, TECH.Tailwind],
     imgThumb: 'images/optimized/joust.webp',
     imgFull: 'images/joust.webp',
+    clip: 'joust',
   },
   {
     name: 'Linganore United Methodist Church Website',
@@ -168,6 +184,7 @@ export const projects: Project[] = [
     technologies: [TECH.Docker, TECH.Nextjs, TECH.React, TECH.MySQL, TECH.Tailwind],
     imgThumb: 'images/optimized/linganoreumc.webp',
     imgFull: 'images/linganoreumc.webp',
+    clip: 'linganoreumc',
   },
   {
     name: 'DIMF AutoPoster App',
@@ -180,12 +197,13 @@ export const projects: Project[] = [
   },
   {
     name: 'Caption Creators Web App',
-    description: 'Multiplayer caption game with lobbies, live rounds, and voting.',
+    description: 'Multiplayer party game where players caption videos found from their keywords, then vote on the funniest. Live lobbies with reconnects, spectators, and a leaderboard.',
     year: 2024,
-    link: 'https://github.com/natewbrooks/caption-creators',
-    technologies: [TECH.Nextjs, TECH.React, TECH.Firebase, TECH.Socketio, TECH.MySQL, TECH.Tailwind],
+    link: 'https://caption-creators-production.up.railway.app',
+    technologies: [TECH.Nextjs, TECH.React, TECH.Socketio, TECH.MySQL, TECH.Tailwind],
     imgThumb: 'images/optimized/caption-creators.webp',
     imgFull: 'images/caption-creators.webp',
+    clip: 'caption-creators',
   },
   {
     name: 'Positive Professionals Website',
@@ -195,6 +213,7 @@ export const projects: Project[] = [
     technologies: [TECH.Gatsby, TECH.React, TECH.Firebase, TECH.Tailwind],
     imgThumb: 'images/optimized/ppro.webp',
     imgFull: 'images/ppro.webp',
+    clip: 'ppro',
   },
   {
     name: 'Portfolio Website',
@@ -213,6 +232,7 @@ export const projects: Project[] = [
     technologies: [TECH.Java],
     imgThumb: 'images/optimized/chess.webp',
     imgFull: 'images/chess.webp',
+    clip: 'chess',
   },
   {
     name: 'Bombsniffer Website',
@@ -231,5 +251,6 @@ export const projects: Project[] = [
     technologies: [TECH.Java],
     imgThumb: 'images/optimized/termdleImg.webp',
     imgFull: 'images/termdleImg.webp',
+    clip: 'termdle',
   },
 ]
