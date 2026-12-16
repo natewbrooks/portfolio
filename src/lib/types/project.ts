@@ -107,15 +107,6 @@ export const projects: Project[] = [
     imgFull: 'images/houvra.webp',
   },
   {
-    name: 'Bombsnifferdle',
-    description: 'Minesweeper rebuilt in React and TypeScript, with flagging and animated bomb reveals.',
-    year: 2026,
-    link: 'https://natewbrooks.github.io/bombsnifferdle/',
-    technologies: [TECH.React, TECH.Typescript, TECH.Tailwind],
-    imgThumb: 'images/optimized/bombsnifferdle.webp',
-    imgFull: 'images/bombsnifferdle.webp',
-  },
-  {
     name: 'Spark Dating App',
     description: 'A synchronous dating platform built for real-time, one-to-one engagement where users connect through live conversations to see if sparks fly.',
     year: 2025,
