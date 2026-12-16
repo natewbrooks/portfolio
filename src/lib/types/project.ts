@@ -91,6 +91,15 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    name: 'Houvra',
+    description: 'Timesheet platform for contractors and organizations tracking work across multiple clients and projects, with live timers and progress toward target hours and pay. Ships as a web PWA and Tauri desktop app.',
+    year: 2026,
+    link: 'https://www.houvra.com',
+    technologies: [TECH.Svelte, TECH.Typescript, TECH.Node, TECH.PostgreSQL, TECH.Docker],
+    imgThumb: 'images/optimized/houvra.webp',
+    imgFull: 'images/houvra.webp',
+  },
+  {
     name: 'theystill.live',
     description: 'Checks whether YouTube and Twitch channels are live without API keys or login. Scrapes public channel pages with Cheerio and returns a simple boolean over HTTP.',
     year: 2026,
@@ -109,15 +118,6 @@ export const projects: Project[] = [
     imgThumb: 'images/optimized/painkillers.webp',
     imgFull: 'images/painkillers.webp',
     clip: 'painkillers',
-  },
-  {
-    name: 'Houvra',
-    description: 'Timesheet platform for contractors and organizations tracking work across multiple clients and projects, with live timers and progress toward target hours and pay. Ships as a web PWA and Tauri desktop app.',
-    year: 2026,
-    link: 'https://www.houvra.com',
-    technologies: [TECH.Svelte, TECH.Typescript, TECH.Node, TECH.PostgreSQL, TECH.Docker],
-    imgThumb: 'images/optimized/houvra.webp',
-    imgFull: 'images/houvra.webp',
   },
   {
     name: 'Bombsnifferdle',
