@@ -177,6 +177,16 @@ export const projects: Project[] = [
     imgFull: 'images/management_tool.webp',
   },
   {
+    name: 'Linganore United Methodist Church Website',
+    description: 'Custom site with admin panel and configurable backend.',
+    year: 2025,
+    link: 'https://linganoreumc.com',
+    technologies: [TECH.Docker, TECH.Nextjs, TECH.React, TECH.MySQL, TECH.Tailwind],
+    imgThumb: 'images/optimized/linganoreumc.webp',
+    imgFull: 'images/linganoreumc.webp',
+    clip: 'linganoreumc',
+  },
+  {
     name: 'DIMF AutoPoster App',
     description: 'AI-assisted memorial post generator with Java + MySQL.',
     year: 2025,
@@ -194,16 +204,6 @@ export const projects: Project[] = [
     imgThumb: 'images/optimized/joust.webp',
     imgFull: 'images/joust.webp',
     clip: 'joust',
-  },
-  {
-    name: 'Linganore United Methodist Church Website',
-    description: 'Custom site with admin panel and configurable backend.',
-    year: 2025,
-    link: 'https://linganoreumc.com',
-    technologies: [TECH.Docker, TECH.Nextjs, TECH.React, TECH.MySQL, TECH.Tailwind],
-    imgThumb: 'images/optimized/linganoreumc.webp',
-    imgFull: 'images/linganoreumc.webp',
-    clip: 'linganoreumc',
   },
   {
     name: 'Caption Creators Web App',
