@@ -242,6 +242,8 @@ html { scroll-behavior: smooth; }
   transition: opacity 0.5s ease, transform 0.5s var(--ease-out-quint), scale 0.5s var(--ease-out-quint);
 }
 .fade-img.is-loaded { opacity: 1; transform: none; }
+/* The still can be taller than the video that covers it */
+.fade-img:has(+ video.is-loaded) { opacity: 0; transition-delay: 0.5s; }
 @media (prefers-reduced-motion: reduce) {
   .img-skeleton { animation: none; }
   .fade-img { transition: none; transform: none; }
