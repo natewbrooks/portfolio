@@ -3,6 +3,7 @@ import type { Handle } from '@sveltejs/kit';
 import { brotliCompress, gzip, constants } from 'node:zlib';
 import { promisify } from 'node:util';
 import { warmActivity } from '$lib/server/activity';
+import { serveApp } from '$lib/server/apps';
 
 // Fill the activity cache at startup and keep it fresh, so page requests
 // almost never wait on Spotify or GitHub.
@@ -19,11 +20,12 @@ const COMPRESSIBLE = /^(text\/|application\/(json|javascript|xml))/;
 // responses go out raw. Compress them here (brotli where accepted): the home
 // page drops from ~140 KB to ~25 KB on the wire.
 export const handle: Handle = async ({ event, resolve }) => {
-	const response = await resolve(event);
+	const response = (await serveApp(event.request)) ?? (await resolve(event));
 	const type = response.headers.get('content-type') ?? '';
 	const accept = event.request.headers.get('accept-encoding') ?? '';
 	if (
 		!COMPRESSIBLE.test(type) ||
+		response.status === 206 ||
 		response.headers.has('content-encoding') ||
 		!response.body ||
 		!/\b(br|gzip)\b/.test(accept)
