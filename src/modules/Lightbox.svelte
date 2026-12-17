@@ -6,6 +6,7 @@
 	import { imgLoaded } from '$lib/imgLoaded';
 	import { playInView } from '$lib/playInView';
 	import type { Project } from '$lib/types/project';
+	import AppFrame from './AppFrame.svelte';
 	import TechIcon from './TechIcon.svelte';
 	import IconClose from '~icons/mdi/close';
 	import IconLeft from '~icons/mdi/chevron-left';
@@ -25,9 +26,12 @@
 	$effect(() => {
 		for (const d of [1, -1]) new Image().src = large(items[(index + d + items.length) % items.length]);
 	});
+	/** An app is open over the preview, or about to be. */
+	let visiting = $state(false);
 	// Direction of the last step, so slides enter from the side you moved toward.
 	let dir = $state(1);
 	const go = (d: number) => {
+		if (visiting) return;
 		dir = d;
 		index = (index + d + items.length) % items.length;
 	};
@@ -37,9 +41,18 @@
 	// Open pushes a history entry so Android's back swipe closes the preview in place.
 	const close = () => history.back();
 
+	// These do not allow being shown inside another site
+	const NEW_TAB = /github\.com|positiveprofessionals\.net/;
+	const visit = (e: MouseEvent, p: Project) => {
+		if (NEW_TAB.test(p.link!) || e.ctrlKey || e.metaKey || e.shiftKey) return;
+		e.preventDefault();
+		visiting = true;
+	};
+
 	let touchX = 0;
 	onMount(() => {
 		const key = (e: KeyboardEvent) => {
+			if (visiting) return;
 			if (e.key === 'Escape') close();
 			if (e.key === 'ArrowLeft') go(-1);
 			if (e.key === 'ArrowRight') go(1);
@@ -48,11 +61,17 @@
 		pushState('', {});
 		window.addEventListener('popstate', pop);
 		window.addEventListener('keydown', key);
+		// Nothing can cover the room kept for the scrollbar, so the page keeps it as padding
+		const root = document.documentElement;
+		document.body.style.paddingRight = `${innerWidth - root.clientWidth}px`;
+		root.style.scrollbarGutter = 'auto';
 		document.body.style.overflow = 'hidden';
 		return () => {
 			window.removeEventListener('popstate', pop);
 			window.removeEventListener('keydown', key);
 			document.body.style.overflow = '';
+			document.body.style.paddingRight = '';
+			root.style.scrollbarGutter = '';
 		};
 	});
 </script>
@@ -69,8 +88,8 @@
 	</div>
 	<p class="text-white/65">{p.description}</p>
 	{#if p.link}
-		<a href={p.link} target="_blank" rel="noopener noreferrer" class="flex w-fit items-center gap-1 text-sm {yearColor(p.year)} hover:underline"
-			>visit <IconOpen class="h-3.5 w-3.5" /></a
+		<a href={p.link} onclick={(e) => visit(e, p)} target="_blank" rel="noopener noreferrer" class="flex w-fit items-center gap-1 text-sm {yearColor(p.year)} hover:underline"
+			>{visiting ? 'opening...' : p.link.startsWith('https://github.com') ? 'github' : 'visit'} <IconOpen class="h-3.5 w-3.5" /></a
 		>
 	{/if}
 {/snippet}
@@ -141,6 +160,10 @@
 		<button type="button" class="absolute top-[min(30vh,calc(min(100vw,56rem)*0.3125))] right-2 -translate-y-1/2 rounded-full bg-darkest/80 p-1.5 text-white shadow" onclick={() => go(1)} aria-label="Next project"><IconRight class="h-5 w-5" /></button>
 	</div>
 </div>
+
+{#if visiting}
+	<AppFrame {project} onexit={() => (visiting = false)} />
+{/if}
 
 <style>
 	.lightbox {
